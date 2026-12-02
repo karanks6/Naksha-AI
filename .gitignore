@@ -48,3 +48,4 @@ app.*.map.json
 .gravitas/
 __pycache__/
 *.tmp
+/android/build/

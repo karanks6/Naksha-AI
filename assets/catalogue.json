@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-02",
+  "sites": [
+    {
+      "id": "meenakshi-temple-madurai",
+      "name": {
+        "en": "Meenakshi Amman Temple",
+        "hi": "मीनाक्षी अम्मन मंदिर",
+        "ta": "மதுரை மீனாட்சி அம்மன் கோயில்"
+      },
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "lat": 9.9195,
+      "lng": 78.1193,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": false,
+      "durationMin": 75,
+      "summary": {
+        "en": "Located on the southern bank of the Vaigai River in Madurai, this historic Dravidian temple is dedicated to goddess Meenakshi and her consort Sundareswarar. Its fourteen sculpted towers and pillared halls were expanded largely by the Madurai Nayak rulers in the 16th and 17th centuries.",
+        "hi": "मदुरै में वैगई नदी के दक्षिणी तट पर स्थित यह ऐतिहासिक द्रविड़ मंदिर देवी मीनाक्षी और सुंदरेश्वर को समर्पित है। इसके चौदह भव्य गोपुरम और स्तंभ मंडप मुख्य रूप से 16वीं और 17वीं शताब्दी के मदुरै नायक शासकों द्वारा विस्तारित किए गए थे।",
+        "ta": "மதுரையில் வைகை ஆற்றின் தென்கரையில் அமைந்துள்ள இந்த வரலாற்றுச் சிறப்புமிக்க திராவிடக் கோயில் மீனாட்சி அம்மனுக்கும் சுந்தரேசுவரருக்கும் அர்ப்பணிக்கப்பட்டுள்ளது. இதன் பதினான்கு கோபுரங்களும் மண்டபங்களும் 16 மற்றும் 17-ஆம் நூற்றாண்டுகளில் மதுரை நாயக்க மன்னர்களால் விரிவுபடுத்தப்பட்டன."
+      },
+      "packVersion": 1,
+      "sizeMB": 0.2,
+      "downloadUrl": "https://raw.githubusercontent.com/naksha-ai/catalogue/main/packs/meenakshi-temple-madurai-v1.zip",
+      "languages": [
+        "en",
+        "hi",
+        "ta"
+      ],
+      "thumbnail": "assets/images/meenakshi.jpg",
+      "imageAttribution": "Wikimedia Commons, எஸ்ஸார், CC BY 3.0",
+      "bundled": true
+    },
+    {
+      "id": "brihadeeswara-temple-thanjavur",
+      "name": {
+        "en": "Brihadeeswara Temple",
+        "hi": "बृहदीश्वर मंदिर",
+        "ta": "தஞ்சைப் பெருவுடையார் கோயில்"
+      },
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "lat": 10.7828,
+      "lng": 79.1318,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": true,
+      "durationMin": 75,
+      "summary": {
+        "en": "Built by Chola emperor Rajaraja I between 1003 and 1010 CE in Thanjavur, Brihadeeswara Temple is a granite masterpiece of Tamil architecture. Dedicated to Shiva, it has remained a living temple for over a thousand years and is a UNESCO World Heritage Site.",
+        "hi": "तंजौर में चोल सम्राट राजराज प्रथम द्वारा 1003 से 1010 ईस्वी के बीच निर्मित बृहदीश्वर मंदिर ग्रेनाइट वास्तुकला की एक अद्भुत कृति है। भगवान शिव को समर्पित यह जीवंत मंदिर एक हजार से अधिक वर्षों से पूजित है और यूनेस्को विश्व धरोहर स्थल है।",
+        "ta": "தஞ்சாவூரில் முதலாம் இராசராச சோழனால் கி.பி. 1003 முதல் 1010 வரை கட்டப்பட்ட பெருவுடையார் கோயில், கருங்கல் கட்டடக்கலையின் உச்சமாகத் திகழ்கிறது. ஆயிரம் ஆண்டுகளுக்கும் மேலாக வழிபாட்டில் உள்ள இக்கோயில் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாகும்."
+      },
+      "packVersion": 1,
+      "sizeMB": 0.2,
+      "downloadUrl": "https://raw.githubusercontent.com/naksha-ai/catalogue/main/packs/brihadeeswara-temple-thanjavur-v1.zip",
+      "languages": [
+        "en",
+        "hi",
+        "ta"
+      ],
+      "thumbnail": "assets/images/brihadeeswara.jpg",
+      "imageAttribution": "Wikimedia Commons, Rainer Halama / UnpetitproleX, CC BY-SA 4.0",
+      "bundled": true
+    },
+    {
+      "id": "shore-temple-mahabalipuram",
+      "name": {
+        "en": "Shore Temple",
+        "hi": "तट मंदिर, महाबलीपुरम",
+        "ta": "மாமல்லபுரம் கடற்கரைக் கோயில்"
+      },
+      "city": "Mahabalipuram",
+      "state": "Tamil Nadu",
+      "lat": 12.6166,
+      "lng": 80.1994,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": true,
+      "durationMin": 60,
+      "summary": {
+        "en": "Overlooking the Bay of Bengal at Mamallapuram, the Shore Temple was built with sculpted granite blocks during the Pallava dynasty under Narasimhavarman II (Rajasimha) around 700–728 CE. Designated a UNESCO World Heritage Site in 1984, it is one of the oldest structural stone temples in South India.",
+        "hi": "मामल्लपुरम में बंगाल की खाड़ी के किनारे बना तट मंदिर पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह) के शासनकाल में लगभग 700–728 ईस्वी के बीच तराशे गए ग्रेनाइट पत्थरों से बना था। 1984 में यूनेस्को विश्व धरोहर घोषित यह दक्षिण भारत के सबसे पुराने संरचनात्मक पत्थर के मंदिरों में से एक है।",
+        "ta": "மாமல்லபுரத்தில் வங்காள விரிகுடாவைப் பார்த்தவாறு அமைந்துள்ள கடற்கரைக் கோயில், பல்லவ மன்னர் இரண்டாம் நரசிம்மவர்மன் (இராஜசிம்மன்) காலத்தில் கி.பி. 700–728 அளவில் கருங்கற்களால் கட்டப்பட்டது. 1984-இல் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாக அறிவிக்கப்பட்ட இது, தென்னிந்தியாவின் மிகப் பழமையான கட்டுமானக் கோயில்களில் ஒன்றாகும்."
+      },
+      "packVersion": 1,
+      "sizeMB": 0.2,
+      "downloadUrl": "https://raw.githubusercontent.com/naksha-ai/catalogue/main/packs/shore-temple-mahabalipuram-v1.zip",
+      "languages": [
+        "en",
+        "hi",
+        "ta"
+      ],
+      "thumbnail": "assets/images/shore_temple.jpg",
+      "imageAttribution": "Wikimedia Commons, Swarna1311, CC BY-SA 4.0",
+      "bundled": true
+    }
+  ]
+}

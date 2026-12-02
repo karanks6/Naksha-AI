@@ -1,0 +1,591 @@
+{
+  "packVersion": 1,
+  "siteId": "meenakshi-temple-madurai",
+  "languages": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "tileBbox": {
+    "south": 9.9154,
+    "west": 78.1159,
+    "north": 9.9231,
+    "east": 78.1236,
+    "minZoom": 15,
+    "maxZoom": 17
+  },
+  "files": [],
+  "site": {
+    "id": "meenakshi-temple-madurai",
+    "name": {
+      "en": "Meenakshi Amman Temple",
+      "hi": "मीनाक्षी अम्मन मंदिर",
+      "ta": "மதுரை மீனாட்சி அம்மன் கோயில்"
+    },
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "lat": 9.9195,
+    "lng": 78.1193,
+    "radiusM": 600,
+    "type": "temple",
+    "unesco": false,
+    "timings": "05:00-12:30, 16:00-21:30",
+    "entryFeeINR": {
+      "indian": 0,
+      "foreigner": 0
+    },
+    "bestTimeToVisit": "Oct-Mar, early morning",
+    "durationMin": 75,
+    "summary": {
+      "en": "Located on the southern bank of the Vaigai River in Madurai, this historic Dravidian temple is dedicated to goddess Meenakshi and her consort Sundareswarar. Its fourteen sculpted towers and pillared halls were expanded largely by the Madurai Nayak rulers in the 16th and 17th centuries.",
+      "hi": "मदुरै में वैगई नदी के दक्षिणी तट पर स्थित यह ऐतिहासिक द्रविड़ मंदिर देवी मीनाक्षी और सुंदरेश्वर को समर्पित है। इसके चौदह भव्य गोपुरम और स्तंभ मंडप मुख्य रूप से 16वीं और 17वीं शताब्दी के मदुरै नायक शासकों द्वारा विस्तारित किए गए थे।",
+      "ta": "மதுரையில் வைகை ஆற்றின் தென்கரையில் அமைந்துள்ள இந்த வரலாற்றுச் சிறப்புமிக்க திராவிடக் கோயில் மீனாட்சி அம்மனுக்கும் சுந்தரேசுவரருக்கும் அர்ப்பணிக்கப்பட்டுள்ளது. இதன் பதினான்கு கோபுரங்களும் மண்டபங்களும் 16 மற்றும் 17-ஆம் நூற்றாண்டுகளில் மதுரை நாயக்க மன்னர்களால் விரிவுபடுத்தப்பட்டன."
+    },
+    "thumbnail": "assets/images/meenakshi.jpg",
+    "imageAttribution": "Wikimedia Commons, எஸ்ஸார், CC BY 3.0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+      "https://www.wikidata.org/wiki/Q1424358"
+    ],
+    "qa": [
+      {
+        "id": "meenakshi-site-built",
+        "intents": [
+          "who built",
+          "who constructed",
+          "kisne banaya",
+          "kisne banwaya",
+          "yaar kattina",
+          "built this temple",
+          "builders"
+        ],
+        "answer": {
+          "en": "The earliest surviving masonry dates to the Pandya kings in the 12th and 13th centuries, including Sadayavarman Kulasekaran I. After 14th-century raids, Vijayanagara rulers rebuilt the complex, and Madurai Nayak kings expanded it into its present form in the 16th and 17th centuries.",
+          "hi": "इस मंदिर के सबसे पुराने मौजूद हिस्से 12वीं और 13वीं सदी के पांड्य राजाओं के समय के हैं। 14वीं सदी में हुए हमलों के बाद विजयनगर साम्राज्य ने इसका पुनर्निर्माण किया, और 16वीं-17वीं सदी में मदुरै नायक शासकों ने इसे वर्तमान भव्य रूप दिया।",
+          "ta": "இக்கோயிலின் பழமையான கட்டிடப் பகுதிகள் 12 மற்றும் 13-ஆம் நூற்றாண்டு பாண்டிய மன்னர்கள் காலத்தவை. 14-ஆம் நூற்றாண்டு தாக்குதல்களுக்குப் பிறகு விஜயநகரப் பேரரசு இதை மறுகட்டமைத்தது, மேலும் 16, 17-ஆம் நூற்றாண்டுகளில் மதுரை நாயக்கர்கள் தற்போதைய வடிவத்தை வழங்கினர்."
+        },
+        "source": "Wikipedia (Meenakshi Temple)"
+      },
+      {
+        "id": "meenakshi-site-age",
+        "intents": [
+          "how old",
+          "when was it built",
+          "kitna purana",
+          "evvalavu pazhaiyathu",
+          "eppo kattinanga",
+          "age",
+          "period"
+        ],
+        "answer": {
+          "en": "Tamil texts mention a temple in Madurai by the mid-6th century CE. Most of the stone structures standing today were built between the 12th and 17th centuries under Pandya, Vijayanagara, and Nayak rulers.",
+          "hi": "तमिल ग्रंथों में मदुरै के इस मंदिर का उल्लेख छठी शताब्दी के मध्य से मिलता है। आज दिखने वाली अधिकांश पत्थर की संरचनाएँ 12वीं से 17वीं शताब्दी के बीच पांड्य, विजयनगर और नायक शासनकाल में बनीं।",
+          "ta": "தமிழ் இலக்கியங்களில் 6-ஆம் நூற்றாண்டின் நடுப்பகுதியிலிருந்தே மதுரையில் கோயில் இருந்ததாகக் குறிப்பிடப்பட்டுள்ளது. இன்று காணப்படும் பெரும்பாலான கற்கட்டுமானங்கள் 12 முதல் 17-ஆம் நூற்றாண்டுக்குள் கட்டப்பட்டவை."
+        },
+        "source": "Wikipedia (Meenakshi Temple)"
+      },
+      {
+        "id": "meenakshi-site-festival",
+        "intents": [
+          "festival",
+          "chithirai",
+          "wedding",
+          "tyohar",
+          "thiruvizha"
+        ],
+        "answer": {
+          "en": "The most attended event is Chithirai Thiruvizha, a 15-day festival celebrating the sacred marriage of Meenakshi and Sundareswarar with grand temple car processions around Madurai.",
+          "hi": "यहाँ का सबसे प्रमुख उत्सव चितिरई तिरुविझा है, जो 15 दिनों तक चलता है और इसमें मीनाक्षी और सुंदरेश्वर के दिव्य विवाह व भव्य रथ यात्रा का आयोजन होता है।",
+          "ta": "இங்கு 15 நாட்கள் நடைபெறும் சித்திரைத் திருவிழா மிகவும் புகழ்பெற்றது. இதில் மீனாட்சி சுந்தரேசுவரர் திருக்கல்யாணமும் தேரோட்டமும் சிறப்பாகக் கொண்டாடப்படுகின்றன."
+        },
+        "source": "Wikipedia (Meenakshi Temple)"
+      }
+    ],
+    "pois": [
+      {
+        "id": "meenakshi-gopuram-south",
+        "order": 1,
+        "name": {
+          "en": "South Gopuram",
+          "hi": "दक्षिण गोपुरम",
+          "ta": "தெற்கு கோபுரம்"
+        },
+        "lat": 9.9184,
+        "lng": 78.1193,
+        "triggerRadiusM": 25,
+        "durationSec": 65,
+        "shortFact": {
+          "en": "Tallest gateway tower at 52 metres, covered with over 1,500 stucco figures.",
+          "hi": "52 मीटर ऊँचा सबसे बड़ा प्रवेश द्वार, जिस पर 1,500 से अधिक मूर्तियाँ हैं।",
+          "ta": "52 மீட்டர் உயரமுள்ள மிக உயர்ந்த கோபுரம், 1,500-க்கும் மேற்பட்ட சிற்பங்கள் கொண்டது."
+        },
+        "facts": {
+          "builtBy": "Madurai Nayak rulers (late 16th century)",
+          "period": "16th century CE",
+          "style": "Dravidian / Nayak architecture",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "images": [
+          {
+            "file": "assets/images/meenakshi.jpg",
+            "attribution": "Wikimedia Commons, எஸ்ஸார், CC BY 3.0"
+          }
+        ],
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "You are standing before the South Gopuram, the tallest entrance tower of the Meenakshi Amman Temple complex.",
+              "hi": "आप दक्षिण गोपुरम के सामने खड़े हैं, जो मीनाक्षी अम्मन मंदिर परिसर का सबसे ऊँचा प्रवेश द्वार है।",
+              "ta": "நீங்கள் மதுரை மீனாட்சி அம்மன் கோயிலின் மிக உயரமான தெற்கு கோபுரத்தின் முன் நிற்கிறீர்கள்."
+            },
+            "audio": {
+              "en": "audio/en/meenakshi-gopuram-south-s1.mp3",
+              "hi": "audio/hi/meenakshi-gopuram-south-s1.mp3",
+              "ta": "audio/ta/meenakshi-gopuram-south-s1.mp3"
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Built in the late 16th century under the Madurai Nayak rulers, this nine-storey gateway rises 52 metres above the courtyard.",
+              "hi": "16वीं शताब्दी के अंत में मदुरै नायक शासकों द्वारा निर्मित यह नौ मंजिला टावर आँगन से 52 मीटर ऊँचा उठता है।",
+              "ta": "16-ஆம் நூற்றாண்டின் பிற்பகுதியில் மதுரை நாயக்கர்களால் கட்டப்பட்ட இந்த ஒன்பது நிலை கோபுரம் 52 மீட்டர் உயரம் கொண்டது."
+            },
+            "audio": {
+              "en": "audio/en/meenakshi-gopuram-south-s2.mp3",
+              "hi": "audio/hi/meenakshi-gopuram-south-s2.mp3",
+              "ta": "audio/ta/meenakshi-gopuram-south-s2.mp3"
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look up at the painted rows across each tier. Over 1,500 brightly coloured stucco figures tell stories from the Puranas.",
+              "hi": "ऊपर हर मंजिल पर सजी रंगीन कतारों को देखें। यहाँ 1,500 से अधिक मूर्तियाँ पुराणों की कथाएँ सुनाती हैं।",
+              "ta": "மேலே உள்ள ஒவ்வொரு அடுக்கையும் பாருங்கள். 1,500-க்கும் மேற்பட்ட வண்ணச் சுதைச் சிற்பங்கள் புராணக் கதைகளைக் கூறுகின்றன."
+            },
+            "audio": {
+              "en": "audio/en/meenakshi-gopuram-south-s3.mp3",
+              "hi": "audio/hi/meenakshi-gopuram-south-s3.mp3",
+              "ta": "audio/ta/meenakshi-gopuram-south-s3.mp3"
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "When you are ready, walk north through the gateway into the courtyard toward the Golden Lotus Tank.",
+              "hi": "जब आप तैयार हों, तो प्रवेश द्वार से उत्तर की ओर आँगन में स्वर्ण कमल तालाब की तरफ चलें।",
+              "ta": "நீங்கள் தயாராகும்போது, நுழைவாயில் வழியாக வடக்கே பொற்றாமரைக் குளத்தை நோக்கி நடந்து செல்லுங்கள்."
+            },
+            "audio": {
+              "en": "audio/en/meenakshi-gopuram-south-s4.mp3",
+              "hi": "audio/hi/meenakshi-gopuram-south-s4.mp3",
+              "ta": "audio/ta/meenakshi-gopuram-south-s4.mp3"
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-south-gopuram-height",
+            "intents": [
+              "how tall",
+              "height",
+              "kitna uncha",
+              "uyaram",
+              "figures",
+              "statues",
+              "sculptures"
+            ],
+            "answer": {
+              "en": "The South Gopuram is 52 metres or 170 feet tall, has nine storeys, and features over 1,500 stucco mythological figures.",
+              "hi": "दक्षिण गोपुरम 52 मीटर यानी 170 फीट ऊँचा है, इसमें नौ मंजिलें हैं और 1,500 से अधिक पौराणिक मूर्तियाँ बनी हैं।",
+              "ta": "தெற்கு கோபுரம் 52 மீட்டர் அல்லது 170 அடி உயரமும் ஒன்பது அடுக்குகளும் கொண்டது; இதில் 1,500-க்கும் மேற்பட்ட சிற்பங்கள் உள்ளன."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      },
+      {
+        "id": "meenakshi-golden-lotus-tank",
+        "order": 2,
+        "name": {
+          "en": "Golden Lotus Tank",
+          "hi": "स्वर्ण कमल तालाब (पोत्रामरै कुलम)",
+          "ta": "பொற்றாமரைக் குளம்"
+        },
+        "lat": 9.919,
+        "lng": 78.119,
+        "triggerRadiusM": 25,
+        "durationSec": 60,
+        "shortFact": {
+          "en": "Sacred 50-by-37-metre pond with a gilded lotus sculpture in its centre.",
+          "hi": "50 गुणा 37 मीटर का पवित्र कुंड, जिसके बीच में सुनहरा कमल स्थित है।",
+          "ta": "நடுவில் பொன் தாமரை சிற்பம் கொண்ட 50 x 37 மீட்டர் புனிதக் குளம்."
+        },
+        "facts": {
+          "period": "Expanded 16th–17th century CE",
+          "style": "Colonnaded sacred tank",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "You have reached Potramarai Kulam, the Golden Lotus Tank, sitting directly in front of the Meenakshi shrine.",
+              "hi": "आप मीनाक्षी गर्भगृह के ठीक सामने स्थित स्वर्ण कमल तालाब, यानी पोत्रामरै कुलम के पास पहुँच गए हैं।",
+              "ta": "நீங்கள் மீனாட்சி சந்நிதிக்கு நேர் எதிரே உள்ள பொற்றாமரைக் குளத்தை அடைந்துவிட்டீர்கள்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "This rectangular pool measures 50 metres by 37 metres. In the middle stands a gold-gilded lotus sculpture.",
+              "hi": "यह आयताकार कुंड 50 मीटर लंबा और 37 मीटर चौड़ा है, जिसके बीच में सोने की परत चढ़ा कमल विराजमान है।",
+              "ta": "50 மீட்டர் நீளமும் 37 மீட்டர் அகலமும் கொண்ட இக்குளத்தின் நடுவில் பொன் முலாம் பூசப்பட்ட தாமரை உள்ளது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Notice the western colonnade walls. Fragments of 17th and 18th-century frescoes depict the sacred marriage of Meenakshi and Sundareswarar.",
+              "hi": "पश्चिमी बरामदे की दीवारों पर ध्यान दें। वहाँ 17वीं-18वीं सदी के भित्तिचित्र मीनाक्षी और सुंदरेश्वर के विवाह को दर्शाते हैं।",
+              "ta": "மேற்குப் பிரகாரச் சுவர்களைப் பாருங்கள். 17 மற்றும் 18-ஆம் நூற்றாண்டு ஓவியங்கள் மீனாட்சி திருக்கல்யாணத்தைக் காட்டுகின்றன."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "When you are ready, continue slightly north along the inner enclosure toward the Meenakshi Shrine.",
+              "hi": "तैयार होने पर अंदरूनी घेरे में थोड़ा उत्तर की ओर मीनाक्षी मंदिर के मुख्य गर्भगृह की ओर बढ़ें।",
+              "ta": "தயாரானதும், உள்பிரகாரத்தின் வழியாக சற்று வடக்கே மீனாட்சி அம்மன் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-tank-paintings",
+            "intents": [
+              "paintings",
+              "fresco",
+              "murals",
+              "lotus",
+              "kamal"
+            ],
+            "answer": {
+              "en": "The tank has a gold-gilded lotus in its centre, and the western colonnade retains fragments of 17th and 18th-century murals showing Meenakshi and Sundareswarar's wedding.",
+              "hi": "कुंड के बीच में सुनहरा कमल है, और पश्चिमी दीवारों पर 17वीं-18वीं सदी के भित्तिचित्रों में मीनाक्षी विवाह का दृश्य बना है।",
+              "ta": "குளத்தின் நடுவே பொன் தாமரை உள்ளது; மேற்கு மண்டபச் சுவர்களில் 17, 18-ஆம் நூற்றாண்டு திருமண ஓவியங்கள் காணப்படுகின்றன."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      },
+      {
+        "id": "meenakshi-shrine",
+        "order": 3,
+        "name": {
+          "en": "Meenakshi Shrine",
+          "hi": "मीनाक्षी गर्भगृह",
+          "ta": "மீனாட்சி அம்மன் சந்நிதி"
+        },
+        "lat": 9.9194,
+        "lng": 78.1189,
+        "triggerRadiusM": 25,
+        "durationSec": 65,
+        "shortFact": {
+          "en": "Central shrine housing a green-stone image of Meenakshi holding a parrot.",
+          "hi": "हरा पाषाण विग्रह जहाँ माता मीनाक्षी हाथ में तोता धारण किए हैं।",
+          "ta": "பச்சைக் கல்லில் வடிக்கப்பட்ட கையில் கிளியுடன் கூடிய மீனாட்சி சந்நிதி."
+        },
+        "facts": {
+          "builtBy": "Early masonry by Sadayavarman Kulasekaran I; later Vijayanagara/Nayak additions",
+          "period": "12th–16th century CE",
+          "style": "Pandya / Nayak Dravidian sanctum",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "This is the Meenakshi Shrine, placed centrally inside the innermost enclosure and visited first by devotees.",
+              "hi": "यह मीनाक्षी देवी का मुख्य गर्भगृह है, जो सबसे भीतरी घेरे में स्थित है और जहाँ भक्त सबसे पहले दर्शन करते हैं।",
+              "ta": "இது உள்பிரகாரத்தின் மையத்தில் அமைந்துள்ள மீனாட்சி அம்மன் சந்நிதி. பக்தர்கள் முதலில் இங்கு தரிசனம் செய்கின்றனர்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Legend says Meenakshi was born from a sacred fire as a Pandya princess who ruled Madurai before marrying Shiva as Sundareswarar.",
+              "hi": "पौराणिक कथा के अनुसार देवी मीनाक्षी पांड्य राजकुमारी के रूप में प्रकट हुईं और सुंदरेश्वर शिव से विवाह से पहले मदुरै पर शासन किया।",
+              "ta": "புராணக் கதைப்படி, மீனாட்சி பாண்டிய இளவரசியாகப் பிறந்து மதுரையை ஆட்சி செய்த பின்னர் சுந்தரேசுவரரை மணந்தார்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Inside the sanctum stands a green stone image of the goddess holding a lotus with a parrot perched on her right hand.",
+              "hi": "गर्भगृह के भीतर हरे पत्थर की प्रतिमा में देवी अपने दाहिने हाथ में कमल और उस पर बैठा एक तोता धारण किए हुए हैं।",
+              "ta": "கருவறையில் பச்சைக் கல்லால் ஆன அம்மன் சிலை, வலது கையில் தாமரையும் அதன் மேல் கிளியும் தாங்கியபடி காட்சியளிக்கிறது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Next, walk just north in the same inner courtyard to reach the Sundareswarar Shrine.",
+              "hi": "अब इसी भीतरी आँगन में थोड़ा उत्तर की ओर चलकर सुंदरेश्वर गर्भगृह तक जाएँ।",
+              "ta": "அடுத்து, இதே உள்பிரகாரத்தில் சற்று வடக்கே நடந்து சுந்தரேசுவரர் சந்நிதியை அடையுங்கள்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-meenakshi-meaning",
+            "intents": [
+              "meaning",
+              "name",
+              "fish",
+              "parrot",
+              "tota",
+              "killi"
+            ],
+            "answer": {
+              "en": "Meenakshi means fish-eyed in Tamil, linking to the Pandya fish emblem. Inside the sanctum, her green stone sculpture uniquely carries a parrot on a lotus.",
+              "hi": "मीनाक्षी का अर्थ मछली जैसी आँखों वाली है, जो पांड्य राजचिह्न से भी जुड़ा है। गर्भगृह की हरे पत्थर की मूर्ति के हाथ में कमल पर तोता विराजमान है।",
+              "ta": "மீனாட்சி என்பதற்கு மீன் போன்ற கண்களை உடையவள் என்பது பொருள்; இது பாண்டியர்களின் மீன் சின்னத்தையும் நினைவூட்டுகிறது."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      },
+      {
+        "id": "meenakshi-sundareswarar-shrine",
+        "order": 4,
+        "name": {
+          "en": "Sundareswarar Shrine",
+          "hi": "सुंदरेश्वर गर्भगृह",
+          "ta": "சுந்தரேசுவரர் சந்நிதி"
+        },
+        "lat": 9.9197,
+        "lng": 78.1189,
+        "triggerRadiusM": 25,
+        "durationSec": 60,
+        "shortFact": {
+          "en": "Largest sanctum in the complex, aligned with the East Gopuram and silver Nataraja hall.",
+          "hi": "परिसर का सबसे बड़ा गर्भगृह, जो पूर्व गोपुरम की सीध में स्थित है।",
+          "ta": "கோயிலின் மிகப்பெரிய சந்நிதி; கிழக்கு கோபுரத்துடன் நேர்க்கோட்டில் அமைந்துள்ளது."
+        },
+        "facts": {
+          "builtBy": "Early masonry under Sadayavarman Kulasekaran I (r. 1190–1216)",
+          "period": "12th–17th century CE",
+          "style": "Dravidian Shaiva sanctum",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Just north of Meenakshi's sanctum stands the Sundareswarar Shrine, the largest shrine within the temple walls.",
+              "hi": "मीनाक्षी गर्भगृह के ठीक उत्तर में सुंदरेश्वर गर्भगृह है, जो इस पूरे मंदिर परिसर का सबसे बड़ा देवालय है।",
+              "ta": "மீனாட்சி சந்நிதிக்கு வடக்கே அமைந்துள்ள சுந்தரேசுவரர் சந்நிதி, கோயில் வளாகத்திலேயே மிகப்பெரிய சந்நிதியாகும்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Early masonry here dates back to Pandya emperor Sadayavarman Kulasekaran the First around 1200 CE, later restored by Vijayanagara kings.",
+              "hi": "यहाँ का शुरुआती निर्माण लगभग 1200 ईस्वी में पांड्य सम्राट सदायावर्मन कुलशेखरन प्रथम के समय हुआ, जिसे बाद में विजयनगर राजाओं ने संवारा।",
+              "ta": "இதன் ஆரம்பக்கட்ட கட்டுமானம் சுமார் கி.பி. 1200-இல் சடையவர்மன் குலசேகரன் காலத்தில் கட்டப்பட்டு, பின்னர் விஜயநகர மன்னர்களால் புதுப்பிக்கப்பட்டது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look near the hall for Velli Ambalam, the silver altar of Nataraja, where the dancing Shiva uniquely lifts his right leg.",
+              "hi": "पास ही वेल्ली अंबलम यानी नटराज की रजत वेदी देखें, जहाँ नृत्य करते शिव अनोखे रूप से अपना दाहिना पैर उठाए हुए हैं।",
+              "ta": "அருகிலுள்ள வெள்ளி அம்பலத்தைப் பாருங்கள். அங்குள்ள நடராஜர் சிற்பம் வழக்கத்திற்கு மாறாக வலது காலைத் தூக்கி ஆடுகிறது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "From here, head northeast across the outer corridor toward the Thousand Pillar Hall.",
+              "hi": "यहाँ से बाहरी गलियारे से होते हुए उत्तर-पूर्व दिशा में सहस्र स्तंभ मंडप की ओर बढ़ें।",
+              "ta": "இங்கிருந்து வெளிப்பிரகாரம் வழியாக வடகிழக்குத் திசையில் உள்ள ஆயிரங்கால் மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-nataraja-leg",
+            "intents": [
+              "nataraja",
+              "silver",
+              "velli ambalam",
+              "right leg",
+              "dance"
+            ],
+            "answer": {
+              "en": "The Velli Ambalam houses Shiva as Nataraja on a silver altar. Unlike most Nataraja bronzes that raise the left leg, this Madurai image raises the right leg.",
+              "hi": "वेल्ली अंबलम में नटराज की मूर्ति चाँदी की वेदी पर है, और अन्य मूर्तियों के विपरीत यहाँ शिव अपना दाहिना पैर उठाए हुए हैं।",
+              "ta": "வெள்ளி அம்பலத்தில் உள்ள நடராஜர் சிலை வெள்ளியால் ஆன பீடத்தில் அமைந்துள்ளது; இதில் இடது காலுக்குப் பதிலாக வலது கால் தூக்கப்பட்டுள்ளது."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      },
+      {
+        "id": "meenakshi-thousand-pillar-hall",
+        "order": 5,
+        "name": {
+          "en": "Thousand Pillar Hall",
+          "hi": "सहस्र स्तंभ मंडप",
+          "ta": "ஆயிரங்கால் மண்டபம்"
+        },
+        "lat": 9.9201,
+        "lng": 78.12,
+        "triggerRadiusM": 25,
+        "durationSec": 70,
+        "shortFact": {
+          "en": "16th-century Nayak hall with 985 carved pillars and a temple art museum.",
+          "hi": "16वीं सदी का नायक मंडप जिसमें 985 नक्काशीदार स्तंभ और संग्रहालय है।",
+          "ta": "985 செதுக்கப்பட்ட தூண்களும் அருங்காட்சியகமும் கொண்ட 16-ஆம் நூற்றாண்டு மண்டபம்."
+        },
+        "facts": {
+          "builtBy": "Ariyanatha Mudaliar under Vishwanatha Nayak",
+          "period": "16th century CE (1569)",
+          "style": "Nayak carved stone mandapa",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Welcome to Aayiram Kaal Mandapam, the Thousand Pillar Hall, in the northeastern quarter of the temple.",
+              "hi": "मंदिर के उत्तर-पूर्वी हिस्से में स्थित आयिरम काल मंडपम यानी सहस्र स्तंभ मंडप में आपका स्वागत है।",
+              "ta": "கோயிலின் வடகிழக்குப் பகுதியில் அமைந்துள்ள ஆயிரங்கால் மண்டபத்திற்கு உங்களை வரவேற்கிறோம்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Built in the 16th century under prime minister Ariyanatha Mudaliar, it actually holds 985 intricately carved granite pillars and a temple museum.",
+              "hi": "16वीं सदी में प्रधानमंत्री अरियानाथ मुदलियार की देखरेख में बने इस मंडप में असल में 985 नक्काशीदार ग्रेनाइट स्तंभ और एक संग्रहालय है।",
+              "ta": "16-ஆம் நூற்றாண்டில் தளவாய் அரியநாத முதலியாரால் கட்டப்பட்ட இம்மண்டபத்தில் உண்மையில் 985 சிற்பத் தூண்களும் ஒரு அருங்காட்சியகமும் உள்ளன."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Notice the stone pillars just outside to the west. Tradition says tapping these musical pillars produces distinct notes across the carved columns.",
+              "hi": "पश्चिम की ओर बाहर लगे पत्थर के स्तंभों को देखें। परंपरा के अनुसार इन्हें थपथपाने पर अलग-अलग संगीतमय स्वर सुनाई देते हैं।",
+              "ta": "மேற்குப் பகுதியில் உள்ள இசைத் தூண்களைக் கவனியுங்கள். இவற்றைத் தட்டும்போது வெவ்வேறு இசைச் சுரங்கள் ஒலிப்பதாக மரபு கூறுகிறது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "When you finish exploring the gallery, walk south-east toward the East Gopuram and Pudhu Mandapam exit.",
+              "hi": "गैलरी देखने के बाद, दक्षिण-पूर्व की ओर पूर्वी गोपुरम और पुदु मंडपम निकास की तरफ चलें।",
+              "ta": "அருங்காட்சியகத்தைப் பார்த்த பிறகு, தென்கிழக்காகக் கிழக்கு கோபுரம் மற்றும் புது மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-thousand-pillars-count",
+            "intents": [
+              "thousand",
+              "how many pillars",
+              "musical pillars",
+              "kitne khambe",
+              "ethanai thoon"
+            ],
+            "answer": {
+              "en": "Although called the Thousand Pillar Hall, it contains 985 carved pillars. Outside the hall to the west stand the famed musical pillars, traditionally noted for producing musical notes when tapped.",
+              "hi": "इसे सहस्र स्तंभ मंडप कहा जाता है, पर इसमें 985 नक्काशीदार स्तंभ हैं। इसके पश्चिम में प्रसिद्ध संगीत स्तंभ हैं, जिनसे परंपरागत रूप से थपथपाने पर स्वर निकलने की बात कही जाती है।",
+              "ta": "ஆயிரங்கால் மண்டபம் என அழைக்கப்பட்டாலும் இதில் 985 தூண்கள் உள்ளன. இதன் மேற்குப் பகுதியில் தட்டும்போது இசை ஒலிக்கும் இசைத் தூண்கள் அமைந்துள்ளன."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      },
+      {
+        "id": "meenakshi-east-gopuram-pudhu",
+        "order": 6,
+        "name": {
+          "en": "East Gopuram & Pudhu Mandapam",
+          "hi": "पूर्व गोपुरम और पुदु मंडपम",
+          "ta": "கிழக்கு கோபுரம் மற்றும் புது மண்டபம்"
+        },
+        "lat": 9.9196,
+        "lng": 78.1206,
+        "triggerRadiusM": 25,
+        "durationSec": 60,
+        "shortFact": {
+          "en": "13th-century eastern tower facing Tirumala Nayak's 124-pillar hall outside the walls.",
+          "hi": "13वीं सदी का पूर्वी गोपुरम और दीवार के बाहर तिरुमल नायक का 124 स्तंभों वाला मंडप।",
+          "ta": "13-ஆம் நூற்றாண்டு கிழக்கு கோபுரமும் எதிரே திருமலை நாயக்கரின் 124 தூண் புது மண்டபமும்."
+        },
+        "facts": {
+          "builtBy": "Pandya dynasty (East Gopuram); Tirumala Nayak (Pudhu Mandapam)",
+          "period": "13th & 17th century CE",
+          "style": "Pandya and Nayak Dravidian architecture",
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "You are now at the East Gopuram, the oldest outer gateway tower of the temple, facing the morning sun.",
+              "hi": "अब आप मंदिर के सबसे पुराने बाहरी प्रवेश द्वार यानी पूर्व गोपुरम पर हैं, जो उगते सूरज की ओर खुलता है।",
+              "ta": "நீங்கள் இப்போது கோயிலின் மிகப் பழமையான வெளிப்புற கோபுரமான கிழக்கு கோபுரத்தின் அருகில் உள்ளீர்கள்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Its earliest sections were raised in the early 13th century, while outside the gate Tirumala Nayak built the 124-pillar Pudhu Mandapam in the 17th century.",
+              "hi": "इसके शुरुआती हिस्से 13वीं सदी में बने थे, और द्वार के बाहर 17वीं सदी में तिरुमल नायक ने 124 स्तंभों वाला पुदु मंडपम बनवाया।",
+              "ta": "இதன் ஆரம்பப் பகுதி 13-ஆம் நூற்றாண்டில் கட்டப்பட்டது. இதற்கு வெளியே 17-ஆம் நூற்றாண்டில் திருமலை நாயக்கர் 124 தூண்கள் கொண்ட புது மண்டபத்தைக் கட்டினார்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look along the stone columns of Ashta Shakthi and Pudhu Mandapam to spot sculptures of deities and royal Madurai Nayak patrons.",
+              "hi": "अष्ट शक्ति और पुदु मंडपम के पत्थरों पर देवताओं के साथ मदुरै नायक राजाओं की नक्काशीदार मूर्तियाँ देखें।",
+              "ta": "அஷ்டசக்தி மண்டபம் மற்றும் புது மண்டபத் தூண்களில் உள்ள தெய்வச் சிற்பங்களையும் நாயக்க மன்னர் சிலைகளையும் கவனியுங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "This completes our walk through the Meenakshi Amman Temple. You can end your tour on the map or ask me any remaining question.",
+              "hi": "इसके साथ मीनाक्षी अम्मन मंदिर की हमारी सैर पूरी होती है। आप नक्शे पर टूर समाप्त कर सकते हैं या कोई भी सवाल पूछ सकते हैं।",
+              "ta": "இத்துடன் மதுரை மீனாட்சி அம்மன் கோயில் சுற்றுலா நிறைவடைகிறது. வரைபடத்தில் சுற்றுலாவை முடிக்கலாம் அல்லது மேலும் கேள்வி கேட்கலாம்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-east-oldest",
+            "intents": [
+              "oldest",
+              "sabse purana",
+              "pazhaya",
+              "pudhu mandapam",
+              "tirumala"
+            ],
+            "answer": {
+              "en": "The East Gopuram is the oldest of the outer gateway towers, dating to the early 13th century. Just outside it sits Pudhu Mandapam, added by Tirumala Nayak in the 17th century.",
+              "hi": "पूर्व गोपुरम सबसे पुराना बाहरी गोपुरम है, जो 13वीं सदी की शुरुआत का है। इसके ठीक बाहर 17वीं सदी में तिरुमल नायक द्वारा बनवाया गया पुदु मंडपम है।",
+              "ta": "கிழக்கு கோபுரம் 13-ஆம் நூற்றாண்டைச் சேர்ந்த மிகப் பழமையான வெளிப்புற கோபுரமாகும். இதன் எதிரே திருமலை நாயக்கர் 17-ஆம் நூற்றாண்டில் புது மண்டபத்தைக் கட்டினார்."
+            },
+            "source": "Wikipedia (Meenakshi Temple)"
+          }
+        ]
+      }
+    ]
+  }
+}

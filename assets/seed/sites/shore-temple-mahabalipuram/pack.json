@@ -1,0 +1,458 @@
+{
+  "packVersion": 1,
+  "siteId": "shore-temple-mahabalipuram",
+  "languages": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "tileBbox": {
+    "south": 12.6131,
+    "west": 80.1958,
+    "north": 12.6199,
+    "east": 80.2027,
+    "minZoom": 15,
+    "maxZoom": 17
+  },
+  "files": [],
+  "site": {
+    "id": "shore-temple-mahabalipuram",
+    "name": {
+      "en": "Shore Temple",
+      "hi": "तट मंदिर, महाबलीपुरम",
+      "ta": "மாமல்லபுரம் கடற்கரைக் கோயில்"
+    },
+    "city": "Mahabalipuram",
+    "state": "Tamil Nadu",
+    "lat": 12.6166,
+    "lng": 80.1994,
+    "radiusM": 600,
+    "type": "temple",
+    "unesco": true,
+    "timings": "06:00-18:00",
+    "entryFeeINR": {
+      "indian": 40,
+      "foreigner": 600
+    },
+    "bestTimeToVisit": "Oct-Feb, sunrise by the sea",
+    "durationMin": 60,
+    "summary": {
+      "en": "Overlooking the Bay of Bengal at Mamallapuram, the Shore Temple was built with sculpted granite blocks during the Pallava dynasty under Narasimhavarman II (Rajasimha) around 700–728 CE. Designated a UNESCO World Heritage Site in 1984, it is one of the oldest structural stone temples in South India.",
+      "hi": "मामल्लपुरम में बंगाल की खाड़ी के किनारे बना तट मंदिर पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह) के शासनकाल में लगभग 700–728 ईस्वी के बीच तराशे गए ग्रेनाइट पत्थरों से बना था। 1984 में यूनेस्को विश्व धरोहर घोषित यह दक्षिण भारत के सबसे पुराने संरचनात्मक पत्थर के मंदिरों में से एक है।",
+      "ta": "மாமல்லபுரத்தில் வங்காள விரிகுடாவைப் பார்த்தவாறு அமைந்துள்ள கடற்கரைக் கோயில், பல்லவ மன்னர் இரண்டாம் நரசிம்மவர்மன் (இராஜசிம்மன்) காலத்தில் கி.பி. 700–728 அளவில் கருங்கற்களால் கட்டப்பட்டது. 1984-இல் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாக அறிவிக்கப்பட்ட இது, தென்னிந்தியாவின் மிகப் பழமையான கட்டுமானக் கோயில்களில் ஒன்றாகும்."
+    },
+    "thumbnail": "assets/images/shore_temple.jpg",
+    "imageAttribution": "Wikimedia Commons, Swarna1311, CC BY-SA 4.0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Shore_Temple",
+      "https://www.wikidata.org/wiki/Q1144279"
+    ],
+    "qa": [
+      {
+        "id": "shore-site-built",
+        "intents": [
+          "who built",
+          "who constructed",
+          "kisne banaya",
+          "kisne banwaya",
+          "yaar kattina",
+          "pallava",
+          "rajasimha"
+        ],
+        "answer": {
+          "en": "The structural Shore Temple complex was built in the early 8th century CE under Pallava king Narasimhavarman II, also known as Rajasimha (700–728 CE).",
+          "hi": "तट मंदिर परिसर का निर्माण 8वीं शताब्दी ईस्वी की शुरुआत में पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह, 700–728 ईस्वी) के समय हुआ था।",
+          "ta": "கடற்கரைக் கோயில் 8-ஆம் நூற்றாண்டின் தொடக்கத்தில் பல்லவ மன்னர் இரண்டாம் நரசிம்மவர்மன் எனப்படும் இராஜசிம்மனால் (கி.பி. 700–728) கட்டப்பட்டது."
+        },
+        "source": "Wikipedia (Shore Temple)"
+      },
+      {
+        "id": "shore-site-age",
+        "intents": [
+          "how old",
+          "when was it built",
+          "kitna purana",
+          "evvalavu pazhaiyathu",
+          "unesco",
+          "1984"
+        ],
+        "answer": {
+          "en": "Dating to around 700–728 CE, the Shore Temple is roughly 1,300 years old and was listed as part of the UNESCO Group of Monuments at Mahabalipuram in 1984.",
+          "hi": "लगभग 700–728 ईस्वी में बना यह मंदिर करीब 1,300 वर्ष पुराना है और 1984 में इसे यूनेस्को विश्व धरोहर सूची में शामिल किया गया।",
+          "ta": "கி.பி. 700–728 காலத்தைச் சேர்ந்த இக்கோயில் சுமார் 1,300 ஆண்டுகள் பழமையானது; 1984-இல் யுனெஸ்கோ பாரம்பரியத் தலமாக அறிவிக்கப்பட்டது."
+        },
+        "source": "Wikipedia (Shore Temple)"
+      },
+      {
+        "id": "shore-site-legend",
+        "intents": [
+          "seven pagodas",
+          "tsunami",
+          "sea",
+          "submerged",
+          "legend",
+          "samudra"
+        ],
+        "answer": {
+          "en": "Legend says six companion temples once stood beside this one, leading European sailors to call the coast the Seven Pagodas. After the 2004 Indian Ocean tsunami, submerged granite structures were briefly exposed near the shoreline.",
+          "hi": "किंवदंती है कि इसके साथ छह अन्य मंदिर भी थे, इसलिए यूरोपीय नाविकों ने इसे सेवन पगोडा कहा। 2004 की सुनामी के दौरान समुद्र किनारे डूबे हुए कुछ प्राचीन पत्थर के ढाँचे दिखाई दिए थे।",
+          "ta": "மரபுக் கதைப்படி இதனுடன் சேர்த்து ஏழு கோயில்கள் இருந்ததாகவும், அதனால் ஐரோப்பிய மாலுமிகள் இதனை செவன் பகோடாஸ் என அழைத்ததாகவும் கூறப்படுகிறது. 2004 சுனாமியின்போது கடலுக்குள் இருந்த சில கற்கட்டுமானங்கள் வெளிப்பட்டன."
+        },
+        "source": "Wikipedia (Shore Temple)"
+      }
+    ],
+    "pois": [
+      {
+        "id": "shore-seashore-overview",
+        "order": 1,
+        "name": {
+          "en": "Seashore Overview & Seven Pagodas View",
+          "hi": "समुद्र तट दृश्य और सेवन पगोडा कथा",
+          "ta": "கடற்கரைக் காட்சிப் பகுதி"
+        },
+        "lat": 12.6166,
+        "lng": 80.1997,
+        "triggerRadiusM": 25,
+        "durationSec": 65,
+        "shortFact": {
+          "en": "8th-century Pallava port landmark overlooking the Bay of Bengal; UNESCO site since 1984.",
+          "hi": "बंगाल की खाड़ी पर स्थित 8वीं सदी का पल्लव बंदरगाह स्मारक, 1984 से यूनेस्को धरोहर।",
+          "ta": "வங்காள விரிகுடாவைப் பார்த்தவாறு நிற்கும் 8-ஆம் நூற்றாண்டு பல்லவத் துறைமுகச் சின்னம்."
+        },
+        "facts": {
+          "builtBy": "Narasimhavarman II (Rajasimha), Pallava dynasty",
+          "period": "Early 8th century CE (~700–728 CE)",
+          "style": "Early South Indian structural granite temple",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "images": [
+          {
+            "file": "assets/images/shore_temple.jpg",
+            "attribution": "Wikimedia Commons, Swarna1311, CC BY-SA 4.0"
+          }
+        ],
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Standing on the edge of the Bay of Bengal, you are looking at the Shore Temple of Mamallapuram, a busy Pallava sea port in the 8th century.",
+              "hi": "बंगाल की खाड़ी के किनारे खड़े होकर आप मामल्लपुरम का तट मंदिर देख रहे हैं, जो 8वीं सदी में पल्लवों का व्यस्त बंदरगाह था।",
+              "ta": "வங்காள விரிகுடாவின் கரையில் நின்று, 8-ஆம் நூற்றாண்டில் பல்லவர்களின் முக்கியத் துறைமுகமாக விளங்கிய மாமல்லபுரம் கடற்கரைக் கோயிலைப் பார்க்கிறீர்கள்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Unlike Mahabalipuram's nearby rock-cut caves and monolithic rathas carved out of living hills, this complex was built stone upon stone from local granite.",
+              "hi": "महाबलीपुरम की पास की चट्टान काटकर बनी गुफाओं और रथों से अलग, यह मंदिर स्थानीय ग्रेनाइट के तराशे हुए पत्थरों को जोड़कर बनाया गया था।",
+              "ta": "அருகிலுள்ள குடைவரைக் கோயில்கள் மற்றும் ஒற்றைக்கல் ரதங்களைப் போல் அல்லாமல், இக்கோயில் வெட்டப்பட்ட கருங்கற்களை அடுக்கிக் கட்டப்பட்ட கட்டுமானக் கோயிலாகும்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Legend says six sister temples once lined this coast, which Marco Polo and European seafarers called the Seven Pagodas.",
+              "hi": "किंवदंती कहती है कि इस तट पर कभी छह और मंदिर थे, जिन्हें यूरोपीय नाविकों ने सेवन पगोडा नाम दिया था।",
+              "ta": "மரபுக் கதைப்படி இக்கரையில் மேலும் ஆறு கோயில்கள் இருந்ததாகவும், ஐரோப்பிய மாலுமிகள் இதனை செவன் பகோடாஸ் என அழைத்ததாகவும் கூறப்படுகிறது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Walk west from the shoreline lawn toward the taller east-facing tower, the Kshatriyasimhesvara Shrine.",
+              "hi": "अब समुद्र के किनारे वाले मैदान से पश्चिम की ओर ऊँचे पूर्वमुखी शिखर, क्षत्रियसिंहेश्वर मंदिर की ओर चलें।",
+              "ta": "இப்போது கடற்கரைப் புல்வெளியிலிருந்து மேற்கே உயரமான சத்திரியசிம்மேசுவரர் கோயில் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shore-kshatriyasimhesvara",
+        "order": 2,
+        "name": {
+          "en": "Kshatriyasimhesvara Shrine",
+          "hi": "क्षत्रियसिंहेश्वर मंदिर",
+          "ta": "சத்திரியசிம்மேசுவரர் சந்நிதி"
+        },
+        "lat": 12.6165,
+        "lng": 80.1993,
+        "triggerRadiusM": 25,
+        "durationSec": 65,
+        "shortFact": {
+          "en": "Five-storey 18-metre granite Shiva tower holding a fluted black basalt Dharalinga.",
+          "hi": "18 मीटर ऊँचा पाँच मंजिला शिव मंदिर जिसमें धारीदार काले बेसाल्ट का धारालिंग है।",
+          "ta": "18 மீட்டர் உயர ஐந்து அடுக்குச் சிவன் கோயில்; உள்ளே 16 பட்டைகளுடைய தாராலிங்கம் உள்ளது."
+        },
+        "facts": {
+          "builtBy": "Narasimhavarman II (Rajasimha)",
+          "period": "~700–728 CE",
+          "style": "Five-storey Pallava Dravidian shikhara",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "This taller eastern tower is the Kshatriyasimhesvara Shrine, built under Pallava king Narasimhavarman the Second, known as Rajasimha.",
+              "hi": "यह ऊँचा पूर्वी शिखर क्षत्रियसिंहेश्वर मंदिर है, जिसे पल्लव राजा नरसिंहवर्मन द्वितीय यानी राजसिंह ने बनवाया था।",
+              "ta": "இந்த உயரமான கிழக்கு கோபுரம் பல்லவ மன்னர் இராஜசிம்மனால் கட்டப்பட்ட சத்திரியசிம்மேசுவரர் சந்நிதியாகும்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Its five-storey pyramidal tower rises 18 metres above a 15-metre square granite base, facing east to catch the rising sun.",
+              "hi": "15 मीटर चौड़े वर्गाकार आधार पर खड़ा इसका पाँच मंजिला पिरामिडनुमा शिखर 18 मीटर ऊँचा है और उगते सूरज की ओर देखता है।",
+              "ta": "15 மீட்டர் சதுர அடித்தளத்தின் மீது ஐந்து அடுக்குகளாக 18 மீட்டர் உயர்ந்து, காலைச் சூரியனை நோக்கியபடி இது அமைந்துள்ளது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look into the inner sanctum for the sixteen-faceted black basalt Dharalinga and a carved Somaskanda family panel of Shiva, Parvati, and young Kartikeya.",
+              "hi": "गर्भगृह के भीतर सोलह पहलुओं वाले काले बेसाल्ट के धारालिंग और शिव, पार्वती व बाल कार्तिकेय के सोमस्कंद शिलापट्ट को देखें।",
+              "ta": "கருவறையின் உள்ளே 16 பட்டைகளுடைய கருங்கல் தாராலிங்கத்தையும், சிவன் பார்வதி முருகன் உள்ள சோமாஸ்கந்தர் சிற்பத்தையும் பாருங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Step around the northern corner between the two towers to view the small Anantasayana Vishnu shrine.",
+              "hi": "अब दोनों शिखरों के बीच स्थित छोटे अनंतशयन विष्णु मंदिर को देखने के लिए थोड़ा आगे बढ़ें।",
+              "ta": "இப்போது இரண்டு கோபுரங்களுக்கும் இடையே உள்ள சிறிய அனந்தசயன விஷ்ணு சந்நிதியைப் பார்க்க முன் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shore-anantasayana-vishnu",
+        "order": 3,
+        "name": {
+          "en": "Anantasayana Vishnu Shrine",
+          "hi": "अनंतशयन विष्णु मंदिर",
+          "ta": "அனந்தசயன விஷ்ணு சந்நிதி"
+        },
+        "lat": 12.6167,
+        "lng": 80.199,
+        "triggerRadiusM": 25,
+        "durationSec": 60,
+        "shortFact": {
+          "en": "Oldest part of the complex, enshrining Vishnu reclining on serpent Ananta.",
+          "hi": "परिसर का सबसे प्राचीन भाग, जहाँ शेषनाग पर शयन करते विष्णु विराजमान हैं।",
+          "ta": "ஆதிசேஷன் மீது பள்ளி கொண்ட பெருமாள் காட்சியளிக்கும் வளாகத்தின் மிகப் பழமையான பகுதி."
+        },
+        "facts": {
+          "period": "7th–early 8th century CE (earliest shrine here)",
+          "style": "Bedrock-carved Pallava Vishnu shrine",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Nestled right between the two Shiva towers is a small rectangular shrine dedicated to Anantasayana, or reclining Vishnu.",
+              "hi": "दोनों शिव शिखरों के ठीक बीच में एक छोटा आयताकार मंदिर है, जो शेषशायी भगवान विष्णु को समर्पित है।",
+              "ta": "இரண்டு சிவன் கோபுரங்களுக்கும் நடுவே அனந்தசயனப் பெருமாளுக்கு அர்ப்பணிக்கப்பட்ட சிறிய சந்நிதி அமைந்துள்ளது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "A Pallava Grantha inscription on its lintel confirms this Vishnu shrine was the earliest part excavated into the coastal bedrock.",
+              "hi": "इसके द्वार के ऊपर पल्लव ग्रंथ लिपि का शिलालेख बताता है कि तटीय चट्टान को तराशकर बनाया गया यही मंदिर यहाँ का सबसे पहला हिस्सा था।",
+              "ta": "இதன் நிலைக்கல்லில் உள்ள பல்லவ கிரந்தக் கல்வெட்டு, இப்பாறையில் முதலில் அமைக்கப்பட்ட சந்நிதி இதுவே என்பதை உறுதிப்படுத்துகிறது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Notice the outer walls carved with Krishna scenes and Vishnu on Garuda saving Gajendra, weathered softly by centuries of sea spray.",
+              "hi": "बाहरी दीवारों पर कृष्ण लीला और गजेंद्र मोक्ष की नक्काशी देखें, जो सदियों की समुद्री हवा से हल्की घिस गई है।",
+              "ta": "வெளிப்புறச் சுவர்களில் உள்ள கிருஷ்ணர் மற்றும் கஜேந்திர மோட்சச் சிற்பங்களைக் கவனியுங்கள்; கடல் காற்றால் இவை சற்றுத் தேய்ந்துள்ளன."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Move just to the western rear side to look at the smaller Rajasimhesvara Shrine.",
+              "hi": "अब ठीक पश्चिमी पिछले हिस्से में स्थित छोटे राजसिंहेश्वर मंदिर की ओर चलें।",
+              "ta": "இப்போது மேற்குப் பின்புறத்தில் உள்ள சிறிய இராஜசிம்மேசுவரர் சந்நிதியைப் பார்க்கச் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shore-rajasimhesvara",
+        "order": 4,
+        "name": {
+          "en": "Rajasimhesvara Shrine",
+          "hi": "राजसिंहेश्वर मंदिर",
+          "ta": "இராஜசிம்மேசுவரர் சந்நிதி"
+        },
+        "lat": 12.6164,
+        "lng": 80.1988,
+        "triggerRadiusM": 25,
+        "durationSec": 55,
+        "shortFact": {
+          "en": "West-facing double-storey Shiva shrine sharing the same stone platform.",
+          "hi": "एक ही चबूतरे पर बना पश्चिममुखी दो मंजिला शिव मंदिर।",
+          "ta": "ஒரே தளத்தில் அமைந்த மேற்கு நோக்கிய இரண்டு அடுக்குச் சிவன் சந்நிதி."
+        },
+        "facts": {
+          "builtBy": "Narasimhavarman II (Rajasimha)",
+          "period": "~700–728 CE",
+          "style": "Two-storey Pallava pyramidal vimana",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "This smaller, west-facing temple sharing the same stone platform is the Rajasimhesvara Shrine.",
+              "hi": "एक ही पत्थर के चबूतरे पर बना यह छोटा, पश्चिम की ओर मुख वाला मंदिर राजसिंहेश्वर मंदिर है।",
+              "ta": "ஒரே கருங்கல் தளத்தில் மேற்கு நோக்கி அமைந்துள்ள இந்தச் சிறிய கோயில் இராஜசிம்மேசுவரர் சந்நிதியாகும்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Built in two stepped tiers crowned with an octagonal Dravidian dome, it preserves panels of Ekapadamurti Shiva and a five-hooded Nagaraja.",
+              "hi": "अष्टकोणीय शिखर वाली इस दो मंजिला संरचना की बाहरी दीवारों पर एकपादमूर्ति शिव और पाँच फनों वाले नागराज की मूर्तियाँ हैं।",
+              "ta": "எட்டுப்பட்டை சிகரத்துடன் இரண்டு அடுக்குகளாக உள்ள இதன் வெளிப்புறச் சுவர்களில் ஏகபாதமூர்த்தி மற்றும் நாகராஜர் சிற்பங்கள் உள்ளன."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look along the compound boundary wall around you, lined with rows of seated Nandi bulls facing outward.",
+              "hi": "अपने चारों ओर की बाहरी दीवार पर देखें, जहाँ कतार से बैठे हुए नंदी बैल बाहर की ओर मुख किए हुए हैं।",
+              "ta": "சுற்றியுள்ள மதில் சுவர்களின் மேல் வரிசையாக அமர்ந்திருக்கும் நந்தி சிலைகளைப் பாருங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Next, walk slightly north inside the enclosure to view the excavated Miniature Shrine.",
+              "hi": "अब घेरे के भीतर थोड़ा उत्तर की ओर खुदाई में मिले लघु मंदिर को देखने चलें।",
+              "ta": "அடுத்து, வளாகத்தின் வடபுறம் சற்று நடந்து அகழ்வாராய்ச்சியில் கண்டறியப்பட்ட சிறிய வட்டக் கோயிலைப் பாருங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shore-miniature-shrine",
+        "order": 5,
+        "name": {
+          "en": "Miniature Shrine & Bhuvaraha Enclosure",
+          "hi": "लघु मंदिर और भूवराह कुंड",
+          "ta": "சிறிய வட்டக் கோயில் மற்றும் பூவராகர் சிற்பம்"
+        },
+        "lat": 12.6169,
+        "lng": 80.1991,
+        "triggerRadiusM": 25,
+        "durationSec": 55,
+        "shortFact": {
+          "en": "Excavated in 1990 by ASI, featuring a rare bedrock-carved circular shrine and Varaha relief.",
+          "hi": "1990 में ASI द्वारा खुदाई में मिला अनूठा वृत्ताकार मंदिर और भूवराह मूर्ति।",
+          "ta": "1990-இல் தொல்லியல் துறையால் கண்டறியப்பட்ட அரிய வட்ட வடிவச் சிறிய கோயில்."
+        },
+        "facts": {
+          "period": "7th–8th century CE; excavated 1990",
+          "style": "Single-tier circular vesara bedrock shrine",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Here in a sunken stone enclosure sits a miniature circular shrine, uncovered by the Archaeological Survey of India in 1990.",
+              "hi": "यहाँ एक गहरे पत्थर के घेरे में छोटा वृत्ताकार मंदिर है, जिसे भारतीय पुरातत्व सर्वेक्षण ने 1990 में खोजा था।",
+              "ta": "இங்குள்ள பள்ளமான பகுதியில் இந்தியத் தொல்லியல் துறையால் 1990-இல் கண்டறியப்பட்ட சிறிய வட்ட வடிவக் கோயில் உள்ளது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Carved partly out of bedrock with a sixteen-sided base, it carries Pallava-Grantha inscriptions comparing king Rajasimha to Arjuna.",
+              "hi": "चट्टान से तराशे सोलह पहलुओं वाले आधार पर बने इस मंदिर में पल्लव-ग्रंथ लिपि के अभिलेख राजा राजसिंह की तुलना अर्जुन से करते हैं।",
+              "ta": "பதினாறு பட்டை அடித்தளத்துடன் அமைந்த இதில், இராஜசிம்மனை அர்ஜுனனுடன் ஒப்பிடும் பல்லவ கிரந்தக் கல்வெட்டு உள்ளது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look into the well-like pit for the broken Bhuvaraha sculpture, portraying Vishnu's boar avatar diving as if beneath coastal waters.",
+              "hi": "कुंड जैसी संरचना के भीतर टूटी हुई भूवराह मूर्ति को देखें, जिसमें भगवान वराह जल में गोता लगाते दिखाए गए हैं।",
+              "ta": "கிணறு போன்ற பகுதியின் உள்ளே கடலில் மூழ்குவது போல் செதுக்கப்பட்டுள்ள பூவராகர் சிற்பத்தைப் பாருங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Walk across to the southern side of the enclosure to see the Lion Monolith and Durga panel.",
+              "hi": "अब घेरे के दक्षिणी हिस्से में सिंह एकाश्म और दुर्गा पैनल को देखने के लिए चलें।",
+              "ta": "இப்போது வளாகத்தின் தென்புறம் சென்று ஒற்றைக்கல் சிங்கத்தையும் துர்கை சிற்பத்தையும் பாருங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "shore-lion-durga",
+        "order": 6,
+        "name": {
+          "en": "Lion Monolith & Durga Panel",
+          "hi": "एकाश्म सिंह और दुर्गा शिलापट्ट",
+          "ta": "ஒற்றைக்கல் சிங்கம் மற்றும் துர்கை சிற்பம்"
+        },
+        "lat": 12.6161,
+        "lng": 80.1991,
+        "triggerRadiusM": 25,
+        "durationSec": 55,
+        "shortFact": {
+          "en": "Carved granite lion monolith with a chest shrine cavity and Mahishasuramardini Durga relief.",
+          "hi": "ग्रेनाइट से तराशा एकाश्म सिंह जिसके पीछे महिषासुरमर्दिनी दुर्गा की मूर्ति है।",
+          "ta": "மார்புப் பகுதியில் சிறிய சந்நிதியும் பின்புறம் துர்கை சிற்பமும் கொண்ட சிங்கச் சிலை."
+        },
+        "facts": {
+          "period": "Early 8th century CE (Pallava)",
+          "style": "Monolithic granite sculpture",
+          "source": "Wikipedia (Shore Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "On the southern lawn stands a sculpted monolithic lion with a square hollow carved straight into its chest.",
+              "hi": "दक्षिणी मैदान में एक एकाश्म सिंह की मूर्ति खड़ी है, जिसकी छाती में एक चौकोर खोखली जगह तराशी गई है।",
+              "ta": "தெற்குப் புல்வெளியில் மார்புப் பகுதியில் சிறிய சதுரக் குழியுடன் கூடிய ஒற்றைக்கல் சிங்கச் சிலை நிற்கிறது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Archaeologists note that the cavity inside the lion's torso once held a small shrine, while its open mouth evokes the goddess's guardian mount.",
+              "hi": "पुरातत्वविदों के अनुसार सिंह के सीने के भीतर बना यह हिस्सा कभी छोटा गर्भगृह रहा होगा, और यह देवी के वाहन का प्रतीक है।",
+              "ta": "சிங்கத்தின் மார்புப் பகுதிக்குள் ஒரு காலத்தில் சிறிய சந்நிதி இருந்திருக்கலாம் எனத் தொல்லியல் அறிஞர்கள் கருதுகின்றனர்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Walk behind the lion to see the carved relief of Durga as Mahishasuramardini, framed softly against the sea breeze and lawns.",
+              "hi": "सिंह के पीछे जाकर महिषासुरमर्दिनी दुर्गा का शिलापट्ट देखें, जो समुद्री हवाओं के बीच पल्लव मूर्तिकला की सुंदर मिसाल है।",
+              "ta": "சிங்கத்தின் பின்புறம் சென்று மகிஷாசுரமர்த்தினி துர்கையின் சிற்பத்தைக் காணுங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "That concludes our Shore Temple walk. End the tour on the map whenever you are ready, or ask me a question about the Pallavas.",
+              "hi": "इसके साथ तट मंदिर की सैर पूरी होती है। जब चाहें नक्शे पर टूर समाप्त करें, या पल्लव इतिहास से जुड़ा कोई सवाल पूछें।",
+              "ta": "இத்துடன் கடற்கரைக் கோயில் சுற்றுலா நிறைவடைகிறது. தயாரானதும் சுற்றுலாவை முடிக்கலாம் அல்லது பல்லவர் வரலாறு குறித்துக் கேட்கலாம்."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

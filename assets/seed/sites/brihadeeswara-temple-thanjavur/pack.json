@@ -1,0 +1,520 @@
+{
+  "packVersion": 1,
+  "siteId": "brihadeeswara-temple-thanjavur",
+  "languages": [
+    "en",
+    "hi",
+    "ta"
+  ],
+  "tileBbox": {
+    "south": 10.7795,
+    "west": 79.1283,
+    "north": 10.7867,
+    "east": 79.136,
+    "minZoom": 15,
+    "maxZoom": 17
+  },
+  "files": [],
+  "site": {
+    "id": "brihadeeswara-temple-thanjavur",
+    "name": {
+      "en": "Brihadeeswara Temple",
+      "hi": "बृहदीश्वर मंदिर",
+      "ta": "தஞ்சைப் பெருவுடையார் கோயில்"
+    },
+    "city": "Thanjavur",
+    "state": "Tamil Nadu",
+    "lat": 10.7828,
+    "lng": 79.1318,
+    "radiusM": 600,
+    "type": "temple",
+    "unesco": true,
+    "timings": "06:00-12:30, 16:00-20:30",
+    "entryFeeINR": {
+      "indian": 0,
+      "foreigner": 0
+    },
+    "bestTimeToVisit": "Oct-Mar, sunrise or late afternoon",
+    "durationMin": 75,
+    "summary": {
+      "en": "Built by Chola emperor Rajaraja I between 1003 and 1010 CE in Thanjavur, Brihadeeswara Temple is a granite masterpiece of Tamil architecture. Dedicated to Shiva, it has remained a living temple for over a thousand years and is a UNESCO World Heritage Site.",
+      "hi": "तंजौर में चोल सम्राट राजराज प्रथम द्वारा 1003 से 1010 ईस्वी के बीच निर्मित बृहदीश्वर मंदिर ग्रेनाइट वास्तुकला की एक अद्भुत कृति है। भगवान शिव को समर्पित यह जीवंत मंदिर एक हजार से अधिक वर्षों से पूजित है और यूनेस्को विश्व धरोहर स्थल है।",
+      "ta": "தஞ்சாவூரில் முதலாம் இராசராச சோழனால் கி.பி. 1003 முதல் 1010 வரை கட்டப்பட்ட பெருவுடையார் கோயில், கருங்கல் கட்டடக்கலையின் உச்சமாகத் திகழ்கிறது. ஆயிரம் ஆண்டுகளுக்கும் மேலாக வழிபாட்டில் உள்ள இக்கோயில் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாகும்."
+    },
+    "thumbnail": "assets/images/brihadeeswara.jpg",
+    "imageAttribution": "Wikimedia Commons, Rainer Halama / UnpetitproleX, CC BY-SA 4.0",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Brihadisvara_Temple",
+      "https://www.wikidata.org/wiki/Q916943"
+    ],
+    "qa": [
+      {
+        "id": "brihadeeswara-site-built",
+        "intents": [
+          "who built",
+          "who constructed",
+          "kisne banaya",
+          "kisne banwaya",
+          "yaar kattina",
+          "rajaraja",
+          "builder"
+        ],
+        "answer": {
+          "en": "Brihadeeswara Temple, originally named Rajarajesvaram, was commissioned by Chola emperor Rajaraja I and completed around 1010 CE.",
+          "hi": "मूल रूप से राजराजेश्वरम कहलाने वाला बृहदीश्वर मंदिर चोल सम्राट राजराज प्रथम द्वारा बनवाया गया था और लगभग 1010 ईस्वी में पूरा हुआ।",
+          "ta": "முதலில் இராசராசேச்சரம் என அழைக்கப்பட்ட பெருவுடையார் கோயில், சோழப் பேரரசர் முதலாம் இராசராச சோழனால் சுமார் கி.பி. 1010-இல் கட்டி முடிக்கப்பட்டது."
+        },
+        "source": "Wikipedia (Brihadisvara Temple)"
+      },
+      {
+        "id": "brihadeeswara-site-age",
+        "intents": [
+          "how old",
+          "when was it built",
+          "kitna purana",
+          "evvalavu pazhaiyathu",
+          "1010",
+          "age",
+          "unesco"
+        ],
+        "answer": {
+          "en": "It was completed in 1010 CE, making the main temple over 1,000 years old. It is part of the UNESCO World Heritage Great Living Chola Temples.",
+          "hi": "यह 1010 ईस्वी में पूरा हुआ था, यानी मुख्य मंदिर एक हजार से अधिक वर्ष पुराना है। यह यूनेस्को की ग्रेट लिविंग चोल टेंपल्स धरोहर का हिस्सा है।",
+          "ta": "கி.பி. 1010-இல் கட்டி முடிக்கப்பட்ட இக்கோயில் ஆயிரம் ஆண்டுகளுக்கு மேல் பழமையானது. இது யுனெஸ்கோவின் வாழும் சோழர் கோயில்கள் பட்டியலில் உள்ளது."
+        },
+        "source": "Wikipedia (Brihadisvara Temple)"
+      }
+    ],
+    "pois": [
+      {
+        "id": "brihadeeswara-keralantakan-gopuram",
+        "order": 1,
+        "name": {
+          "en": "Keralantakan Gopuram",
+          "hi": "केरलान्तकन गोपुरम",
+          "ta": "கேரளாந்தகன் திருவாசல்"
+        },
+        "lat": 10.7828,
+        "lng": 79.133,
+        "triggerRadiusM": 25,
+        "durationSec": 55,
+        "shortFact": {
+          "en": "Outer Chola eastern gateway named after a royal title of Rajaraja I.",
+          "hi": "राजराज प्रथम की उपाधि पर नामित चोल कालीन पूर्वी प्रवेश द्वार।",
+          "ta": "முதலாம் இராசராச சோழனின் பட்டப்பெயர் தாங்கிய கிழக்கு நுழைவு கோபுரம்."
+        },
+        "facts": {
+          "builtBy": "Rajaraja Chola I",
+          "period": "Early 11th century CE (~1010 CE)",
+          "style": "Chola granite gateway",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "images": [
+          {
+            "file": "assets/images/brihadeeswara.jpg",
+            "attribution": "Wikimedia Commons, Rainer Halama / UnpetitproleX, CC BY-SA 4.0"
+          }
+        ],
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "You are entering through the Keralantakan Tiruvasal, the grand eastern gateway built in the early 11th century.",
+              "hi": "आप 11वीं सदी की शुरुआत में बने भव्य पूर्वी द्वार, केरलान्तकन तिरुवासल से अंदर प्रवेश कर रहे हैं।",
+              "ta": "நீங்கள் 11-ஆம் நூற்றாண்டின் தொடக்கத்தில் கட்டப்பட்ட கேரளாந்தகன் திருவாசல் வழியாக உள்ளே நுழைகிறீர்கள்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Keralantakan was a victory title of Chola emperor Rajaraja the First, who built this temple out of solid granite.",
+              "hi": "केरलान्तकन चोल सम्राट राजराज प्रथम की उपाधि थी, जिन्होंने यह पूरा विशाल मंदिर ठोस ग्रेनाइट से बनवाया था।",
+              "ta": "கேரளாந்தகன் என்பது இக்கோயிலைக் கருங்கல்லால் கட்டிய முதலாம் இராசராச சோழனின் வெற்றிப் பட்டமாகும்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Notice the outer stone walls beside the moat line, fortified centuries later while keeping the axial eastern approach clear.",
+              "hi": "दीवारों के बाहरी हिस्से को देखें, जिन्हें सदियों बाद मजबूत किया गया, फिर भी पूर्व से सीधा रास्ता खुला रखा गया।",
+              "ta": "வெளிப்புற மதில் சுவர்களைப் பாருங்கள்; நூற்றாண்டுகளுக்குப் பிறகு இவை வலுப்படுத்தப்பட்டாலும் நேர்க்கோட்டுப் பாதை பாதுகாக்கப்பட்டது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Walk straight west through the second inner gate toward the open courtyard and the giant Nandi pavilion.",
+              "hi": "दूसरे भीतरी द्वार से सीधे पश्चिम की ओर खुले आँगन और विशाल नंदी मंडप की तरफ चलें।",
+              "ta": "இரண்டாவது நுழைவாயில் வழியாக நேராக மேற்கே திறந்த வெளிமுற்றத்தில் உள்ள பெரிய நந்தி மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-nandi-pavilion",
+        "order": 2,
+        "name": {
+          "en": "Nandi Pavilion",
+          "hi": "नंदी मंडप",
+          "ta": "நந்தி மண்டபம்"
+        },
+        "lat": 10.7828,
+        "lng": 79.1322,
+        "triggerRadiusM": 25,
+        "durationSec": 55,
+        "shortFact": {
+          "en": "Monolithic 25-tonne stone Nandi facing the main Shiva sanctum.",
+          "hi": "मुख्य शिव गर्भगृह की ओर देखता 25 टन का एकाश्म नंदी।",
+          "ta": "முதன்மைச் சந்நிதியை நோக்கியுள்ள 25 டன் எடையுள்ள ஒரே கல்லால் ஆன நந்தி."
+        },
+        "facts": {
+          "builtBy": "Nayaka era pavilion housing monolithic Nandi",
+          "period": "16th–17th century CE pavilion",
+          "style": "Monolithic granite sculpture",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Directly ahead sits the Nandi Pavilion, framing one of the largest monolithic stone bulls in India.",
+              "hi": "ठीक सामने नंदी मंडप है, जिसमें भारत की सबसे बड़ी एकाश्म नंदी प्रतिमाओं में से एक विराजमान है।",
+              "ta": "உங்கள் எதிரே உள்ள நந்தி மண்டபத்தில் இந்தியாவின் மிகப்பெரிய ஒற்றைக்கல் நந்தி சிலைகளில் ஒன்று அமைந்துள்ளது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Carved from a single block of stone, this seated Nandi weighs roughly 25 tonnes and measures 6 metres long.",
+              "hi": "एक ही विशाल पत्थर से तराशे गए इस नंदी का वजन लगभग 25 टन और लंबाई करीब 6 मीटर है।",
+              "ta": "ஒரே கருங்கல்லில் செதுக்கப்பட்ட இந்த நந்தி சுமார் 25 டன் எடையும் 6 மீட்டர் நீளமும் கொண்டது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look at the ornate mandapa pillars around it, added in the Nayaka period centuries after Rajaraja Chola's original temple.",
+              "hi": "इसके चारों ओर बने सजावटी स्तंभों को देखें, जिन्हें राजराज चोल के बाद नायक काल में जोड़ा गया था।",
+              "ta": "நந்தியைச் சுற்றியுள்ள மண்டபத் தூண்களைக் கவனியுங்கள்; இவை சோழர் காலத்திற்குப் பிறகு நாயக்கர் காலத்தில் அமைக்கப்பட்டவை."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Continue west toward the towering sanctuary ahead, the Rajarajesvaram vimana.",
+              "hi": "अब पश्चिम की ओर सामने खड़े विशाल राजराजेश्वरम विमान यानी मुख्य शिखर की ओर बढ़ें।",
+              "ta": "மேற்கே பிரம்மாண்டமாக உயர்ந்து நிற்கும் இராசராசேச்சரம் விமானத்தை நோக்கி முன்னேறுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-vimana",
+        "order": 3,
+        "name": {
+          "en": "Rajarajesvaram Vimana",
+          "hi": "राजराजेश्वरम विमान (मुख्य शिखर)",
+          "ta": "இராசராசேச்சரம் விமானம்"
+        },
+        "lat": 10.7828,
+        "lng": 79.1314,
+        "triggerRadiusM": 25,
+        "durationSec": 75,
+        "shortFact": {
+          "en": "63–66 metre granite sanctuary tower completed by 1010 CE above a massive Shiva linga.",
+          "hi": "1010 ईस्वी तक बना लगभग 66 मीटर ऊँचा ग्रेनाइट शिखर और विशाल शिवलिंग।",
+          "ta": "கி.பி. 1010-இல் கட்டி முடிக்கப்பட்ட சுமார் 66 மீட்டர் உயரக் கருங்கல் விமானம்."
+        },
+        "facts": {
+          "builtBy": "Rajaraja Chola I",
+          "period": "1003–1010 CE",
+          "style": "Imperial Chola Dravidian vimana",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Towering over the courtyard is the Rajarajesvaram vimana, completed around 1010 CE by Chola emperor Rajaraja the First.",
+              "hi": "आँगन के ऊपर यह विशाल राजराजेश्वरम विमान खड़ा है, जिसे चोल सम्राट राजराज प्रथम ने लगभग 1010 ईस्वी में पूरा करवाया।",
+              "ta": "முற்றத்தின் மேல் உயர்ந்து நிற்கும் இந்த இராசராசேச்சரம் விமானம், சுமார் கி.பி. 1010-இல் முதலாம் இராசராச சோழனால் கட்டி முடிக்கப்பட்டது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Rising roughly 66 metres in sixteen tapering storeys of granite, it houses Brihadeeswara, a colossal 8.7-metre Shiva linga.",
+              "hi": "ग्रेनाइट की सोलह क्रमशः संकरी होती मंजिलों में लगभग 66 मीटर ऊँचा यह शिखर 8.7 मीटर ऊँचे विशाल शिवलिंग के ऊपर बना है।",
+              "ta": "பதினாறு அடுக்குகளாகச் சுமார் 66 மீட்டர் உயரத்திற்குக் கருங்கல்லால் கட்டப்பட்ட இதன் கருவறையில் 8.7 மீட்டர் உயர சிவலிங்கம் உள்ளது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look right to the crown. A cupola-shaped stone block sits atop an 80-ton granite slab; historians still propose theories such as a long earthen ramp used to haul it up.",
+              "hi": "शिखर के शीर्ष को देखें। 80 टन के आधार पत्थर के ऊपर गुंबदनुमा शिखर पत्थर रखा है; इतिहासकार इसे चढ़ाने के लिए लंबी मिट्टी की ढलान की थ्योरी बताते हैं।",
+              "ta": "விமானத்தின் உச்சியைப் பாருங்கள். 80 டன் எடையுள்ள அடித்தளக் கல்லின் மேல் கலசக் கல் உள்ளது; இதனைச் சரிவுப் பாதை வழியாக மேலேற்றியிருக்கலாம் என ஆய்வாளர்கள் கருதுகின்றனர்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Walk along the outer wall toward the southern side of the sanctum to inspect the cloister and fresco corridor.",
+              "hi": "अब गर्भगृह की दक्षिणी दीवार के पास परिक्रमा पथ और भित्तिचित्र गलियारे की ओर चलें।",
+              "ta": "இப்போது கருவறையின் தென்புறமுள்ள திருச்சுற்று மற்றும் சோழர் ஓவியக் கூடத்தை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ],
+        "qa": [
+          {
+            "id": "qa-vimana-capstone",
+            "intents": [
+              "top stone",
+              "capstone",
+              "80 ton",
+              "ramp",
+              "height",
+              "how tall",
+              "66"
+            ],
+            "answer": {
+              "en": "The vimana rises roughly 63 to 66 metres. An 80-ton square granite block crowns the upper storeys under the cupola-shaped sikhara; building a miles-long inclined earthen ramp is a widely discussed theory for how Chola builders raised it.",
+              "hi": "मुख्य विमान लगभग 63 से 66 मीटर ऊँचा है। इसके ऊपर 80 टन का ग्रेनाइट खंड रखा है; इसे ऊपर पहुँचाने के लिए लंबी ढलान (रैंप) बनाने की थ्योरी सबसे चर्चित है।",
+              "ta": "இந்த விமானம் சுமார் 63 முதல் 66 மீட்டர் உயரமுடையது. உச்சியில் உள்ள 80 டன் எடையுள்ள கருங்கல்லை நீண்ட சாய்தளப் பாதை வழியாகக் கொண்டு சென்றிருக்கலாம் என்ற கோட்பாடு நிலவுகிறது."
+            },
+            "source": "Wikipedia (Brihadisvara Temple)"
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-fresco-corridor",
+        "order": 4,
+        "name": {
+          "en": "Cloister & Chola Fresco Corridor",
+          "hi": "प्रदक्षिणा और चोल भित्तिचित्र गलियारा",
+          "ta": "திருச்சுற்று மற்றும் சோழர் ஓவியக் கூடம்"
+        },
+        "lat": 10.7825,
+        "lng": 79.1313,
+        "triggerRadiusM": 25,
+        "durationSec": 65,
+        "shortFact": {
+          "en": "Double-walled passage preserving 1,000-year-old Chola natural-pigment murals.",
+          "hi": "गर्भगृह के चारों ओर का गलियारा जहाँ 1,000 साल पुराने चोल भित्तिचित्र सुरक्षित हैं।",
+          "ta": "ஆயிரம் ஆண்டுகள் பழமையான சோழர் இயற்கை வண்ணச் சுவரோவியங்கள் உள்ள திருச்சுற்று."
+        },
+        "facts": {
+          "builtBy": "Chola artists (11th c.); Nayak murals later layered",
+          "period": "11th & 17th century CE",
+          "style": "Wet-limestone frescoes & Chola inscriptions",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Surrounding the sanctum is a covered circumambulation corridor and colonnaded veranda running 450 metres around the courtyard.",
+              "hi": "गर्भगृह के चारों ओर ढका हुआ परिक्रमा पथ और आँगन में 450 मीटर लंबा स्तंभयुक्त गलियारा बना है।",
+              "ta": "கருவறையைச் சுற்றியுள்ள உள் திருச்சுற்றும், முற்றத்தைச் சுற்றி 450 மீட்டர் நீளமுள்ள மண்டபத் தொடரும் அமைந்துள்ளன."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Hidden behind the sanctum walls are 11th-century Chola frescoes painted with natural pigments on wet lime plaster, rediscovered in 1931.",
+              "hi": "गर्भगृह की भीतरी दीवारों पर 11वीं सदी के चोल भित्तिचित्र हैं, जिन्हें गीले चूने के प्लास्टर पर प्राकृतिक रंगों से बनाया गया था और 1931 में फिर से खोजा गया।",
+              "ta": "கருவறைச் சுவர்களில் ஈர சுண்ணாம்புச் சாந்தின் மீது இயற்கை வண்ணங்களால் தீட்டப்பட்ட 11-ஆம் நூற்றாண்டு சோழர் ஓவியங்கள் 1931-இல் கண்டறியப்பட்டன."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Notice also the Tamil and Grantha inscriptions along the stone plinth, recording Rajaraja Chola's gifts and over 600 temple workers.",
+              "hi": "पत्थर के आधार पर खुदे तमिल और ग्रंथ लिपि के अभिलेखों को देखें, जिनमें राजराज चोल के दान और 600 से अधिक मंदिर कर्मियों का विवरण है।",
+              "ta": "அடித்தளக் கற்களில் உள்ள தமிழ் மற்றும் கிரந்த கல்வெட்டுகளைக் கவனியுங்கள்; இவை இராசராசனின் கொடைகளையும் 600-க்கும் மேற்பட்ட பணியாளர்களையும் பதிவு செய்துள்ளன."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Next, walk around the western courtyard corner to the north-west to see the Subrahmanya Shrine.",
+              "hi": "अब पश्चिमी कोने से घूमकर उत्तर-पश्चिम दिशा में सुब्रह्मण्य मंदिर की ओर जाएँ।",
+              "ta": "அடுத்து, மேற்கு மூலையைக் கடந்து வடமேற்கில் உள்ள சுப்பிரமணியர் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-subrahmanya-shrine",
+        "order": 5,
+        "name": {
+          "en": "Subrahmanya Shrine",
+          "hi": "सुब्रह्मण्य मंदिर",
+          "ta": "சுப்பிரமணியர் சந்நிதி"
+        },
+        "lat": 10.7832,
+        "lng": 79.1313,
+        "triggerRadiusM": 25,
+        "durationSec": 50,
+        "shortFact": {
+          "en": "Ornate Nayaka-era Kartikeya shrine renowned for fine stone carving.",
+          "hi": "नायक काल का सुंदर कार्तिकेय मंदिर जो अपनी बारीक पत्थर की नक्काशी के लिए प्रसिद्ध है।",
+          "ta": "நுணுக்கமான கற்சிற்பங்களுக்குப் பெயர் பெற்ற நாயக்கர் கால முருகன் சந்நிதி."
+        },
+        "facts": {
+          "period": "16th–17th century CE (Nayaka period)",
+          "style": "Ornate Nayak sandstone/granite carving",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "In the northwestern courtyard stands the Subrahmanya Shrine, dedicated to Murugan or Kartikeya.",
+              "hi": "आँगन के उत्तर-पश्चिमी हिस्से में भगवान मुरुगन यानी कार्तिकेय को समर्पित सुब्रह्मण्य मंदिर स्थित है।",
+              "ta": "முற்றத்தின் வடமேற்குப் பகுதியில் முருகப்பெருமானுக்கு அர்ப்பணிக்கப்பட்ட சுப்பிரமணியர் சந்நிதி அமைந்துள்ளது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Added during the Nayaka era in the 16th and 17th centuries, it blends gracefully with the older Chola temple layout.",
+              "hi": "16वीं-17वीं सदी के नायक काल में जोड़ा गया यह मंदिर पुराने चोल परिसर के साथ सुंदर संतुलन बनाता है।",
+              "ta": "16 மற்றும் 17-ஆம் நூற்றாண்டுகளில் நாயக்கர் காலத்தில் கட்டப்பட்டாலும் பழைய சோழர் வடிவமைப்புடன் அழகாக இணைகிறது."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look closely at the delicate floral pilasters and miniature reliefs wrapping the base and tower walls.",
+              "hi": "दीवारों और आधार पर बनी बारीक फूलों की पच्चीकारी और लघु मूर्तियों को ध्यान से देखें।",
+              "ta": "அடித்தளம் மற்றும் சுவர்களில் உள்ள நுணுக்கமான பூவேலைப்பாடுகளையும் சிறிய சிற்பங்களையும் கூர்ந்து பாருங்கள்."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Turn east along the northern side of the courtyard toward the Amman Shrine.",
+              "hi": "अब आँगन के उत्तरी हिस्से में पूर्व की ओर अम्मन मंदिर की तरफ बढ़ें।",
+              "ta": "இப்போது முற்றத்தின் வடக்குப் பகுதி வழியாகக் கிழக்கே அம்மன் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-amman-shrine",
+        "order": 6,
+        "name": {
+          "en": "Brihannayaki Amman Shrine",
+          "hi": "बृहन्नायकी अम्मन मंदिर",
+          "ta": "பெரியநாயகி அம்மன் சந்நிதி"
+        },
+        "lat": 10.7833,
+        "lng": 79.1319,
+        "triggerRadiusM": 25,
+        "durationSec": 50,
+        "shortFact": {
+          "en": "Shrine of Parvati whose inscriptions preserve the modern name Periya Udaiya Nayanar.",
+          "hi": "माता पार्वती का मंदिर, जिसके शिलालेखों में पेरिया उदैया नायनार नाम मिलता है।",
+          "ta": "பெரிய உடைய நாயனார் என்ற பெயரைக் குறிப்பிடும் கல்வெட்டைக் கொண்ட அம்மன் சந்நிதி."
+        },
+        "facts": {
+          "period": "Later Pandya / Nayaka additions",
+          "style": "Living temple goddess sanctum",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "On the northern side of the complex stands the Brihannayaki Amman Shrine, dedicated to goddess Parvati.",
+              "hi": "परिसर के उत्तरी हिस्से में देवी पार्वती को समर्पित बृहन्नायकी अम्मन मंदिर स्थित है।",
+              "ta": "கோயில் வளாகத்தின் வடக்குப் பகுதியில் பார்வதி தேவிக்கு அர்ப்பணிக்கப்பட்ட பெரியநாயகி அம்மன் சந்நிதி உள்ளது."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Inscriptions here refer to the main Shiva deity as Periya Udaiya Nayanar, which gave the temple its modern Tamil and Sanskrit names.",
+              "hi": "यहाँ के शिलालेखों में मुख्य शिव विग्रह को पेरिया उदैया नायनार कहा गया है, जिससे मंदिर को आधुनिक बृहदीश्वर और पेरुवुडैयार नाम मिले।",
+              "ta": "இங்குள்ள கல்வெட்டுகளில் இறைவன் பெரிய உடைய நாயனார் எனக் குறிப்பிடப்படுவதே பெருவுடையார் மற்றும் பிரகதீஸ்வரர் பெயர்களுக்கு மூலமாகும்."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Today this remains an active living temple after more than a millennium, hosting daily worship and the annual Brahan Natyanjali dance festival.",
+              "hi": "एक हजार साल बाद भी यह एक जीवंत मंदिर है, जहाँ नियमित पूजा के साथ वार्षिक नाट्यांजलि नृत्य उत्सव मनाया जाता है।",
+              "ta": "ஆயிரம் ஆண்டுகளுக்குப் பிறகும் தினசரி வழிபாடும் ஆண்டுதோறும் பிரகன் நாட்டியாஞ்சலி நடன விழாவும் நடைபெறும் வாழும் கோயிலாக உள்ளது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Finally, step just outside the northern wall toward the Sivaganga tank viewpoint to conclude your walk.",
+              "hi": "अंत में, सैर पूरी करने के लिए उत्तरी दीवार के बाहर शिवगंगा तालाब के दृश्य स्थल की ओर जाएँ।",
+              "ta": "இறுதியாக, வடக்கு மதிலுக்கு வெளியே உள்ள சிவகங்கைக் குளக் காட்சிப் பகுதியை நோக்கிச் சென்று சுற்றுலாவை நிறைவு செய்யுங்கள்."
+            }
+          }
+        ]
+      },
+      {
+        "id": "brihadeeswara-temple-tank",
+        "order": 7,
+        "name": {
+          "en": "Sivaganga Temple Tank & Fortified Walls",
+          "hi": "शिवगंगा कुंड और किलेबंद प्राचीर",
+          "ta": "சிவகங்கைக் குளம் மற்றும் கோட்டைச் சுவர்கள்"
+        },
+        "lat": 10.7837,
+        "lng": 79.1325,
+        "triggerRadiusM": 25,
+        "durationSec": 50,
+        "shortFact": {
+          "en": "Historic tank and outer defensive walls that once encircled the Chola temple with a moat.",
+          "hi": "ऐतिहासिक कुंड और बाहरी प्राचीर, जो कभी खाई से घिरे चोल मंदिर की रक्षा करती थी।",
+          "ta": "ஒரு காலத்தில் அகழியால் சூழப்பட்டிருந்த கோயிலின் பழமையான குளமும் மதில் சுவர்களும்."
+        },
+        "facts": {
+          "period": "11th century moat; 16th–18th century fortifications",
+          "style": "Fortified temple perimeter",
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        "segments": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Looking across the outer perimeter here, you see the Sivaganga tank side and the fortified walls surrounding Brihadeeswara Temple.",
+              "hi": "यहाँ बाहरी हिस्से से आप शिवगंगा कुंड और बृहदीश्वर मंदिर को घेरने वाली मजबूत किलेबंद दीवारें देख सकते हैं।",
+              "ta": "இங்கிருந்து பார்க்கும்போது சிவகங்கைக் குளப் பகுதியையும் கோயிலைச் சுற்றியுள்ள கோட்டை மதில்களையும் காணலாம்."
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Originally an open water moat surrounded the 11th-century temple, and defensive outer walls were strengthened later in the 16th to 18th centuries.",
+              "hi": "11वीं सदी में इस मंदिर के चारों ओर पानी की खाई थी, और 16वीं से 18वीं सदी के बीच बाहरी सुरक्षा दीवारें बनाई गईं।",
+              "ta": "11-ஆம் நூற்றாண்டில் கோயிலைச் சுற்றி நீர் அகழி இருந்தது; பின்னர் 16 முதல் 18-ஆம் நூற்றாண்டுகளில் வெளிப்புற மதில்கள் பலப்படுத்தப்பட்டன."
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Look back at the rising granite vimana framed above the palms and ramparts, showing why UNESCO named it among the Great Living Chola Temples.",
+              "hi": "ताड़ के पेड़ों और प्राचीर के ऊपर उभरते ग्रेनाइट शिखर को देखें, जो बताता है कि यूनेस्को ने इसे महान जीवंत चोल मंदिर क्यों चुना।",
+              "ta": "மதில் சுவர்களுக்கு மேலே உயர்ந்து நிற்கும் கருங்கல் விமானத்தைப் பாருங்கள்; இதுவே யுனெஸ்கோவின் வாழும் சோழர் கோயில்களில் ஒன்றாகத் திகழ்கிறது."
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "This completes your tour of Brihadeeswara Temple. Tap End tour on the map whenever you are ready.",
+              "hi": "इसके साथ बृहदीश्वर मंदिर की आपकी यात्रा पूरी होती है। जब चाहें नक्शे पर टूर समाप्त करें पर टैप करें।",
+              "ta": "இத்துடன் தஞ்சைப் பெருவுடையார் கோயில் சுற்றுலா நிறைவடைகிறது. தயாரானதும் வரைபடத்தில் சுற்றுலாவை முடிக்கவும்."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

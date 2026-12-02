@@ -1,0 +1,1474 @@
+{
+  "version": 1,
+  "sites": [
+    {
+      "id": "meenakshi-temple-madurai",
+      "name": {
+        "en": "Meenakshi Amman Temple",
+        "hi": "मीनाक्षी अम्मन मंदिर",
+        "ta": "மதுரை மீனாட்சி அம்மன் கோயில்"
+      },
+      "city": "Madurai",
+      "state": "Tamil Nadu",
+      "lat": 9.9195,
+      "lng": 78.1193,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": false,
+      "timings": "05:00-12:30, 16:00-21:30",
+      "entryFeeINR": {
+        "indian": 0,
+        "foreigner": 0
+      },
+      "bestTimeToVisit": "Oct-Mar, early morning",
+      "durationMin": 75,
+      "summary": {
+        "en": "Located on the southern bank of the Vaigai River in Madurai, this historic Dravidian temple is dedicated to goddess Meenakshi and her consort Sundareswarar. Its fourteen sculpted towers and pillared halls were expanded largely by the Madurai Nayak rulers in the 16th and 17th centuries.",
+        "hi": "मदुरै में वैगई नदी के दक्षिणी तट पर स्थित यह ऐतिहासिक द्रविड़ मंदिर देवी मीनाक्षी और सुंदरेश्वर को समर्पित है। इसके चौदह भव्य गोपुरम और स्तंभ मंडप मुख्य रूप से 16वीं और 17वीं शताब्दी के मदुरै नायक शासकों द्वारा विस्तारित किए गए थे।",
+        "ta": "மதுரையில் வைகை ஆற்றின் தென்கரையில் அமைந்துள்ள இந்த வரலாற்றுச் சிறப்புமிக்க திராவிடக் கோயில் மீனாட்சி அம்மனுக்கும் சுந்தரேசுவரருக்கும் அர்ப்பணிக்கப்பட்டுள்ளது. இதன் பதினான்கு கோபுரங்களும் மண்டபங்களும் 16 மற்றும் 17-ஆம் நூற்றாண்டுகளில் மதுரை நாயக்க மன்னர்களால் விரிவுபடுத்தப்பட்டன."
+      },
+      "thumbnail": "assets/images/meenakshi.jpg",
+      "imageAttribution": "Wikimedia Commons, எஸ்ஸார், CC BY 3.0",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+        "https://www.wikidata.org/wiki/Q1424358"
+      ],
+      "qa": [
+        {
+          "id": "meenakshi-site-built",
+          "intents": [
+            "who built",
+            "who constructed",
+            "kisne banaya",
+            "kisne banwaya",
+            "yaar kattina",
+            "built this temple",
+            "builders"
+          ],
+          "answer": {
+            "en": "The earliest surviving masonry dates to the Pandya kings in the 12th and 13th centuries, including Sadayavarman Kulasekaran I. After 14th-century raids, Vijayanagara rulers rebuilt the complex, and Madurai Nayak kings expanded it into its present form in the 16th and 17th centuries.",
+            "hi": "इस मंदिर के सबसे पुराने मौजूद हिस्से 12वीं और 13वीं सदी के पांड्य राजाओं के समय के हैं। 14वीं सदी में हुए हमलों के बाद विजयनगर साम्राज्य ने इसका पुनर्निर्माण किया, और 16वीं-17वीं सदी में मदुरै नायक शासकों ने इसे वर्तमान भव्य रूप दिया।",
+            "ta": "இக்கோயிலின் பழமையான கட்டிடப் பகுதிகள் 12 மற்றும் 13-ஆம் நூற்றாண்டு பாண்டிய மன்னர்கள் காலத்தவை. 14-ஆம் நூற்றாண்டு தாக்குதல்களுக்குப் பிறகு விஜயநகரப் பேரரசு இதை மறுகட்டமைத்தது, மேலும் 16, 17-ஆம் நூற்றாண்டுகளில் மதுரை நாயக்கர்கள் தற்போதைய வடிவத்தை வழங்கினர்."
+          },
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        {
+          "id": "meenakshi-site-age",
+          "intents": [
+            "how old",
+            "when was it built",
+            "kitna purana",
+            "evvalavu pazhaiyathu",
+            "eppo kattinanga",
+            "age",
+            "period"
+          ],
+          "answer": {
+            "en": "Tamil texts mention a temple in Madurai by the mid-6th century CE. Most of the stone structures standing today were built between the 12th and 17th centuries under Pandya, Vijayanagara, and Nayak rulers.",
+            "hi": "तमिल ग्रंथों में मदुरै के इस मंदिर का उल्लेख छठी शताब्दी के मध्य से मिलता है। आज दिखने वाली अधिकांश पत्थर की संरचनाएँ 12वीं से 17वीं शताब्दी के बीच पांड्य, विजयनगर और नायक शासनकाल में बनीं।",
+            "ta": "தமிழ் இலக்கியங்களில் 6-ஆம் நூற்றாண்டின் நடுப்பகுதியிலிருந்தே மதுரையில் கோயில் இருந்ததாகக் குறிப்பிடப்பட்டுள்ளது. இன்று காணப்படும் பெரும்பாலான கற்கட்டுமானங்கள் 12 முதல் 17-ஆம் நூற்றாண்டுக்குள் கட்டப்பட்டவை."
+          },
+          "source": "Wikipedia (Meenakshi Temple)"
+        },
+        {
+          "id": "meenakshi-site-festival",
+          "intents": [
+            "festival",
+            "chithirai",
+            "wedding",
+            "tyohar",
+            "thiruvizha"
+          ],
+          "answer": {
+            "en": "The most attended event is Chithirai Thiruvizha, a 15-day festival celebrating the sacred marriage of Meenakshi and Sundareswarar with grand temple car processions around Madurai.",
+            "hi": "यहाँ का सबसे प्रमुख उत्सव चितिरई तिरुविझा है, जो 15 दिनों तक चलता है और इसमें मीनाक्षी और सुंदरेश्वर के दिव्य विवाह व भव्य रथ यात्रा का आयोजन होता है।",
+            "ta": "இங்கு 15 நாட்கள் நடைபெறும் சித்திரைத் திருவிழா மிகவும் புகழ்பெற்றது. இதில் மீனாட்சி சுந்தரேசுவரர் திருக்கல்யாணமும் தேரோட்டமும் சிறப்பாகக் கொண்டாடப்படுகின்றன."
+          },
+          "source": "Wikipedia (Meenakshi Temple)"
+        }
+      ],
+      "pois": [
+        {
+          "id": "meenakshi-gopuram-south",
+          "order": 1,
+          "name": {
+            "en": "South Gopuram",
+            "hi": "दक्षिण गोपुरम",
+            "ta": "தெற்கு கோபுரம்"
+          },
+          "lat": 9.9184,
+          "lng": 78.1193,
+          "triggerRadiusM": 25,
+          "durationSec": 65,
+          "shortFact": {
+            "en": "Tallest gateway tower at 52 metres, covered with over 1,500 stucco figures.",
+            "hi": "52 मीटर ऊँचा सबसे बड़ा प्रवेश द्वार, जिस पर 1,500 से अधिक मूर्तियाँ हैं।",
+            "ta": "52 மீட்டர் உயரமுள்ள மிக உயர்ந்த கோபுரம், 1,500-க்கும் மேற்பட்ட சிற்பங்கள் கொண்டது."
+          },
+          "facts": {
+            "builtBy": "Madurai Nayak rulers (late 16th century)",
+            "period": "16th century CE",
+            "style": "Dravidian / Nayak architecture",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "images": [
+            {
+              "file": "assets/images/meenakshi.jpg",
+              "attribution": "Wikimedia Commons, எஸ்ஸார், CC BY 3.0"
+            }
+          ],
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "You are standing before the South Gopuram, the tallest entrance tower of the Meenakshi Amman Temple complex.",
+                "hi": "आप दक्षिण गोपुरम के सामने खड़े हैं, जो मीनाक्षी अम्मन मंदिर परिसर का सबसे ऊँचा प्रवेश द्वार है।",
+                "ta": "நீங்கள் மதுரை மீனாட்சி அம்மன் கோயிலின் மிக உயரமான தெற்கு கோபுரத்தின் முன் நிற்கிறீர்கள்."
+              },
+              "audio": {
+                "en": "audio/en/meenakshi-gopuram-south-s1.mp3",
+                "hi": "audio/hi/meenakshi-gopuram-south-s1.mp3",
+                "ta": "audio/ta/meenakshi-gopuram-south-s1.mp3"
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Built in the late 16th century under the Madurai Nayak rulers, this nine-storey gateway rises 52 metres above the courtyard.",
+                "hi": "16वीं शताब्दी के अंत में मदुरै नायक शासकों द्वारा निर्मित यह नौ मंजिला टावर आँगन से 52 मीटर ऊँचा उठता है।",
+                "ta": "16-ஆம் நூற்றாண்டின் பிற்பகுதியில் மதுரை நாயக்கர்களால் கட்டப்பட்ட இந்த ஒன்பது நிலை கோபுரம் 52 மீட்டர் உயரம் கொண்டது."
+              },
+              "audio": {
+                "en": "audio/en/meenakshi-gopuram-south-s2.mp3",
+                "hi": "audio/hi/meenakshi-gopuram-south-s2.mp3",
+                "ta": "audio/ta/meenakshi-gopuram-south-s2.mp3"
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look up at the painted rows across each tier. Over 1,500 brightly coloured stucco figures tell stories from the Puranas.",
+                "hi": "ऊपर हर मंजिल पर सजी रंगीन कतारों को देखें। यहाँ 1,500 से अधिक मूर्तियाँ पुराणों की कथाएँ सुनाती हैं।",
+                "ta": "மேலே உள்ள ஒவ்வொரு அடுக்கையும் பாருங்கள். 1,500-க்கும் மேற்பட்ட வண்ணச் சுதைச் சிற்பங்கள் புராணக் கதைகளைக் கூறுகின்றன."
+              },
+              "audio": {
+                "en": "audio/en/meenakshi-gopuram-south-s3.mp3",
+                "hi": "audio/hi/meenakshi-gopuram-south-s3.mp3",
+                "ta": "audio/ta/meenakshi-gopuram-south-s3.mp3"
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "When you are ready, walk north through the gateway into the courtyard toward the Golden Lotus Tank.",
+                "hi": "जब आप तैयार हों, तो प्रवेश द्वार से उत्तर की ओर आँगन में स्वर्ण कमल तालाब की तरफ चलें।",
+                "ta": "நீங்கள் தயாராகும்போது, நுழைவாயில் வழியாக வடக்கே பொற்றாமரைக் குளத்தை நோக்கி நடந்து செல்லுங்கள்."
+              },
+              "audio": {
+                "en": "audio/en/meenakshi-gopuram-south-s4.mp3",
+                "hi": "audio/hi/meenakshi-gopuram-south-s4.mp3",
+                "ta": "audio/ta/meenakshi-gopuram-south-s4.mp3"
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-south-gopuram-height",
+              "intents": [
+                "how tall",
+                "height",
+                "kitna uncha",
+                "uyaram",
+                "figures",
+                "statues",
+                "sculptures"
+              ],
+              "answer": {
+                "en": "The South Gopuram is 52 metres or 170 feet tall, has nine storeys, and features over 1,500 stucco mythological figures.",
+                "hi": "दक्षिण गोपुरम 52 मीटर यानी 170 फीट ऊँचा है, इसमें नौ मंजिलें हैं और 1,500 से अधिक पौराणिक मूर्तियाँ बनी हैं।",
+                "ta": "தெற்கு கோபுரம் 52 மீட்டர் அல்லது 170 அடி உயரமும் ஒன்பது அடுக்குகளும் கொண்டது; இதில் 1,500-க்கும் மேற்பட்ட சிற்பங்கள் உள்ளன."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        },
+        {
+          "id": "meenakshi-golden-lotus-tank",
+          "order": 2,
+          "name": {
+            "en": "Golden Lotus Tank",
+            "hi": "स्वर्ण कमल तालाब (पोत्रामरै कुलम)",
+            "ta": "பொற்றாமரைக் குளம்"
+          },
+          "lat": 9.9190,
+          "lng": 78.1190,
+          "triggerRadiusM": 25,
+          "durationSec": 60,
+          "shortFact": {
+            "en": "Sacred 50-by-37-metre pond with a gilded lotus sculpture in its centre.",
+            "hi": "50 गुणा 37 मीटर का पवित्र कुंड, जिसके बीच में सुनहरा कमल स्थित है।",
+            "ta": "நடுவில் பொன் தாமரை சிற்பம் கொண்ட 50 x 37 மீட்டர் புனிதக் குளம்."
+          },
+          "facts": {
+            "period": "Expanded 16th–17th century CE",
+            "style": "Colonnaded sacred tank",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "You have reached Potramarai Kulam, the Golden Lotus Tank, sitting directly in front of the Meenakshi shrine.",
+                "hi": "आप मीनाक्षी गर्भगृह के ठीक सामने स्थित स्वर्ण कमल तालाब, यानी पोत्रामरै कुलम के पास पहुँच गए हैं।",
+                "ta": "நீங்கள் மீனாட்சி சந்நிதிக்கு நேர் எதிரே உள்ள பொற்றாமரைக் குளத்தை அடைந்துவிட்டீர்கள்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "This rectangular pool measures 50 metres by 37 metres. In the middle stands a gold-gilded lotus sculpture.",
+                "hi": "यह आयताकार कुंड 50 मीटर लंबा और 37 मीटर चौड़ा है, जिसके बीच में सोने की परत चढ़ा कमल विराजमान है।",
+                "ta": "50 மீட்டர் நீளமும் 37 மீட்டர் அகலமும் கொண்ட இக்குளத்தின் நடுவில் பொன் முலாம் பூசப்பட்ட தாமரை உள்ளது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Notice the western colonnade walls. Fragments of 17th and 18th-century frescoes depict the sacred marriage of Meenakshi and Sundareswarar.",
+                "hi": "पश्चिमी बरामदे की दीवारों पर ध्यान दें। वहाँ 17वीं-18वीं सदी के भित्तिचित्र मीनाक्षी और सुंदरेश्वर के विवाह को दर्शाते हैं।",
+                "ta": "மேற்குப் பிரகாரச் சுவர்களைப் பாருங்கள். 17 மற்றும் 18-ஆம் நூற்றாண்டு ஓவியங்கள் மீனாட்சி திருக்கல்யாணத்தைக் காட்டுகின்றன."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "When you are ready, continue slightly north along the inner enclosure toward the Meenakshi Shrine.",
+                "hi": "तैयार होने पर अंदरूनी घेरे में थोड़ा उत्तर की ओर मीनाक्षी मंदिर के मुख्य गर्भगृह की ओर बढ़ें।",
+                "ta": "தயாரானதும், உள்பிரகாரத்தின் வழியாக சற்று வடக்கே மீனாட்சி அம்மன் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-tank-paintings",
+              "intents": ["paintings", "fresco", "murals", "lotus", "kamal"],
+              "answer": {
+                "en": "The tank has a gold-gilded lotus in its centre, and the western colonnade retains fragments of 17th and 18th-century murals showing Meenakshi and Sundareswarar's wedding.",
+                "hi": "कुंड के बीच में सुनहरा कमल है, और पश्चिमी दीवारों पर 17वीं-18वीं सदी के भित्तिचित्रों में मीनाक्षी विवाह का दृश्य बना है।",
+                "ta": "குளத்தின் நடுவே பொன் தாமரை உள்ளது; மேற்கு மண்டபச் சுவர்களில் 17, 18-ஆம் நூற்றாண்டு திருமண ஓவியங்கள் காணப்படுகின்றன."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        },
+        {
+          "id": "meenakshi-shrine",
+          "order": 3,
+          "name": {
+            "en": "Meenakshi Shrine",
+            "hi": "मीनाक्षी गर्भगृह",
+            "ta": "மீனாட்சி அம்மன் சந்நிதி"
+          },
+          "lat": 9.9194,
+          "lng": 78.1189,
+          "triggerRadiusM": 25,
+          "durationSec": 65,
+          "shortFact": {
+            "en": "Central shrine housing a green-stone image of Meenakshi holding a parrot.",
+            "hi": "हरा पाषाण विग्रह जहाँ माता मीनाक्षी हाथ में तोता धारण किए हैं।",
+            "ta": "பச்சைக் கல்லில் வடிக்கப்பட்ட கையில் கிளியுடன் கூடிய மீனாட்சி சந்நிதி."
+          },
+          "facts": {
+            "builtBy": "Early masonry by Sadayavarman Kulasekaran I; later Vijayanagara/Nayak additions",
+            "period": "12th–16th century CE",
+            "style": "Pandya / Nayak Dravidian sanctum",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "This is the Meenakshi Shrine, placed centrally inside the innermost enclosure and visited first by devotees.",
+                "hi": "यह मीनाक्षी देवी का मुख्य गर्भगृह है, जो सबसे भीतरी घेरे में स्थित है और जहाँ भक्त सबसे पहले दर्शन करते हैं।",
+                "ta": "இது உள்பிரகாரத்தின் மையத்தில் அமைந்துள்ள மீனாட்சி அம்மன் சந்நிதி. பக்தர்கள் முதலில் இங்கு தரிசனம் செய்கின்றனர்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Legend says Meenakshi was born from a sacred fire as a Pandya princess who ruled Madurai before marrying Shiva as Sundareswarar.",
+                "hi": "पौराणिक कथा के अनुसार देवी मीनाक्षी पांड्य राजकुमारी के रूप में प्रकट हुईं और सुंदरेश्वर शिव से विवाह से पहले मदुरै पर शासन किया।",
+                "ta": "புராணக் கதைப்படி, மீனாட்சி பாண்டிய இளவரசியாகப் பிறந்து மதுரையை ஆட்சி செய்த பின்னர் சுந்தரேசுவரரை மணந்தார்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Inside the sanctum stands a green stone image of the goddess holding a lotus with a parrot perched on her right hand.",
+                "hi": "गर्भगृह के भीतर हरे पत्थर की प्रतिमा में देवी अपने दाहिने हाथ में कमल और उस पर बैठा एक तोता धारण किए हुए हैं।",
+                "ta": "கருவறையில் பச்சைக் கல்லால் ஆன அம்மன் சிலை, வலது கையில் தாமரையும் அதன் மேல் கிளியும் தாங்கியபடி காட்சியளிக்கிறது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Next, walk just north in the same inner courtyard to reach the Sundareswarar Shrine.",
+                "hi": "अब इसी भीतरी आँगन में थोड़ा उत्तर की ओर चलकर सुंदरेश्वर गर्भगृह तक जाएँ।",
+                "ta": "அடுத்து, இதே உள்பிரகாரத்தில் சற்று வடக்கே நடந்து சுந்தரேசுவரர் சந்நிதியை அடையுங்கள்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-meenakshi-meaning",
+              "intents": ["meaning", "name", "fish", "parrot", "tota", "killi"],
+              "answer": {
+                "en": "Meenakshi means fish-eyed in Tamil, linking to the Pandya fish emblem. Inside the sanctum, her green stone sculpture uniquely carries a parrot on a lotus.",
+                "hi": "मीनाक्षी का अर्थ मछली जैसी आँखों वाली है, जो पांड्य राजचिह्न से भी जुड़ा है। गर्भगृह की हरे पत्थर की मूर्ति के हाथ में कमल पर तोता विराजमान है।",
+                "ta": "மீனாட்சி என்பதற்கு மீன் போன்ற கண்களை உடையவள் என்பது பொருள்; இது பாண்டியர்களின் மீன் சின்னத்தையும் நினைவூட்டுகிறது."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        },
+        {
+          "id": "meenakshi-sundareswarar-shrine",
+          "order": 4,
+          "name": {
+            "en": "Sundareswarar Shrine",
+            "hi": "सुंदरेश्वर गर्भगृह",
+            "ta": "சுந்தரேசுவரர் சந்நிதி"
+          },
+          "lat": 9.9197,
+          "lng": 78.1189,
+          "triggerRadiusM": 25,
+          "durationSec": 60,
+          "shortFact": {
+            "en": "Largest sanctum in the complex, aligned with the East Gopuram and silver Nataraja hall.",
+            "hi": "परिसर का सबसे बड़ा गर्भगृह, जो पूर्व गोपुरम की सीध में स्थित है।",
+            "ta": "கோயிலின் மிகப்பெரிய சந்நிதி; கிழக்கு கோபுரத்துடன் நேர்க்கோட்டில் அமைந்துள்ளது."
+          },
+          "facts": {
+            "builtBy": "Early masonry under Sadayavarman Kulasekaran I (r. 1190–1216)",
+            "period": "12th–17th century CE",
+            "style": "Dravidian Shaiva sanctum",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Just north of Meenakshi's sanctum stands the Sundareswarar Shrine, the largest shrine within the temple walls.",
+                "hi": "मीनाक्षी गर्भगृह के ठीक उत्तर में सुंदरेश्वर गर्भगृह है, जो इस पूरे मंदिर परिसर का सबसे बड़ा देवालय है।",
+                "ta": "மீனாட்சி சந்நிதிக்கு வடக்கே அமைந்துள்ள சுந்தரேசுவரர் சந்நிதி, கோயில் வளாகத்திலேயே மிகப்பெரிய சந்நிதியாகும்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Early masonry here dates back to Pandya emperor Sadayavarman Kulasekaran the First around 1200 CE, later restored by Vijayanagara kings.",
+                "hi": "यहाँ का शुरुआती निर्माण लगभग 1200 ईस्वी में पांड्य सम्राट सदायावर्मन कुलशेखरन प्रथम के समय हुआ, जिसे बाद में विजयनगर राजाओं ने संवारा।",
+                "ta": "இதன் ஆரம்பக்கட்ட கட்டுமானம் சுமார் கி.பி. 1200-இல் சடையவர்மன் குலசேகரன் காலத்தில் கட்டப்பட்டு, பின்னர் விஜயநகர மன்னர்களால் புதுப்பிக்கப்பட்டது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look near the hall for Velli Ambalam, the silver altar of Nataraja, where the dancing Shiva uniquely lifts his right leg.",
+                "hi": "पास ही वेल्ली अंबलम यानी नटराज की रजत वेदी देखें, जहाँ नृत्य करते शिव अनोखे रूप से अपना दाहिना पैर उठाए हुए हैं।",
+                "ta": "அருகிலுள்ள வெள்ளி அம்பலத்தைப் பாருங்கள். அங்குள்ள நடராஜர் சிற்பம் வழக்கத்திற்கு மாறாக வலது காலைத் தூக்கி ஆடுகிறது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "From here, head northeast across the outer corridor toward the Thousand Pillar Hall.",
+                "hi": "यहाँ से बाहरी गलियारे से होते हुए उत्तर-पूर्व दिशा में सहस्र स्तंभ मंडप की ओर बढ़ें।",
+                "ta": "இங்கிருந்து வெளிப்பிரகாரம் வழியாக வடகிழக்குத் திசையில் உள்ள ஆயிரங்கால் மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-nataraja-leg",
+              "intents": ["nataraja", "silver", "velli ambalam", "right leg", "dance"],
+              "answer": {
+                "en": "The Velli Ambalam houses Shiva as Nataraja on a silver altar. Unlike most Nataraja bronzes that raise the left leg, this Madurai image raises the right leg.",
+                "hi": "वेल्ली अंबलम में नटराज की मूर्ति चाँदी की वेदी पर है, और अन्य मूर्तियों के विपरीत यहाँ शिव अपना दाहिना पैर उठाए हुए हैं।",
+                "ta": "வெள்ளி அம்பலத்தில் உள்ள நடராஜர் சிலை வெள்ளியால் ஆன பீடத்தில் அமைந்துள்ளது; இதில் இடது காலுக்குப் பதிலாக வலது கால் தூக்கப்பட்டுள்ளது."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        },
+        {
+          "id": "meenakshi-thousand-pillar-hall",
+          "order": 5,
+          "name": {
+            "en": "Thousand Pillar Hall",
+            "hi": "सहस्र स्तंभ मंडप",
+            "ta": "ஆயிரங்கால் மண்டபம்"
+          },
+          "lat": 9.9201,
+          "lng": 78.1200,
+          "triggerRadiusM": 25,
+          "durationSec": 70,
+          "shortFact": {
+            "en": "16th-century Nayak hall with 985 carved pillars and a temple art museum.",
+            "hi": "16वीं सदी का नायक मंडप जिसमें 985 नक्काशीदार स्तंभ और संग्रहालय है।",
+            "ta": "985 செதுக்கப்பட்ட தூண்களும் அருங்காட்சியகமும் கொண்ட 16-ஆம் நூற்றாண்டு மண்டபம்."
+          },
+          "facts": {
+            "builtBy": "Ariyanatha Mudaliar under Vishwanatha Nayak",
+            "period": "16th century CE (1569)",
+            "style": "Nayak carved stone mandapa",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Welcome to Aayiram Kaal Mandapam, the Thousand Pillar Hall, in the northeastern quarter of the temple.",
+                "hi": "मंदिर के उत्तर-पूर्वी हिस्से में स्थित आयिरम काल मंडपम यानी सहस्र स्तंभ मंडप में आपका स्वागत है।",
+                "ta": "கோயிலின் வடகிழக்குப் பகுதியில் அமைந்துள்ள ஆயிரங்கால் மண்டபத்திற்கு உங்களை வரவேற்கிறோம்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Built in the 16th century under prime minister Ariyanatha Mudaliar, it actually holds 985 intricately carved granite pillars and a temple museum.",
+                "hi": "16वीं सदी में प्रधानमंत्री अरियानाथ मुदलियार की देखरेख में बने इस मंडप में असल में 985 नक्काशीदार ग्रेनाइट स्तंभ और एक संग्रहालय है।",
+                "ta": "16-ஆம் நூற்றாண்டில் தளவாய் அரியநாத முதலியாரால் கட்டப்பட்ட இம்மண்டபத்தில் உண்மையில் 985 சிற்பத் தூண்களும் ஒரு அருங்காட்சியகமும் உள்ளன."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Notice the stone pillars just outside to the west. Tradition says tapping these musical pillars produces distinct notes across the carved columns.",
+                "hi": "पश्चिम की ओर बाहर लगे पत्थर के स्तंभों को देखें। परंपरा के अनुसार इन्हें थपथपाने पर अलग-अलग संगीतमय स्वर सुनाई देते हैं।",
+                "ta": "மேற்குப் பகுதியில் உள்ள இசைத் தூண்களைக் கவனியுங்கள். இவற்றைத் தட்டும்போது வெவ்வேறு இசைச் சுரங்கள் ஒலிப்பதாக மரபு கூறுகிறது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "When you finish exploring the gallery, walk south-east toward the East Gopuram and Pudhu Mandapam exit.",
+                "hi": "गैलरी देखने के बाद, दक्षिण-पूर्व की ओर पूर्वी गोपुरम और पुदु मंडपम निकास की तरफ चलें।",
+                "ta": "அருங்காட்சியகத்தைப் பார்த்த பிறகு, தென்கிழக்காகக் கிழக்கு கோபுரம் மற்றும் புது மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-thousand-pillars-count",
+              "intents": ["thousand", "how many pillars", "musical pillars", "kitne khambe", "ethanai thoon"],
+              "answer": {
+                "en": "Although called the Thousand Pillar Hall, it contains 985 carved pillars. Outside the hall to the west stand the famed musical pillars, traditionally noted for producing musical notes when tapped.",
+                "hi": "इसे सहस्र स्तंभ मंडप कहा जाता है, पर इसमें 985 नक्काशीदार स्तंभ हैं। इसके पश्चिम में प्रसिद्ध संगीत स्तंभ हैं, जिनसे परंपरागत रूप से थपथपाने पर स्वर निकलने की बात कही जाती है।",
+                "ta": "ஆயிரங்கால் மண்டபம் என அழைக்கப்பட்டாலும் இதில் 985 தூண்கள் உள்ளன. இதன் மேற்குப் பகுதியில் தட்டும்போது இசை ஒலிக்கும் இசைத் தூண்கள் அமைந்துள்ளன."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        },
+        {
+          "id": "meenakshi-east-gopuram-pudhu",
+          "order": 6,
+          "name": {
+            "en": "East Gopuram & Pudhu Mandapam",
+            "hi": "पूर्व गोपुरम और पुदु मंडपम",
+            "ta": "கிழக்கு கோபுரம் மற்றும் புது மண்டபம்"
+          },
+          "lat": 9.9196,
+          "lng": 78.1206,
+          "triggerRadiusM": 25,
+          "durationSec": 60,
+          "shortFact": {
+            "en": "13th-century eastern tower facing Tirumala Nayak's 124-pillar hall outside the walls.",
+            "hi": "13वीं सदी का पूर्वी गोपुरम और दीवार के बाहर तिरुमल नायक का 124 स्तंभों वाला मंडप।",
+            "ta": "13-ஆம் நூற்றாண்டு கிழக்கு கோபுரமும் எதிரே திருமலை நாயக்கரின் 124 தூண் புது மண்டபமும்."
+          },
+          "facts": {
+            "builtBy": "Pandya dynasty (East Gopuram); Tirumala Nayak (Pudhu Mandapam)",
+            "period": "13th & 17th century CE",
+            "style": "Pandya and Nayak Dravidian architecture",
+            "source": "Wikipedia (Meenakshi Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "You are now at the East Gopuram, the oldest outer gateway tower of the temple, facing the morning sun.",
+                "hi": "अब आप मंदिर के सबसे पुराने बाहरी प्रवेश द्वार यानी पूर्व गोपुरम पर हैं, जो उगते सूरज की ओर खुलता है।",
+                "ta": "நீங்கள் இப்போது கோயிலின் மிகப் பழமையான வெளிப்புற கோபுரமான கிழக்கு கோபுரத்தின் அருகில் உள்ளீர்கள்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Its earliest sections were raised in the early 13th century, while outside the gate Tirumala Nayak built the 124-pillar Pudhu Mandapam in the 17th century.",
+                "hi": "इसके शुरुआती हिस्से 13वीं सदी में बने थे, और द्वार के बाहर 17वीं सदी में तिरुमल नायक ने 124 स्तंभों वाला पुदु मंडपम बनवाया।",
+                "ta": "இதன் ஆரம்பப் பகுதி 13-ஆம் நூற்றாண்டில் கட்டப்பட்டது. இதற்கு வெளியே 17-ஆம் நூற்றாண்டில் திருமலை நாயக்கர் 124 தூண்கள் கொண்ட புது மண்டபத்தைக் கட்டினார்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look along the stone columns of Ashta Shakthi and Pudhu Mandapam to spot sculptures of deities and royal Madurai Nayak patrons.",
+                "hi": "अष्ट शक्ति और पुदु मंडपम के पत्थरों पर देवताओं के साथ मदुरै नायक राजाओं की नक्काशीदार मूर्तियाँ देखें।",
+                "ta": "அஷ்டசக்தி மண்டபம் மற்றும் புது மண்டபத் தூண்களில் உள்ள தெய்வச் சிற்பங்களையும் நாயக்க மன்னர் சிலைகளையும் கவனியுங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "This completes our walk through the Meenakshi Amman Temple. You can end your tour on the map or ask me any remaining question.",
+                "hi": "इसके साथ मीनाक्षी अम्मन मंदिर की हमारी सैर पूरी होती है। आप नक्शे पर टूर समाप्त कर सकते हैं या कोई भी सवाल पूछ सकते हैं।",
+                "ta": "இத்துடன் மதுரை மீனாட்சி அம்மன் கோயில் சுற்றுலா நிறைவடைகிறது. வரைபடத்தில் சுற்றுலாவை முடிக்கலாம் அல்லது மேலும் கேள்வி கேட்கலாம்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-east-oldest",
+              "intents": ["oldest", "sabse purana", "pazhaya", "pudhu mandapam", "tirumala"],
+              "answer": {
+                "en": "The East Gopuram is the oldest of the outer gateway towers, dating to the early 13th century. Just outside it sits Pudhu Mandapam, added by Tirumala Nayak in the 17th century.",
+                "hi": "पूर्व गोपुरम सबसे पुराना बाहरी गोपुरम है, जो 13वीं सदी की शुरुआत का है। इसके ठीक बाहर 17वीं सदी में तिरुमल नायक द्वारा बनवाया गया पुदु मंडपम है।",
+                "ta": "கிழக்கு கோபுரம் 13-ஆம் நூற்றாண்டைச் சேர்ந்த மிகப் பழமையான வெளிப்புற கோபுரமாகும். இதன் எதிரே திருமலை நாயக்கர் 17-ஆம் நூற்றாண்டில் புது மண்டபத்தைக் கட்டினார்."
+              },
+              "source": "Wikipedia (Meenakshi Temple)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brihadeeswara-temple-thanjavur",
+      "name": {
+        "en": "Brihadeeswara Temple",
+        "hi": "बृहदीश्वर मंदिर",
+        "ta": "தஞ்சைப் பெருவுடையார் கோயில்"
+      },
+      "city": "Thanjavur",
+      "state": "Tamil Nadu",
+      "lat": 10.7828,
+      "lng": 79.1318,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": true,
+      "timings": "06:00-12:30, 16:00-20:30",
+      "entryFeeINR": {
+        "indian": 0,
+        "foreigner": 0
+      },
+      "bestTimeToVisit": "Oct-Mar, sunrise or late afternoon",
+      "durationMin": 75,
+      "summary": {
+        "en": "Built by Chola emperor Rajaraja I between 1003 and 1010 CE in Thanjavur, Brihadeeswara Temple is a granite masterpiece of Tamil architecture. Dedicated to Shiva, it has remained a living temple for over a thousand years and is a UNESCO World Heritage Site.",
+        "hi": "तंजौर में चोल सम्राट राजराज प्रथम द्वारा 1003 से 1010 ईस्वी के बीच निर्मित बृहदीश्वर मंदिर ग्रेनाइट वास्तुकला की एक अद्भुत कृति है। भगवान शिव को समर्पित यह जीवंत मंदिर एक हजार से अधिक वर्षों से पूजित है और यूनेस्को विश्व धरोहर स्थल है।",
+        "ta": "தஞ்சாவூரில் முதலாம் இராசராச சோழனால் கி.பி. 1003 முதல் 1010 வரை கட்டப்பட்ட பெருவுடையார் கோயில், கருங்கல் கட்டடக்கலையின் உச்சமாகத் திகழ்கிறது. ஆயிரம் ஆண்டுகளுக்கும் மேலாக வழிபாட்டில் உள்ள இக்கோயில் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாகும்."
+      },
+      "thumbnail": "assets/images/brihadeeswara.jpg",
+      "imageAttribution": "Wikimedia Commons, Rainer Halama / UnpetitproleX, CC BY-SA 4.0",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Brihadisvara_Temple",
+        "https://www.wikidata.org/wiki/Q916943"
+      ],
+      "qa": [
+        {
+          "id": "brihadeeswara-site-built",
+          "intents": [
+            "who built",
+            "who constructed",
+            "kisne banaya",
+            "kisne banwaya",
+            "yaar kattina",
+            "rajaraja",
+            "builder"
+          ],
+          "answer": {
+            "en": "Brihadeeswara Temple, originally named Rajarajesvaram, was commissioned by Chola emperor Rajaraja I and completed around 1010 CE.",
+            "hi": "मूल रूप से राजराजेश्वरम कहलाने वाला बृहदीश्वर मंदिर चोल सम्राट राजराज प्रथम द्वारा बनवाया गया था और लगभग 1010 ईस्वी में पूरा हुआ।",
+            "ta": "முதலில் இராசராசேச்சரம் என அழைக்கப்பட்ட பெருவுடையார் கோயில், சோழப் பேரரசர் முதலாம் இராசராச சோழனால் சுமார் கி.பி. 1010-இல் கட்டி முடிக்கப்பட்டது."
+          },
+          "source": "Wikipedia (Brihadisvara Temple)"
+        },
+        {
+          "id": "brihadeeswara-site-age",
+          "intents": [
+            "how old",
+            "when was it built",
+            "kitna purana",
+            "evvalavu pazhaiyathu",
+            "1010",
+            "age",
+            "unesco"
+          ],
+          "answer": {
+            "en": "It was completed in 1010 CE, making the main temple over 1,000 years old. It is part of the UNESCO World Heritage Great Living Chola Temples.",
+            "hi": "यह 1010 ईस्वी में पूरा हुआ था, यानी मुख्य मंदिर एक हजार से अधिक वर्ष पुराना है। यह यूनेस्को की ग्रेट लिविंग चोल टेंपल्स धरोहर का हिस्सा है।",
+            "ta": "கி.பி. 1010-இல் கட்டி முடிக்கப்பட்ட இக்கோயில் ஆயிரம் ஆண்டுகளுக்கு மேல் பழமையானது. இது யுனெஸ்கோவின் வாழும் சோழர் கோயில்கள் பட்டியலில் உள்ளது."
+          },
+          "source": "Wikipedia (Brihadisvara Temple)"
+        }
+      ],
+      "pois": [
+        {
+          "id": "brihadeeswara-keralantakan-gopuram",
+          "order": 1,
+          "name": {
+            "en": "Keralantakan Gopuram",
+            "hi": "केरलान्तकन गोपुरम",
+            "ta": "கேரளாந்தகன் திருவாசல்"
+          },
+          "lat": 10.7828,
+          "lng": 79.1330,
+          "triggerRadiusM": 25,
+          "durationSec": 55,
+          "shortFact": {
+            "en": "Outer Chola eastern gateway named after a royal title of Rajaraja I.",
+            "hi": "राजराज प्रथम की उपाधि पर नामित चोल कालीन पूर्वी प्रवेश द्वार।",
+            "ta": "முதலாம் இராசராச சோழனின் பட்டப்பெயர் தாங்கிய கிழக்கு நுழைவு கோபுரம்."
+          },
+          "facts": {
+            "builtBy": "Rajaraja Chola I",
+            "period": "Early 11th century CE (~1010 CE)",
+            "style": "Chola granite gateway",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "images": [
+            {
+              "file": "assets/images/brihadeeswara.jpg",
+              "attribution": "Wikimedia Commons, Rainer Halama / UnpetitproleX, CC BY-SA 4.0"
+            }
+          ],
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "You are entering through the Keralantakan Tiruvasal, the grand eastern gateway built in the early 11th century.",
+                "hi": "आप 11वीं सदी की शुरुआत में बने भव्य पूर्वी द्वार, केरलान्तकन तिरुवासल से अंदर प्रवेश कर रहे हैं।",
+                "ta": "நீங்கள் 11-ஆம் நூற்றாண்டின் தொடக்கத்தில் கட்டப்பட்ட கேரளாந்தகன் திருவாசல் வழியாக உள்ளே நுழைகிறீர்கள்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Keralantakan was a victory title of Chola emperor Rajaraja the First, who built this temple out of solid granite.",
+                "hi": "केरलान्तकन चोल सम्राट राजराज प्रथम की उपाधि थी, जिन्होंने यह पूरा विशाल मंदिर ठोस ग्रेनाइट से बनवाया था।",
+                "ta": "கேரளாந்தகன் என்பது இக்கோயிலைக் கருங்கல்லால் கட்டிய முதலாம் இராசராச சோழனின் வெற்றிப் பட்டமாகும்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Notice the outer stone walls beside the moat line, fortified centuries later while keeping the axial eastern approach clear.",
+                "hi": "दीवारों के बाहरी हिस्से को देखें, जिन्हें सदियों बाद मजबूत किया गया, फिर भी पूर्व से सीधा रास्ता खुला रखा गया।",
+                "ta": "வெளிப்புற மதில் சுவர்களைப் பாருங்கள்; நூற்றாண்டுகளுக்குப் பிறகு இவை வலுப்படுத்தப்பட்டாலும் நேர்க்கோட்டுப் பாதை பாதுகாக்கப்பட்டது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Walk straight west through the second inner gate toward the open courtyard and the giant Nandi pavilion.",
+                "hi": "दूसरे भीतरी द्वार से सीधे पश्चिम की ओर खुले आँगन और विशाल नंदी मंडप की तरफ चलें।",
+                "ta": "இரண்டாவது நுழைவாயில் வழியாக நேராக மேற்கே திறந்த வெளிமுற்றத்தில் உள்ள பெரிய நந்தி மண்டபத்தை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-nandi-pavilion",
+          "order": 2,
+          "name": {
+            "en": "Nandi Pavilion",
+            "hi": "नंदी मंडप",
+            "ta": "நந்தி மண்டபம்"
+          },
+          "lat": 10.7828,
+          "lng": 79.1322,
+          "triggerRadiusM": 25,
+          "durationSec": 55,
+          "shortFact": {
+            "en": "Monolithic 25-tonne stone Nandi facing the main Shiva sanctum.",
+            "hi": "मुख्य शिव गर्भगृह की ओर देखता 25 टन का एकाश्म नंदी।",
+            "ta": "முதன்மைச் சந்நிதியை நோக்கியுள்ள 25 டன் எடையுள்ள ஒரே கல்லால் ஆன நந்தி."
+          },
+          "facts": {
+            "builtBy": "Nayaka era pavilion housing monolithic Nandi",
+            "period": "16th–17th century CE pavilion",
+            "style": "Monolithic granite sculpture",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Directly ahead sits the Nandi Pavilion, framing one of the largest monolithic stone bulls in India.",
+                "hi": "ठीक सामने नंदी मंडप है, जिसमें भारत की सबसे बड़ी एकाश्म नंदी प्रतिमाओं में से एक विराजमान है।",
+                "ta": "உங்கள் எதிரே உள்ள நந்தி மண்டபத்தில் இந்தியாவின் மிகப்பெரிய ஒற்றைக்கல் நந்தி சிலைகளில் ஒன்று அமைந்துள்ளது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Carved from a single block of stone, this seated Nandi weighs roughly 25 tonnes and measures 6 metres long.",
+                "hi": "एक ही विशाल पत्थर से तराशे गए इस नंदी का वजन लगभग 25 टन और लंबाई करीब 6 मीटर है।",
+                "ta": "ஒரே கருங்கல்லில் செதுக்கப்பட்ட இந்த நந்தி சுமார் 25 டன் எடையும் 6 மீட்டர் நீளமும் கொண்டது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look at the ornate mandapa pillars around it, added in the Nayaka period centuries after Rajaraja Chola's original temple.",
+                "hi": "इसके चारों ओर बने सजावटी स्तंभों को देखें, जिन्हें राजराज चोल के बाद नायक काल में जोड़ा गया था।",
+                "ta": "நந்தியைச் சுற்றியுள்ள மண்டபத் தூண்களைக் கவனியுங்கள்; இவை சோழர் காலத்திற்குப் பிறகு நாயக்கர் காலத்தில் அமைக்கப்பட்டவை."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Continue west toward the towering sanctuary ahead, the Rajarajesvaram vimana.",
+                "hi": "अब पश्चिम की ओर सामने खड़े विशाल राजराजेश्वरम विमान यानी मुख्य शिखर की ओर बढ़ें।",
+                "ta": "மேற்கே பிரம்மாண்டமாக உயர்ந்து நிற்கும் இராசராசேச்சரம் விமானத்தை நோக்கி முன்னேறுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-vimana",
+          "order": 3,
+          "name": {
+            "en": "Rajarajesvaram Vimana",
+            "hi": "राजराजेश्वरम विमान (मुख्य शिखर)",
+            "ta": "இராசராசேச்சரம் விமானம்"
+          },
+          "lat": 10.7828,
+          "lng": 79.1314,
+          "triggerRadiusM": 25,
+          "durationSec": 75,
+          "shortFact": {
+            "en": "63–66 metre granite sanctuary tower completed by 1010 CE above a massive Shiva linga.",
+            "hi": "1010 ईस्वी तक बना लगभग 66 मीटर ऊँचा ग्रेनाइट शिखर और विशाल शिवलिंग।",
+            "ta": "கி.பி. 1010-இல் கட்டி முடிக்கப்பட்ட சுமார் 66 மீட்டர் உயரக் கருங்கல் விமானம்."
+          },
+          "facts": {
+            "builtBy": "Rajaraja Chola I",
+            "period": "1003–1010 CE",
+            "style": "Imperial Chola Dravidian vimana",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Towering over the courtyard is the Rajarajesvaram vimana, completed around 1010 CE by Chola emperor Rajaraja the First.",
+                "hi": "आँगन के ऊपर यह विशाल राजराजेश्वरम विमान खड़ा है, जिसे चोल सम्राट राजराज प्रथम ने लगभग 1010 ईस्वी में पूरा करवाया।",
+                "ta": "முற்றத்தின் மேல் உயர்ந்து நிற்கும் இந்த இராசராசேச்சரம் விமானம், சுமார் கி.பி. 1010-இல் முதலாம் இராசராச சோழனால் கட்டி முடிக்கப்பட்டது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Rising roughly 66 metres in sixteen tapering storeys of granite, it houses Brihadeeswara, a colossal 8.7-metre Shiva linga.",
+                "hi": "ग्रेनाइट की सोलह क्रमशः संकरी होती मंजिलों में लगभग 66 मीटर ऊँचा यह शिखर 8.7 मीटर ऊँचे विशाल शिवलिंग के ऊपर बना है।",
+                "ta": "பதினாறு அடுக்குகளாகச் சுமார் 66 மீட்டர் உயரத்திற்குக் கருங்கல்லால் கட்டப்பட்ட இதன் கருவறையில் 8.7 மீட்டர் உயர சிவலிங்கம் உள்ளது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look right to the crown. A cupola-shaped stone block sits atop an 80-ton granite slab; historians still propose theories such as a long earthen ramp used to haul it up.",
+                "hi": "शिखर के शीर्ष को देखें। 80 टन के आधार पत्थर के ऊपर गुंबदनुमा शिखर पत्थर रखा है; इतिहासकार इसे चढ़ाने के लिए लंबी मिट्टी की ढलान की थ्योरी बताते हैं।",
+                "ta": "விமானத்தின் உச்சியைப் பாருங்கள். 80 டன் எடையுள்ள அடித்தளக் கல்லின் மேல் கலசக் கல் உள்ளது; இதனைச் சரிவுப் பாதை வழியாக மேலேற்றியிருக்கலாம் என ஆய்வாளர்கள் கருதுகின்றனர்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Walk along the outer wall toward the southern side of the sanctum to inspect the cloister and fresco corridor.",
+                "hi": "अब गर्भगृह की दक्षिणी दीवार के पास परिक्रमा पथ और भित्तिचित्र गलियारे की ओर चलें।",
+                "ta": "இப்போது கருவறையின் தென்புறமுள்ள திருச்சுற்று மற்றும் சோழர் ஓவியக் கூடத்தை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ],
+          "qa": [
+            {
+              "id": "qa-vimana-capstone",
+              "intents": ["top stone", "capstone", "80 ton", "ramp", "height", "how tall", "66"],
+              "answer": {
+                "en": "The vimana rises roughly 63 to 66 metres. An 80-ton square granite block crowns the upper storeys under the cupola-shaped sikhara; building a miles-long inclined earthen ramp is a widely discussed theory for how Chola builders raised it.",
+                "hi": "मुख्य विमान लगभग 63 से 66 मीटर ऊँचा है। इसके ऊपर 80 टन का ग्रेनाइट खंड रखा है; इसे ऊपर पहुँचाने के लिए लंबी ढलान (रैंप) बनाने की थ्योरी सबसे चर्चित है।",
+                "ta": "இந்த விமானம் சுமார் 63 முதல் 66 மீட்டர் உயரமுடையது. உச்சியில் உள்ள 80 டன் எடையுள்ள கருங்கல்லை நீண்ட சாய்தளப் பாதை வழியாகக் கொண்டு சென்றிருக்கலாம் என்ற கோட்பாடு நிலவுகிறது."
+              },
+              "source": "Wikipedia (Brihadisvara Temple)"
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-fresco-corridor",
+          "order": 4,
+          "name": {
+            "en": "Cloister & Chola Fresco Corridor",
+            "hi": "प्रदक्षिणा और चोल भित्तिचित्र गलियारा",
+            "ta": "திருச்சுற்று மற்றும் சோழர் ஓவியக் கூடம்"
+          },
+          "lat": 10.7825,
+          "lng": 79.1313,
+          "triggerRadiusM": 25,
+          "durationSec": 65,
+          "shortFact": {
+            "en": "Double-walled passage preserving 1,000-year-old Chola natural-pigment murals.",
+            "hi": "गर्भगृह के चारों ओर का गलियारा जहाँ 1,000 साल पुराने चोल भित्तिचित्र सुरक्षित हैं।",
+            "ta": "ஆயிரம் ஆண்டுகள் பழமையான சோழர் இயற்கை வண்ணச் சுவரோவியங்கள் உள்ள திருச்சுற்று."
+          },
+          "facts": {
+            "builtBy": "Chola artists (11th c.); Nayak murals later layered",
+            "period": "11th & 17th century CE",
+            "style": "Wet-limestone frescoes & Chola inscriptions",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Surrounding the sanctum is a covered circumambulation corridor and colonnaded veranda running 450 metres around the courtyard.",
+                "hi": "गर्भगृह के चारों ओर ढका हुआ परिक्रमा पथ और आँगन में 450 मीटर लंबा स्तंभयुक्त गलियारा बना है।",
+                "ta": "கருவறையைச் சுற்றியுள்ள உள் திருச்சுற்றும், முற்றத்தைச் சுற்றி 450 மீட்டர் நீளமுள்ள மண்டபத் தொடரும் அமைந்துள்ளன."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Hidden behind the sanctum walls are 11th-century Chola frescoes painted with natural pigments on wet lime plaster, rediscovered in 1931.",
+                "hi": "गर्भगृह की भीतरी दीवारों पर 11वीं सदी के चोल भित्तिचित्र हैं, जिन्हें गीले चूने के प्लास्टर पर प्राकृतिक रंगों से बनाया गया था और 1931 में फिर से खोजा गया।",
+                "ta": "கருவறைச் சுவர்களில் ஈர சுண்ணாம்புச் சாந்தின் மீது இயற்கை வண்ணங்களால் தீட்டப்பட்ட 11-ஆம் நூற்றாண்டு சோழர் ஓவியங்கள் 1931-இல் கண்டறியப்பட்டன."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Notice also the Tamil and Grantha inscriptions along the stone plinth, recording Rajaraja Chola's gifts and over 600 temple workers.",
+                "hi": "पत्थर के आधार पर खुदे तमिल और ग्रंथ लिपि के अभिलेखों को देखें, जिनमें राजराज चोल के दान और 600 से अधिक मंदिर कर्मियों का विवरण है।",
+                "ta": "அடித்தளக் கற்களில் உள்ள தமிழ் மற்றும் கிரந்த கல்வெட்டுகளைக் கவனியுங்கள்; இவை இராசராசனின் கொடைகளையும் 600-க்கும் மேற்பட்ட பணியாளர்களையும் பதிவு செய்துள்ளன."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Next, walk around the western courtyard corner to the north-west to see the Subrahmanya Shrine.",
+                "hi": "अब पश्चिमी कोने से घूमकर उत्तर-पश्चिम दिशा में सुब्रह्मण्य मंदिर की ओर जाएँ।",
+                "ta": "அடுத்து, மேற்கு மூலையைக் கடந்து வடமேற்கில் உள்ள சுப்பிரமணியர் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-subrahmanya-shrine",
+          "order": 5,
+          "name": {
+            "en": "Subrahmanya Shrine",
+            "hi": "सुब्रह्मण्य मंदिर",
+            "ta": "சுப்பிரமணியர் சந்நிதி"
+          },
+          "lat": 10.7832,
+          "lng": 79.1313,
+          "triggerRadiusM": 25,
+          "durationSec": 50,
+          "shortFact": {
+            "en": "Ornate Nayaka-era Kartikeya shrine renowned for fine stone carving.",
+            "hi": "नायक काल का सुंदर कार्तिकेय मंदिर जो अपनी बारीक पत्थर की नक्काशी के लिए प्रसिद्ध है।",
+            "ta": "நுணுக்கமான கற்சிற்பங்களுக்குப் பெயர் பெற்ற நாயக்கர் கால முருகன் சந்நிதி."
+          },
+          "facts": {
+            "period": "16th–17th century CE (Nayaka period)",
+            "style": "Ornate Nayak sandstone/granite carving",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "In the northwestern courtyard stands the Subrahmanya Shrine, dedicated to Murugan or Kartikeya.",
+                "hi": "आँगन के उत्तर-पश्चिमी हिस्से में भगवान मुरुगन यानी कार्तिकेय को समर्पित सुब्रह्मण्य मंदिर स्थित है।",
+                "ta": "முற்றத்தின் வடமேற்குப் பகுதியில் முருகப்பெருமானுக்கு அர்ப்பணிக்கப்பட்ட சுப்பிரமணியர் சந்நிதி அமைந்துள்ளது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Added during the Nayaka era in the 16th and 17th centuries, it blends gracefully with the older Chola temple layout.",
+                "hi": "16वीं-17वीं सदी के नायक काल में जोड़ा गया यह मंदिर पुराने चोल परिसर के साथ सुंदर संतुलन बनाता है।",
+                "ta": "16 மற்றும் 17-ஆம் நூற்றாண்டுகளில் நாயக்கர் காலத்தில் கட்டப்பட்டாலும் பழைய சோழர் வடிவமைப்புடன் அழகாக இணைகிறது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look closely at the delicate floral pilasters and miniature reliefs wrapping the base and tower walls.",
+                "hi": "दीवारों और आधार पर बनी बारीक फूलों की पच्चीकारी और लघु मूर्तियों को ध्यान से देखें।",
+                "ta": "அடித்தளம் மற்றும் சுவர்களில் உள்ள நுணுக்கமான பூவேலைப்பாடுகளையும் சிறிய சிற்பங்களையும் கூர்ந்து பாருங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Turn east along the northern side of the courtyard toward the Amman Shrine.",
+                "hi": "अब आँगन के उत्तरी हिस्से में पूर्व की ओर अम्मन मंदिर की तरफ बढ़ें।",
+                "ta": "இப்போது முற்றத்தின் வடக்குப் பகுதி வழியாகக் கிழக்கே அம்மன் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-amman-shrine",
+          "order": 6,
+          "name": {
+            "en": "Brihannayaki Amman Shrine",
+            "hi": "बृहन्नायकी अम्मन मंदिर",
+            "ta": "பெரியநாயகி அம்மன் சந்நிதி"
+          },
+          "lat": 10.7833,
+          "lng": 79.1319,
+          "triggerRadiusM": 25,
+          "durationSec": 50,
+          "shortFact": {
+            "en": "Shrine of Parvati whose inscriptions preserve the modern name Periya Udaiya Nayanar.",
+            "hi": "माता पार्वती का मंदिर, जिसके शिलालेखों में पेरिया उदैया नायनार नाम मिलता है।",
+            "ta": "பெரிய உடைய நாயனார் என்ற பெயரைக் குறிப்பிடும் கல்வெட்டைக் கொண்ட அம்மன் சந்நிதி."
+          },
+          "facts": {
+            "period": "Later Pandya / Nayaka additions",
+            "style": "Living temple goddess sanctum",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "On the northern side of the complex stands the Brihannayaki Amman Shrine, dedicated to goddess Parvati.",
+                "hi": "परिसर के उत्तरी हिस्से में देवी पार्वती को समर्पित बृहन्नायकी अम्मन मंदिर स्थित है।",
+                "ta": "கோயில் வளாகத்தின் வடக்குப் பகுதியில் பார்வதி தேவிக்கு அர்ப்பணிக்கப்பட்ட பெரியநாயகி அம்மன் சந்நிதி உள்ளது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Inscriptions here refer to the main Shiva deity as Periya Udaiya Nayanar, which gave the temple its modern Tamil and Sanskrit names.",
+                "hi": "यहाँ के शिलालेखों में मुख्य शिव विग्रह को पेरिया उदैया नायनार कहा गया है, जिससे मंदिर को आधुनिक बृहदीश्वर और पेरुवुडैयार नाम मिले।",
+                "ta": "இங்குள்ள கல்வெட்டுகளில் இறைவன் பெரிய உடைய நாயனார் எனக் குறிப்பிடப்படுவதே பெருவுடையார் மற்றும் பிரகதீஸ்வரர் பெயர்களுக்கு மூலமாகும்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Today this remains an active living temple after more than a millennium, hosting daily worship and the annual Brahan Natyanjali dance festival.",
+                "hi": "एक हजार साल बाद भी यह एक जीवंत मंदिर है, जहाँ नियमित पूजा के साथ वार्षिक नाट्यांजलि नृत्य उत्सव मनाया जाता है।",
+                "ta": "ஆயிரம் ஆண்டுகளுக்குப் பிறகும் தினசரி வழிபாடும் ஆண்டுதோறும் பிரகன் நாட்டியாஞ்சலி நடன விழாவும் நடைபெறும் வாழும் கோயிலாக உள்ளது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Finally, step just outside the northern wall toward the Sivaganga tank viewpoint to conclude your walk.",
+                "hi": "अंत में, सैर पूरी करने के लिए उत्तरी दीवार के बाहर शिवगंगा तालाब के दृश्य स्थल की ओर जाएँ।",
+                "ta": "இறுதியாக, வடக்கு மதிலுக்கு வெளியே உள்ள சிவகங்கைக் குளக் காட்சிப் பகுதியை நோக்கிச் சென்று சுற்றுலாவை நிறைவு செய்யுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "brihadeeswara-temple-tank",
+          "order": 7,
+          "name": {
+            "en": "Sivaganga Temple Tank & Fortified Walls",
+            "hi": "शिवगंगा कुंड और किलेबंद प्राचीर",
+            "ta": "சிவகங்கைக் குளம் மற்றும் கோட்டைச் சுவர்கள்"
+          },
+          "lat": 10.7837,
+          "lng": 79.1325,
+          "triggerRadiusM": 25,
+          "durationSec": 50,
+          "shortFact": {
+            "en": "Historic tank and outer defensive walls that once encircled the Chola temple with a moat.",
+            "hi": "ऐतिहासिक कुंड और बाहरी प्राचीर, जो कभी खाई से घिरे चोल मंदिर की रक्षा करती थी।",
+            "ta": "ஒரு காலத்தில் அகழியால் சூழப்பட்டிருந்த கோயிலின் பழமையான குளமும் மதில் சுவர்களும்."
+          },
+          "facts": {
+            "period": "11th century moat; 16th–18th century fortifications",
+            "style": "Fortified temple perimeter",
+            "source": "Wikipedia (Brihadisvara Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Looking across the outer perimeter here, you see the Sivaganga tank side and the fortified walls surrounding Brihadeeswara Temple.",
+                "hi": "यहाँ बाहरी हिस्से से आप शिवगंगा कुंड और बृहदीश्वर मंदिर को घेरने वाली मजबूत किलेबंद दीवारें देख सकते हैं।",
+                "ta": "இங்கிருந்து பார்க்கும்போது சிவகங்கைக் குளப் பகுதியையும் கோயிலைச் சுற்றியுள்ள கோட்டை மதில்களையும் காணலாம்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Originally an open water moat surrounded the 11th-century temple, and defensive outer walls were strengthened later in the 16th to 18th centuries.",
+                "hi": "11वीं सदी में इस मंदिर के चारों ओर पानी की खाई थी, और 16वीं से 18वीं सदी के बीच बाहरी सुरक्षा दीवारें बनाई गईं।",
+                "ta": "11-ஆம் நூற்றாண்டில் கோயிலைச் சுற்றி நீர் அகழி இருந்தது; பின்னர் 16 முதல் 18-ஆம் நூற்றாண்டுகளில் வெளிப்புற மதில்கள் பலப்படுத்தப்பட்டன."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look back at the rising granite vimana framed above the palms and ramparts, showing why UNESCO named it among the Great Living Chola Temples.",
+                "hi": "ताड़ के पेड़ों और प्राचीर के ऊपर उभरते ग्रेनाइट शिखर को देखें, जो बताता है कि यूनेस्को ने इसे महान जीवंत चोल मंदिर क्यों चुना।",
+                "ta": "மதில் சுவர்களுக்கு மேலே உயர்ந்து நிற்கும் கருங்கல் விமானத்தைப் பாருங்கள்; இதுவே யுனெஸ்கோவின் வாழும் சோழர் கோயில்களில் ஒன்றாகத் திகழ்கிறது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "This completes your tour of Brihadeeswara Temple. Tap End tour on the map whenever you are ready.",
+                "hi": "इसके साथ बृहदीश्वर मंदिर की आपकी यात्रा पूरी होती है। जब चाहें नक्शे पर टूर समाप्त करें पर टैप करें।",
+                "ta": "இத்துடன் தஞ்சைப் பெருவுடையார் கோயில் சுற்றுலா நிறைவடைகிறது. தயாரானதும் வரைபடத்தில் சுற்றுலாவை முடிக்கவும்."
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shore-temple-mahabalipuram",
+      "name": {
+        "en": "Shore Temple",
+        "hi": "तट मंदिर, महाबलीपुरम",
+        "ta": "மாமல்லபுரம் கடற்கரைக் கோயில்"
+      },
+      "city": "Mahabalipuram",
+      "state": "Tamil Nadu",
+      "lat": 12.6166,
+      "lng": 80.1994,
+      "radiusM": 600,
+      "type": "temple",
+      "unesco": true,
+      "timings": "06:00-18:00",
+      "entryFeeINR": {
+        "indian": 40,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Oct-Feb, sunrise by the sea",
+      "durationMin": 60,
+      "summary": {
+        "en": "Overlooking the Bay of Bengal at Mamallapuram, the Shore Temple was built with sculpted granite blocks during the Pallava dynasty under Narasimhavarman II (Rajasimha) around 700–728 CE. Designated a UNESCO World Heritage Site in 1984, it is one of the oldest structural stone temples in South India.",
+        "hi": "मामल्लपुरम में बंगाल की खाड़ी के किनारे बना तट मंदिर पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह) के शासनकाल में लगभग 700–728 ईस्वी के बीच तराशे गए ग्रेनाइट पत्थरों से बना था। 1984 में यूनेस्को विश्व धरोहर घोषित यह दक्षिण भारत के सबसे पुराने संरचनात्मक पत्थर के मंदिरों में से एक है।",
+        "ta": "மாமல்லபுரத்தில் வங்காள விரிகுடாவைப் பார்த்தவாறு அமைந்துள்ள கடற்கரைக் கோயில், பல்லவ மன்னர் இரண்டாம் நரசிம்மவர்மன் (இராஜசிம்மன்) காலத்தில் கி.பி. 700–728 அளவில் கருங்கற்களால் கட்டப்பட்டது. 1984-இல் யுனெஸ்கோ உலகப் பாரம்பரியத் தலமாக அறிவிக்கப்பட்ட இது, தென்னிந்தியாவின் மிகப் பழமையான கட்டுமானக் கோயில்களில் ஒன்றாகும்."
+      },
+      "thumbnail": "assets/images/shore_temple.jpg",
+      "imageAttribution": "Wikimedia Commons, Swarna1311, CC BY-SA 4.0",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shore_Temple",
+        "https://www.wikidata.org/wiki/Q1144279"
+      ],
+      "qa": [
+        {
+          "id": "shore-site-built",
+          "intents": [
+            "who built",
+            "who constructed",
+            "kisne banaya",
+            "kisne banwaya",
+            "yaar kattina",
+            "pallava",
+            "rajasimha"
+          ],
+          "answer": {
+            "en": "The structural Shore Temple complex was built in the early 8th century CE under Pallava king Narasimhavarman II, also known as Rajasimha (700–728 CE).",
+            "hi": "तट मंदिर परिसर का निर्माण 8वीं शताब्दी ईस्वी की शुरुआत में पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह, 700–728 ईस्वी) के समय हुआ था।",
+            "ta": "கடற்கரைக் கோயில் 8-ஆம் நூற்றாண்டின் தொடக்கத்தில் பல்லவ மன்னர் இரண்டாம் நரசிம்மவர்மன் எனப்படும் இராஜசிம்மனால் (கி.பி. 700–728) கட்டப்பட்டது."
+          },
+          "source": "Wikipedia (Shore Temple)"
+        },
+        {
+          "id": "shore-site-age",
+          "intents": [
+            "how old",
+            "when was it built",
+            "kitna purana",
+            "evvalavu pazhaiyathu",
+            "unesco",
+            "1984"
+          ],
+          "answer": {
+            "en": "Dating to around 700–728 CE, the Shore Temple is roughly 1,300 years old and was listed as part of the UNESCO Group of Monuments at Mahabalipuram in 1984.",
+            "hi": "लगभग 700–728 ईस्वी में बना यह मंदिर करीब 1,300 वर्ष पुराना है और 1984 में इसे यूनेस्को विश्व धरोहर सूची में शामिल किया गया।",
+            "ta": "கி.பி. 700–728 காலத்தைச் சேர்ந்த இக்கோயில் சுமார் 1,300 ஆண்டுகள் பழமையானது; 1984-இல் யுனெஸ்கோ பாரம்பரியத் தலமாக அறிவிக்கப்பட்டது."
+          },
+          "source": "Wikipedia (Shore Temple)"
+        },
+        {
+          "id": "shore-site-legend",
+          "intents": ["seven pagodas", "tsunami", "sea", "submerged", "legend", "samudra"],
+          "answer": {
+            "en": "Legend says six companion temples once stood beside this one, leading European sailors to call the coast the Seven Pagodas. After the 2004 Indian Ocean tsunami, submerged granite structures were briefly exposed near the shoreline.",
+            "hi": "किंवदंती है कि इसके साथ छह अन्य मंदिर भी थे, इसलिए यूरोपीय नाविकों ने इसे सेवन पगोडा कहा। 2004 की सुनामी के दौरान समुद्र किनारे डूबे हुए कुछ प्राचीन पत्थर के ढाँचे दिखाई दिए थे।",
+            "ta": "மரபுக் கதைப்படி இதனுடன் சேர்த்து ஏழு கோயில்கள் இருந்ததாகவும், அதனால் ஐரோப்பிய மாலுமிகள் இதனை செவன் பகோடாஸ் என அழைத்ததாகவும் கூறப்படுகிறது. 2004 சுனாமியின்போது கடலுக்குள் இருந்த சில கற்கட்டுமானங்கள் வெளிப்பட்டன."
+          },
+          "source": "Wikipedia (Shore Temple)"
+        }
+      ],
+      "pois": [
+        {
+          "id": "shore-seashore-overview",
+          "order": 1,
+          "name": {
+            "en": "Seashore Overview & Seven Pagodas View",
+            "hi": "समुद्र तट दृश्य और सेवन पगोडा कथा",
+            "ta": "கடற்கரைக் காட்சிப் பகுதி"
+          },
+          "lat": 12.6166,
+          "lng": 80.1997,
+          "triggerRadiusM": 25,
+          "durationSec": 65,
+          "shortFact": {
+            "en": "8th-century Pallava port landmark overlooking the Bay of Bengal; UNESCO site since 1984.",
+            "hi": "बंगाल की खाड़ी पर स्थित 8वीं सदी का पल्लव बंदरगाह स्मारक, 1984 से यूनेस्को धरोहर।",
+            "ta": "வங்காள விரிகுடாவைப் பார்த்தவாறு நிற்கும் 8-ஆம் நூற்றாண்டு பல்லவத் துறைமுகச் சின்னம்."
+          },
+          "facts": {
+            "builtBy": "Narasimhavarman II (Rajasimha), Pallava dynasty",
+            "period": "Early 8th century CE (~700–728 CE)",
+            "style": "Early South Indian structural granite temple",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "images": [
+            {
+              "file": "assets/images/shore_temple.jpg",
+              "attribution": "Wikimedia Commons, Swarna1311, CC BY-SA 4.0"
+            }
+          ],
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Standing on the edge of the Bay of Bengal, you are looking at the Shore Temple of Mamallapuram, a busy Pallava sea port in the 8th century.",
+                "hi": "बंगाल की खाड़ी के किनारे खड़े होकर आप मामल्लपुरम का तट मंदिर देख रहे हैं, जो 8वीं सदी में पल्लवों का व्यस्त बंदरगाह था।",
+                "ta": "வங்காள விரிகுடாவின் கரையில் நின்று, 8-ஆம் நூற்றாண்டில் பல்லவர்களின் முக்கியத் துறைமுகமாக விளங்கிய மாமல்லபுரம் கடற்கரைக் கோயிலைப் பார்க்கிறீர்கள்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Unlike Mahabalipuram's nearby rock-cut caves and monolithic rathas carved out of living hills, this complex was built stone upon stone from local granite.",
+                "hi": "महाबलीपुरम की पास की चट्टान काटकर बनी गुफाओं और रथों से अलग, यह मंदिर स्थानीय ग्रेनाइट के तराशे हुए पत्थरों को जोड़कर बनाया गया था।",
+                "ta": "அருகிலுள்ள குடைவரைக் கோயில்கள் மற்றும் ஒற்றைக்கல் ரதங்களைப் போல் அல்லாமல், இக்கோயில் வெட்டப்பட்ட கருங்கற்களை அடுக்கிக் கட்டப்பட்ட கட்டுமானக் கோயிலாகும்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Legend says six sister temples once lined this coast, which Marco Polo and European seafarers called the Seven Pagodas.",
+                "hi": "किंवदंती कहती है कि इस तट पर कभी छह और मंदिर थे, जिन्हें यूरोपीय नाविकों ने सेवन पगोडा नाम दिया था।",
+                "ta": "மரபுக் கதைப்படி இக்கரையில் மேலும் ஆறு கோயில்கள் இருந்ததாகவும், ஐரோப்பிய மாலுமிகள் இதனை செவன் பகோடாஸ் என அழைத்ததாகவும் கூறப்படுகிறது."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Walk west from the shoreline lawn toward the taller east-facing tower, the Kshatriyasimhesvara Shrine.",
+                "hi": "अब समुद्र के किनारे वाले मैदान से पश्चिम की ओर ऊँचे पूर्वमुखी शिखर, क्षत्रियसिंहेश्वर मंदिर की ओर चलें।",
+                "ta": "இப்போது கடற்கரைப் புல்வெளியிலிருந்து மேற்கே உயரமான சத்திரியசிம்மேசுவரர் கோயில் சந்நிதியை நோக்கிச் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shore-kshatriyasimhesvara",
+          "order": 2,
+          "name": {
+            "en": "Kshatriyasimhesvara Shrine",
+            "hi": "क्षत्रियसिंहेश्वर मंदिर",
+            "ta": "சத்திரியசிம்மேசுவரர் சந்நிதி"
+          },
+          "lat": 12.6165,
+          "lng": 80.1993,
+          "triggerRadiusM": 25,
+          "durationSec": 65,
+          "shortFact": {
+            "en": "Five-storey 18-metre granite Shiva tower holding a fluted black basalt Dharalinga.",
+            "hi": "18 मीटर ऊँचा पाँच मंजिला शिव मंदिर जिसमें धारीदार काले बेसाल्ट का धारालिंग है।",
+            "ta": "18 மீட்டர் உயர ஐந்து அடுக்குச் சிவன் கோயில்; உள்ளே 16 பட்டைகளுடைய தாராலிங்கம் உள்ளது."
+          },
+          "facts": {
+            "builtBy": "Narasimhavarman II (Rajasimha)",
+            "period": "~700–728 CE",
+            "style": "Five-storey Pallava Dravidian shikhara",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "This taller eastern tower is the Kshatriyasimhesvara Shrine, built under Pallava king Narasimhavarman the Second, known as Rajasimha.",
+                "hi": "यह ऊँचा पूर्वी शिखर क्षत्रियसिंहेश्वर मंदिर है, जिसे पल्लव राजा नरसिंहवर्मन द्वितीय यानी राजसिंह ने बनवाया था।",
+                "ta": "இந்த உயரமான கிழக்கு கோபுரம் பல்லவ மன்னர் இராஜசிம்மனால் கட்டப்பட்ட சத்திரியசிம்மேசுவரர் சந்நிதியாகும்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Its five-storey pyramidal tower rises 18 metres above a 15-metre square granite base, facing east to catch the rising sun.",
+                "hi": "15 मीटर चौड़े वर्गाकार आधार पर खड़ा इसका पाँच मंजिला पिरामिडनुमा शिखर 18 मीटर ऊँचा है और उगते सूरज की ओर देखता है।",
+                "ta": "15 மீட்டர் சதுர அடித்தளத்தின் மீது ஐந்து அடுக்குகளாக 18 மீட்டர் உயர்ந்து, காலைச் சூரியனை நோக்கியபடி இது அமைந்துள்ளது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look into the inner sanctum for the sixteen-faceted black basalt Dharalinga and a carved Somaskanda family panel of Shiva, Parvati, and young Kartikeya.",
+                "hi": "गर्भगृह के भीतर सोलह पहलुओं वाले काले बेसाल्ट के धारालिंग और शिव, पार्वती व बाल कार्तिकेय के सोमस्कंद शिलापट्ट को देखें।",
+                "ta": "கருவறையின் உள்ளே 16 பட்டைகளுடைய கருங்கல் தாராலிங்கத்தையும், சிவன் பார்வதி முருகன் உள்ள சோமாஸ்கந்தர் சிற்பத்தையும் பாருங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Step around the northern corner between the two towers to view the small Anantasayana Vishnu shrine.",
+                "hi": "अब दोनों शिखरों के बीच स्थित छोटे अनंतशयन विष्णु मंदिर को देखने के लिए थोड़ा आगे बढ़ें।",
+                "ta": "இப்போது இரண்டு கோபுரங்களுக்கும் இடையே உள்ள சிறிய அனந்தசயன விஷ்ணு சந்நிதியைப் பார்க்க முன் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shore-anantasayana-vishnu",
+          "order": 3,
+          "name": {
+            "en": "Anantasayana Vishnu Shrine",
+            "hi": "अनंतशयन विष्णु मंदिर",
+            "ta": "அனந்தசயன விஷ்ணு சந்நிதி"
+          },
+          "lat": 12.6167,
+          "lng": 80.1990,
+          "triggerRadiusM": 25,
+          "durationSec": 60,
+          "shortFact": {
+            "en": "Oldest part of the complex, enshrining Vishnu reclining on serpent Ananta.",
+            "hi": "परिसर का सबसे प्राचीन भाग, जहाँ शेषनाग पर शयन करते विष्णु विराजमान हैं।",
+            "ta": "ஆதிசேஷன் மீது பள்ளி கொண்ட பெருமாள் காட்சியளிக்கும் வளாகத்தின் மிகப் பழமையான பகுதி."
+          },
+          "facts": {
+            "period": "7th–early 8th century CE (earliest shrine here)",
+            "style": "Bedrock-carved Pallava Vishnu shrine",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Nestled right between the two Shiva towers is a small rectangular shrine dedicated to Anantasayana, or reclining Vishnu.",
+                "hi": "दोनों शिव शिखरों के ठीक बीच में एक छोटा आयताकार मंदिर है, जो शेषशायी भगवान विष्णु को समर्पित है।",
+                "ta": "இரண்டு சிவன் கோபுரங்களுக்கும் நடுவே அனந்தசயனப் பெருமாளுக்கு அர்ப்பணிக்கப்பட்ட சிறிய சந்நிதி அமைந்துள்ளது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "A Pallava Grantha inscription on its lintel confirms this Vishnu shrine was the earliest part excavated into the coastal bedrock.",
+                "hi": "इसके द्वार के ऊपर पल्लव ग्रंथ लिपि का शिलालेख बताता है कि तटीय चट्टान को तराशकर बनाया गया यही मंदिर यहाँ का सबसे पहला हिस्सा था।",
+                "ta": "இதன் நிலைக்கல்லில் உள்ள பல்லவ கிரந்தக் கல்வெட்டு, இப்பாறையில் முதலில் அமைக்கப்பட்ட சந்நிதி இதுவே என்பதை உறுதிப்படுத்துகிறது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Notice the outer walls carved with Krishna scenes and Vishnu on Garuda saving Gajendra, weathered softly by centuries of sea spray.",
+                "hi": "बाहरी दीवारों पर कृष्ण लीला और गजेंद्र मोक्ष की नक्काशी देखें, जो सदियों की समुद्री हवा से हल्की घिस गई है।",
+                "ta": "வெளிப்புறச் சுவர்களில் உள்ள கிருஷ்ணர் மற்றும் கஜேந்திர மோட்சச் சிற்பங்களைக் கவனியுங்கள்; கடல் காற்றால் இவை சற்றுத் தேய்ந்துள்ளன."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Move just to the western rear side to look at the smaller Rajasimhesvara Shrine.",
+                "hi": "अब ठीक पश्चिमी पिछले हिस्से में स्थित छोटे राजसिंहेश्वर मंदिर की ओर चलें।",
+                "ta": "இப்போது மேற்குப் பின்புறத்தில் உள்ள சிறிய இராஜசிம்மேசுவரர் சந்நிதியைப் பார்க்கச் செல்லுங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shore-rajasimhesvara",
+          "order": 4,
+          "name": {
+            "en": "Rajasimhesvara Shrine",
+            "hi": "राजसिंहेश्वर मंदिर",
+            "ta": "இராஜசிம்மேசுவரர் சந்நிதி"
+          },
+          "lat": 12.6164,
+          "lng": 80.1988,
+          "triggerRadiusM": 25,
+          "durationSec": 55,
+          "shortFact": {
+            "en": "West-facing double-storey Shiva shrine sharing the same stone platform.",
+            "hi": "एक ही चबूतरे पर बना पश्चिममुखी दो मंजिला शिव मंदिर।",
+            "ta": "ஒரே தளத்தில் அமைந்த மேற்கு நோக்கிய இரண்டு அடுக்குச் சிவன் சந்நிதி."
+          },
+          "facts": {
+            "builtBy": "Narasimhavarman II (Rajasimha)",
+            "period": "~700–728 CE",
+            "style": "Two-storey Pallava pyramidal vimana",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "This smaller, west-facing temple sharing the same stone platform is the Rajasimhesvara Shrine.",
+                "hi": "एक ही पत्थर के चबूतरे पर बना यह छोटा, पश्चिम की ओर मुख वाला मंदिर राजसिंहेश्वर मंदिर है।",
+                "ta": "ஒரே கருங்கல் தளத்தில் மேற்கு நோக்கி அமைந்துள்ள இந்தச் சிறிய கோயில் இராஜசிம்மேசுவரர் சந்நிதியாகும்."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Built in two stepped tiers crowned with an octagonal Dravidian dome, it preserves panels of Ekapadamurti Shiva and a five-hooded Nagaraja.",
+                "hi": "अष्टकोणीय शिखर वाली इस दो मंजिला संरचना की बाहरी दीवारों पर एकपादमूर्ति शिव और पाँच फनों वाले नागराज की मूर्तियाँ हैं।",
+                "ta": "எட்டுப்பட்டை சிகரத்துடன் இரண்டு அடுக்குகளாக உள்ள இதன் வெளிப்புறச் சுவர்களில் ஏகபாதமூர்த்தி மற்றும் நாகராஜர் சிற்பங்கள் உள்ளன."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look along the compound boundary wall around you, lined with rows of seated Nandi bulls facing outward.",
+                "hi": "अपने चारों ओर की बाहरी दीवार पर देखें, जहाँ कतार से बैठे हुए नंदी बैल बाहर की ओर मुख किए हुए हैं।",
+                "ta": "சுற்றியுள்ள மதில் சுவர்களின் மேல் வரிசையாக அமர்ந்திருக்கும் நந்தி சிலைகளைப் பாருங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Next, walk slightly north inside the enclosure to view the excavated Miniature Shrine.",
+                "hi": "अब घेरे के भीतर थोड़ा उत्तर की ओर खुदाई में मिले लघु मंदिर को देखने चलें।",
+                "ta": "அடுத்து, வளாகத்தின் வடபுறம் சற்று நடந்து அகழ்வாராய்ச்சியில் கண்டறியப்பட்ட சிறிய வட்டக் கோயிலைப் பாருங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shore-miniature-shrine",
+          "order": 5,
+          "name": {
+            "en": "Miniature Shrine & Bhuvaraha Enclosure",
+            "hi": "लघु मंदिर और भूवराह कुंड",
+            "ta": "சிறிய வட்டக் கோயில் மற்றும் பூவராகர் சிற்பம்"
+          },
+          "lat": 12.6169,
+          "lng": 80.1991,
+          "triggerRadiusM": 25,
+          "durationSec": 55,
+          "shortFact": {
+            "en": "Excavated in 1990 by ASI, featuring a rare bedrock-carved circular shrine and Varaha relief.",
+            "hi": "1990 में ASI द्वारा खुदाई में मिला अनूठा वृत्ताकार मंदिर और भूवराह मूर्ति।",
+            "ta": "1990-இல் தொல்லியல் துறையால் கண்டறியப்பட்ட அரிய வட்ட வடிவச் சிறிய கோயில்."
+          },
+          "facts": {
+            "period": "7th–8th century CE; excavated 1990",
+            "style": "Single-tier circular vesara bedrock shrine",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Here in a sunken stone enclosure sits a miniature circular shrine, uncovered by the Archaeological Survey of India in 1990.",
+                "hi": "यहाँ एक गहरे पत्थर के घेरे में छोटा वृत्ताकार मंदिर है, जिसे भारतीय पुरातत्व सर्वेक्षण ने 1990 में खोजा था।",
+                "ta": "இங்குள்ள பள்ளமான பகுதியில் இந்தியத் தொல்லியல் துறையால் 1990-இல் கண்டறியப்பட்ட சிறிய வட்ட வடிவக் கோயில் உள்ளது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Carved partly out of bedrock with a sixteen-sided base, it carries Pallava-Grantha inscriptions comparing king Rajasimha to Arjuna.",
+                "hi": "चट्टान से तराशे सोलह पहलुओं वाले आधार पर बने इस मंदिर में पल्लव-ग्रंथ लिपि के अभिलेख राजा राजसिंह की तुलना अर्जुन से करते हैं।",
+                "ta": "பதினாறு பட்டை அடித்தளத்துடன் அமைந்த இதில், இராஜசிம்மனை அர்ஜுனனுடன் ஒப்பிடும் பல்லவ கிரந்தக் கல்வெட்டு உள்ளது."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Look into the well-like pit for the broken Bhuvaraha sculpture, portraying Vishnu's boar avatar diving as if beneath coastal waters.",
+                "hi": "कुंड जैसी संरचना के भीतर टूटी हुई भूवराह मूर्ति को देखें, जिसमें भगवान वराह जल में गोता लगाते दिखाए गए हैं।",
+                "ta": "கிணறு போன்ற பகுதியின் உள்ளே கடலில் மூழ்குவது போல் செதுக்கப்பட்டுள்ள பூவராகர் சிற்பத்தைப் பாருங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "Walk across to the southern side of the enclosure to see the Lion Monolith and Durga panel.",
+                "hi": "अब घेरे के दक्षिणी हिस्से में सिंह एकाश्म और दुर्गा पैनल को देखने के लिए चलें।",
+                "ta": "இப்போது வளாகத்தின் தென்புறம் சென்று ஒற்றைக்கல் சிங்கத்தையும் துர்கை சிற்பத்தையும் பாருங்கள்."
+              }
+            }
+          ]
+        },
+        {
+          "id": "shore-lion-durga",
+          "order": 6,
+          "name": {
+            "en": "Lion Monolith & Durga Panel",
+            "hi": "एकाश्म सिंह और दुर्गा शिलापट्ट",
+            "ta": "ஒற்றைக்கல் சிங்கம் மற்றும் துர்கை சிற்பம்"
+          },
+          "lat": 12.6161,
+          "lng": 80.1991,
+          "triggerRadiusM": 25,
+          "durationSec": 55,
+          "shortFact": {
+            "en": "Carved granite lion monolith with a chest shrine cavity and Mahishasuramardini Durga relief.",
+            "hi": "ग्रेनाइट से तराशा एकाश्म सिंह जिसके पीछे महिषासुरमर्दिनी दुर्गा की मूर्ति है।",
+            "ta": "மார்புப் பகுதியில் சிறிய சந்நிதியும் பின்புறம் துர்கை சிற்பமும் கொண்ட சிங்கச் சிலை."
+          },
+          "facts": {
+            "period": "Early 8th century CE (Pallava)",
+            "style": "Monolithic granite sculpture",
+            "source": "Wikipedia (Shore Temple)"
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "On the southern lawn stands a sculpted monolithic lion with a square hollow carved straight into its chest.",
+                "hi": "दक्षिणी मैदान में एक एकाश्म सिंह की मूर्ति खड़ी है, जिसकी छाती में एक चौकोर खोखली जगह तराशी गई है।",
+                "ta": "தெற்குப் புல்வெளியில் மார்புப் பகுதியில் சிறிய சதுரக் குழியுடன் கூடிய ஒற்றைக்கல் சிங்கச் சிலை நிற்கிறது."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Archaeologists note that the cavity inside the lion's torso once held a small shrine, while its open mouth evokes the goddess's guardian mount.",
+                "hi": "पुरातत्वविदों के अनुसार सिंह के सीने के भीतर बना यह हिस्सा कभी छोटा गर्भगृह रहा होगा, और यह देवी के वाहन का प्रतीक है।",
+                "ta": "சிங்கத்தின் மார்புப் பகுதிக்குள் ஒரு காலத்தில் சிறிய சந்நிதி இருந்திருக்கலாம் எனத் தொல்லியல் அறிஞர்கள் கருதுகின்றனர்."
+              }
+            },
+            {
+              "id": "s3",
+              "text": {
+                "en": "Walk behind the lion to see the carved relief of Durga as Mahishasuramardini, framed softly against the sea breeze and lawns.",
+                "hi": "सिंह के पीछे जाकर महिषासुरमर्दिनी दुर्गा का शिलापट्ट देखें, जो समुद्री हवाओं के बीच पल्लव मूर्तिकला की सुंदर मिसाल है।",
+                "ta": "சிங்கத்தின் பின்புறம் சென்று மகிஷாசுரமர்த்தினி துர்கையின் சிற்பத்தைக் காணுங்கள்."
+              }
+            },
+            {
+              "id": "s4",
+              "text": {
+                "en": "That concludes our Shore Temple walk. End the tour on the map whenever you are ready, or ask me a question about the Pallavas.",
+                "hi": "इसके साथ तट मंदिर की सैर पूरी होती है। जब चाहें नक्शे पर टूर समाप्त करें, या पल्लव इतिहास से जुड़ा कोई सवाल पूछें।",
+                "ta": "இத்துடன் கடற்கரைக் கோயில் சுற்றுலா நிறைவடைகிறது. தயாரானதும் சுற்றுலாவை முடிக்கலாம் அல்லது பல்லவர் வரலாறு குறித்துக் கேட்கலாம்."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

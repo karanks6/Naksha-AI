@@ -1,0 +1,9 @@
+{
+  "app_name": "Naksha AI",
+  "route_onboarding_title": "Choisissez votre langue",
+  "onboarding_subtitle": "Aucune connexion Internet requise après le téléchargement.",
+  "onboarding_start": "Commencer",
+  "welcome_first": "Bienvenue sur Naksha. Je serai votre guide. Choisissez votre langue.",
+  "language_confirm": "Parfait, je vais vous guider en français.",
+  "audio_fallback_note": "Audio en anglais — pack français non téléchargé"
+}
