@@ -123,6 +123,7 @@
   "settings_privacy_note": "आपकी आवाज़ इसी फ़ोन पर प्रोसेस होती है। कोई खाता नहीं। कोई ट्रैकिंग नहीं।",
   "settings_credits": "सामग्री श्रेय: Wikipedia, Wikidata, OpenStreetMap contributors, ASI / UNESCO संदर्भ।",
   "settings_qa_misses": "जिन सवालों का जवाब नहीं मिला",
+  "settings_qa_misses_empty": "इस फ़ोन पर अभी कोई अनुत्तरित सवाल दर्ज नहीं है।",
   "settings_site_qr_demo": "स्थल QR (डेमो)",
   "settings_version": "ऐप संस्करण {version}",
   "summary_title": "यात्रा सारांश",

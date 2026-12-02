@@ -123,6 +123,7 @@
   "settings_privacy_note": "உங்கள் குரல் இந்தத் தொலைபேசியிலேயே செயலாக்கப்படுகிறது. கணக்கு இல்லை. கண்காணிப்பு இல்லை.",
   "settings_credits": "தகவல் ஆதாரம்: Wikipedia, Wikidata, OpenStreetMap contributors, ASI / UNESCO குறிப்புகள்.",
   "settings_qa_misses": "பதில் தெரியாத கேள்விகள்",
+  "settings_qa_misses_empty": "இந்தச் சாதனத்தில் இதுவரை பதில் இல்லாத கேள்விகள் எதுவும் இல்லை.",
   "settings_site_qr_demo": "தள QR (டெமோ)",
   "settings_version": "பயன்பாட்டு பதிப்பு {version}",
   "summary_title": "சுற்றுலா சுருக்கம்",

@@ -77,3 +77,12 @@ This file records design choices made where the specification allowed open optio
     - Normalized Q&A text with `[^\p{L}\p{M}\p{N}\s]` so Indic vowel signs and virama marks (`\p{M}`) in Hindi and Tamil remain intact while punctuation is stripped cleanly. Ranked POI-level curated Q&A ahead of site-level entries, resolved `"what is next"` dynamically from walking order, fell back to verified `Poi.facts` / `Site.timings` metadata, and returned honest `no_match` + on-device `QaMiss` logging for unknown queries.
 23. **On-device-first STT bursts with cloud/typed fallbacks (`SpeechService`)**:
     - Wrapped `speech_to_text` (`8 s` listen burst, `1.5 s` silence stop) to check and prefer `onDevice: true` with matched OS locale IDs (`ta-IN`, `hi-IN`, `en-IN`), automatically falling back to standard recognizer mode or typed Q&A input if offline STT packs are absent. Wired the deferred S2 Home voice-search mic icon (`DECISIONS.md` #14) using the same contextual permission flow.
+
+## Phase 7 — Settings, Tour Summary Share, Hardening & Docs (`S8`, `S4`)
+
+24. **Persistent accessibility & arrival preferences (`app.dart`, `main.dart`, `SettingsScreen`)**:
+    - Persisted `voice_speed`, `text_scale`, `high_contrast`, `reduced_motion`, `auto_narration`, and `vibration_enabled` in SQLite `settings` and restored them synchronously before `runApp`/`NakshaApp` builds. Wired `tourPreferencesProvider` into `SiteMapScreen._onPoiTriggered` and added a **Share summary** button (`SharePlus.instance.share`) on tour end.
+25. **On-device observability & demo helpers (`SettingsScreen`)**:
+    - Implemented the `Settings` tab with an on-device privacy badge (`settings_privacy_note`), attribution credits, SQLite `qa_misses` inspector dialog, and a `qr_flutter` `Site QR (demo)` generator rendering `naksha://site/<id>` scannable codes offline.
+26. **Android AGP 8.9.1, SDK 36 & NDK 27 release alignment (`pubspec.yaml`, `build.gradle.kts`, `settings.gradle.kts`)**:
+    - Pinned `permission_handler: ^12.0.1` (matching Gradle 8.12 / AGP 8.x Kotlin DSL instead of `permission_handler_android` 14.1.1's AGP 9.0.1 syntax), bumped AGP from `8.7.3` to `8.9.1` (required by `androidx.camera:1.6.1` and `androidx.core:1.18.0`), set `compileSdk = 36`, and pinned `ndkVersion = "27.0.12077973"` across all native plugins.

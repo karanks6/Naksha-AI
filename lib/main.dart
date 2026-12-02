@@ -30,6 +30,8 @@ class _BootstrapResult {
     required this.strings,
     required this.onboardingComplete,
     required this.displaySettings,
+    required this.tourPreferences,
+    required this.voiceSpeed,
   });
 
   final AppDatabase database;
@@ -37,6 +39,8 @@ class _BootstrapResult {
   final AppStrings strings;
   final bool onboardingComplete;
   final DisplaySettings displaySettings;
+  final TourPreferences tourPreferences;
+  final double voiceSpeed;
 }
 
 class _NakshaBootstrapRoot extends StatefulWidget {
@@ -84,6 +88,11 @@ class _NakshaBootstrapRootState extends State<_NakshaBootstrapRoot> {
         double.tryParse((await db.getSetting('text_scale')) ?? '') ?? 1.0;
     final highContrast = (await db.getSetting('high_contrast')) == 'true';
     final reducedMotion = (await db.getSetting('reduced_motion')) == 'true';
+    final autoNarrationSetting = await db.getSetting('auto_narration');
+    final vibrationSetting = await db.getSetting('vibration_enabled');
+    final voiceSpeed =
+        (double.tryParse((await db.getSetting('voice_speed')) ?? '') ?? 1.0)
+            .clamp(0.75, 1.25);
 
     if (!mounted) return;
     setState(() {
@@ -97,6 +106,13 @@ class _NakshaBootstrapRootState extends State<_NakshaBootstrapRoot> {
           highContrast: highContrast,
           reducedMotion: reducedMotion,
         ),
+        tourPreferences: TourPreferences(
+          autoNarration:
+              autoNarrationSetting == null ? true : autoNarrationSetting == 'true',
+          vibration:
+              vibrationSetting == null ? true : vibrationSetting == 'true',
+        ),
+        voiceSpeed: voiceSpeed,
       );
     });
   }
@@ -116,6 +132,10 @@ class _NakshaBootstrapRootState extends State<_NakshaBootstrapRoot> {
           initialDisplaySettingsProvider.overrideWithValue(
             ready.displaySettings,
           ),
+          initialTourPreferencesProvider.overrideWithValue(
+            ready.tourPreferences,
+          ),
+          initialVoiceSpeedProvider.overrideWithValue(ready.voiceSpeed),
         ],
         child: const NakshaApp(),
       );

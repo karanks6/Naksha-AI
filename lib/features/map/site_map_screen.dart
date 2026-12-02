@@ -8,6 +8,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:go_router/go_router.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../app.dart';
@@ -308,9 +309,12 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
     String lang,
   ) async {
     await _persistVisit(completed: false);
-    final LocationService locService =
-        _locationService ?? ref.read<LocationService>(locationServiceProvider);
-    await locService.triggerArrivalVibration();
+    final tourPrefs = ref.read(tourPreferencesProvider);
+    if (tourPrefs.vibration) {
+      final LocationService locService = _locationService ??
+          ref.read<LocationService>(locationServiceProvider);
+      await locService.triggerArrivalVibration();
+    }
     if (!mounted) return;
 
     setState(() {
@@ -321,7 +325,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
       s.get('poi_arrival', {'k': '${poi.order}', 'poiName': poi.nameFor(lang)}),
     );
 
-    if (!mounted) return;
+    if (!mounted || !tourPrefs.autoNarration) return;
     final isCurrentRoute = ModalRoute.of(context)?.isCurrent ?? true;
     if (isCurrentRoute) {
       context.push('/site/${site.id}/narrator/${poi.id}');
@@ -400,6 +404,26 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
             ],
           ),
           actions: [
+            TextButton.icon(
+              onPressed: () async {
+                final shareBody =
+                    '${site.nameFor(lang)} — ${s.get('summary_stops_explored', {
+                  'visited': '$visitedCount',
+                  'total': '$totalCount',
+                  'mins': '$elapsedMin',
+                })}';
+                try {
+                  await SharePlus.instance.share(
+                    ShareParams(
+                      text: shareBody,
+                      subject: site.nameFor(lang),
+                    ),
+                  );
+                } catch (_) {}
+              },
+              icon: const Icon(Icons.share_outlined, size: 18),
+              label: Text(s.get('summary_share')),
+            ),
             if (nearestOther != null)
               TextButton(
                 onPressed: () {
@@ -502,15 +526,13 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
       if (narration.poi != null && narration.segments.isNotEmpty) {
         await ref.read(narrationProvider.notifier).resume();
       } else {
-        final poi = _selectedPoi ??
+        final poi =
+            _selectedPoi ??
             _lastEval?.nearestUnvisitedPoi ??
             (site.pois.isNotEmpty ? site.pois.first : null);
         if (poi != null) {
           await _speakIfNotPaused(
-            '${s.get('poi_arrival', {
-                  'k': '${poi.order}',
-                  'poiName': poi.nameFor(lang),
-                })} ${poi.shortFactFor(lang)}',
+            '${s.get('poi_arrival', {'k': '${poi.order}', 'poiName': poi.nameFor(lang)})} ${poi.shortFactFor(lang)}',
           );
         }
       }

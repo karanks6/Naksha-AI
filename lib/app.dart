@@ -102,13 +102,59 @@ class OnboardingCompleteNotifier extends Notifier<bool> {
 
 final onboardingCompleteProvider =
     NotifierProvider<OnboardingCompleteNotifier, bool>(
-  OnboardingCompleteNotifier.new,
+      OnboardingCompleteNotifier.new,
+    );
+
+/// Tour arrival behavior preferences persisted on-device.
+class TourPreferences {
+  const TourPreferences({
+    this.autoNarration = true,
+    this.vibration = true,
+  });
+
+  final bool autoNarration;
+  final bool vibration;
+
+  TourPreferences copyWith({
+    bool? autoNarration,
+    bool? vibration,
+  }) {
+    return TourPreferences(
+      autoNarration: autoNarration ?? this.autoNarration,
+      vibration: vibration ?? this.vibration,
+    );
+  }
+}
+
+final initialTourPreferencesProvider = Provider<TourPreferences>(
+  (ref) => const TourPreferences(),
 );
+
+class TourPreferencesNotifier extends Notifier<TourPreferences> {
+  @override
+  TourPreferences build() => ref.watch(initialTourPreferencesProvider);
+
+  void setAutoNarration(bool enabled) {
+    state = state.copyWith(autoNarration: enabled);
+  }
+
+  void setVibration(bool enabled) {
+    state = state.copyWith(vibration: enabled);
+  }
+}
+
+final tourPreferencesProvider =
+    NotifierProvider<TourPreferencesNotifier, TourPreferences>(
+  TourPreferencesNotifier.new,
+);
+
+/// Initial playback speed loaded from SQLite at startup.
+final initialVoiceSpeedProvider = Provider<double>((ref) => 1.0);
 
 /// Controls playback speed (`0.75`, `1.0`, `1.25`) shared across TTS & audio.
 class VoiceSpeedNotifier extends Notifier<double> {
   @override
-  double build() => 1.0;
+  double build() => ref.watch(initialVoiceSpeedProvider);
 
   void setSpeed(double value) {
     state = value.clamp(0.75, 1.25);

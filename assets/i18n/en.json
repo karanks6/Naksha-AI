@@ -123,6 +123,7 @@
   "settings_privacy_note": "Your voice is processed on this phone. No account. No tracking.",
   "settings_credits": "Content credits: Wikipedia, Wikidata, OpenStreetMap contributors, ASI / UNESCO references.",
   "settings_qa_misses": "Questions I couldn't answer",
+  "settings_qa_misses_empty": "No unanswered questions recorded on this device yet.",
   "settings_site_qr_demo": "Site QR (demo)",
   "settings_version": "App version {version}",
   "summary_title": "Visit summary",
