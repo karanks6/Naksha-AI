@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
@@ -16,6 +17,24 @@ import 'package:naksha_ai/features/place/place_detail_screen.dart';
 import 'package:naksha_ai/l10n/strings.dart';
 import 'package:naksha_ai/services/location_service.dart';
 import 'package:naksha_ai/services/tile_cache.dart';
+
+class _TileStubHttpAdapter implements HttpClientAdapter {
+  _TileStubHttpAdapter(this.handler);
+
+  final ResponseBody Function(RequestOptions options) handler;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    return handler(options);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
 
 class _FakeLocationService extends LocationService {
   @override
@@ -252,6 +271,85 @@ void main() {
       final packBytes =
           await provider.loadTileBytes(coords, 'http://127.0.0.1:1/tile.png');
       expect(packBytes, equals([99, 88, 77]));
+
+      expect(
+        NakshaTileProvider.formatTileUrl(
+          'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+          const TileCoordinates(46989, 30953, 16),
+        ),
+        'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/16/30953/46989',
+      );
+    });
+
+    test('promotes working fallback mirror sticky across subsequent tiles (Brihadeeswara coords)',
+        () async {
+      final tempDir = Directory.systemTemp.createTempSync('naksha_mirror_test_');
+      addTearDown(() => tempDir.deleteSync(recursive: true));
+      NakshaTileProvider.resetStickyMirrorForTest();
+      addTearDown(NakshaTileProvider.resetStickyMirrorForTest);
+
+      final fakePngBytes = Uint8List.fromList(<int>[
+        ...kTransparentTileBytes,
+        0,
+        0,
+        0,
+        1,
+      ]);
+      final requestedUrls = <String>[];
+      final dio = Dio(BaseOptions(responseType: ResponseType.bytes));
+      dio.httpClientAdapter = _TileStubHttpAdapter((options) {
+        final url = options.uri.toString();
+        requestedUrls.add(url);
+        if (url.contains('openstreetmap.de')) {
+          return ResponseBody.fromString('Mirror stalled', 503);
+        }
+        return ResponseBody.fromBytes(
+          fakePngBytes,
+          200,
+          headers: const {
+            Headers.contentTypeHeader: ['image/png'],
+          },
+        );
+      });
+
+      final provider = NakshaTileProvider(
+        siteId: 'brihadeeswara-temple-thanjavur',
+        dio: dio,
+        rootDirOverride: tempDir,
+      );
+
+      // Tile 1 around Brihadeeswara (10.7828, 79.1318 at z=16): mirror 0 fails -> promotes mirror 1 (ArcGIS).
+      final first = await provider.loadTileBytes(
+        const TileCoordinates(47171, 30804, 16),
+        NakshaTileProvider.formatTileUrl(
+          AppConstants.osmTileUrlTemplate,
+          const TileCoordinates(47171, 30804, 16),
+        ),
+      );
+      expect(first, equals(fakePngBytes));
+      expect(
+        requestedUrls.where((u) => u.contains('openstreetmap.de')).length,
+        1,
+      );
+
+      // Tile 2: sticky mirror skips mirror 0 cleanly on first try.
+      requestedUrls.clear();
+      final second = await provider.loadTileBytes(
+        const TileCoordinates(47172, 30804, 16),
+        NakshaTileProvider.formatTileUrl(
+          AppConstants.osmTileUrlTemplate,
+          const TileCoordinates(47172, 30804, 16),
+        ),
+      );
+      expect(second, equals(fakePngBytes));
+      expect(
+        requestedUrls.any((u) => u.contains('openstreetmap.de')),
+        isFalse,
+      );
+      expect(
+        requestedUrls.any((u) => u.contains('arcgisonline.com')),
+        isTrue,
+      );
     });
   });
 
@@ -317,6 +415,8 @@ void main() {
 
         expect(find.text('Test Heritage Complex'), findsOneWidget);
         expect(find.text(AppConstants.osmAttribution), findsOneWidget);
+        expect(find.byIcon(Icons.add), findsOneWidget);
+        expect(find.byIcon(Icons.remove), findsOneWidget);
         expect(find.text('1'), findsOneWidget);
         expect(find.text('2'), findsOneWidget);
         expect(find.text(enStrings.get('map_start_tour')), findsOneWidget);

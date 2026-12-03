@@ -157,6 +157,21 @@ class GeofenceEngine {
   }
 }
 
+/// Result of attempting a one-shot live GPS lookup.
+class LocationFixOutcome {
+  const LocationFixOutcome({
+    this.position,
+    required this.permission,
+    required this.serviceEnabled,
+    this.timedOut = false,
+  });
+
+  final Position? position;
+  final PermissionOutcome permission;
+  final bool serviceEnabled;
+  final bool timedOut;
+}
+
 /// Manages foreground-only location streams and gentle arrival haptics (Section 17).
 class LocationService {
   LocationService();
@@ -176,6 +191,111 @@ class LocationService {
       return await Geolocator.isLocationServiceEnabled();
     } catch (_) {
       return false;
+    }
+  }
+
+  /// Opens the device's system location settings screen.
+  Future<bool> openLocationSettings() async {
+    try {
+      return await Geolocator.openLocationSettings();
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Resolves user position cleanly on Android/MIUI:
+  /// 1) checks/requests permission
+  /// 2) reads cached last known fix immediately if fresh fix takes time
+  /// 3) awaits high-accuracy GPS fix (12s), falling back indoors to network/stream fusion.
+  Future<LocationFixOutcome> resolveLivePosition({
+    bool requestPermission = false,
+    void Function()? onAcquiringLiveFix,
+    void Function(Position cached)? onCachedFix,
+  }) async {
+    var outcome = PermissionOutcome.denied;
+    try {
+      outcome = await checkPermission();
+      if (outcome != PermissionOutcome.granted && requestPermission) {
+        outcome = await this.requestPermission();
+      }
+    } catch (_) {
+      return const LocationFixOutcome(
+        permission: PermissionOutcome.denied,
+        serviceEnabled: true,
+      );
+    }
+
+    if (outcome != PermissionOutcome.granted) {
+      return LocationFixOutcome(
+        permission: outcome,
+        serviceEnabled: true,
+      );
+    }
+
+    final enabled = await isServiceEnabled();
+    if (!enabled) {
+      return LocationFixOutcome(
+        permission: outcome,
+        serviceEnabled: false,
+      );
+    }
+
+    Position? lastKnown;
+    try {
+      lastKnown = await Geolocator.getLastKnownPosition();
+      if (lastKnown != null) {
+        onCachedFix?.call(lastKnown);
+      }
+    } catch (_) {}
+
+    onAcquiringLiveFix?.call();
+
+    final highSettings = (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+        ? AndroidSettings(
+            accuracy: LocationAccuracy.best,
+            intervalDuration: const Duration(seconds: 2),
+            timeLimit: const Duration(seconds: 12),
+          )
+        : const LocationSettings(
+            accuracy: LocationAccuracy.best,
+            timeLimit: Duration(seconds: 12),
+          );
+
+    try {
+      final fresh = await Geolocator.getCurrentPosition(
+        locationSettings: highSettings,
+      );
+      return LocationFixOutcome(
+        position: fresh,
+        permission: outcome,
+        serviceEnabled: true,
+      );
+    } catch (_) {
+      // Indoors on MIUI/Android, Wi-Fi/Cell balanced fusion often locks in 1-3s
+      // even when cold satellite fix times out.
+      try {
+        final balancedSettings = (!kIsWeb && defaultTargetPlatform == TargetPlatform.android)
+            ? AndroidSettings(
+                accuracy: LocationAccuracy.medium,
+                intervalDuration: const Duration(seconds: 1),
+              )
+            : const LocationSettings(accuracy: LocationAccuracy.medium);
+        final streamed = await Geolocator.getPositionStream(
+          locationSettings: balancedSettings,
+        ).first.timeout(const Duration(seconds: 8));
+        return LocationFixOutcome(
+          position: streamed,
+          permission: outcome,
+          serviceEnabled: true,
+        );
+      } catch (_) {
+        return LocationFixOutcome(
+          position: lastKnown,
+          permission: outcome,
+          serviceEnabled: true,
+          timedOut: lastKnown == null,
+        );
+      }
     }
   }
 

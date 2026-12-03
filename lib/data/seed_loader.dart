@@ -16,12 +16,13 @@ class SeedLoader {
   final AppDatabase database;
   final AssetBundle? _bundle;
 
-  static const int currentSeedVersion = 1;
+  static const int currentSeedVersion = 3;
   static const String seedVersionKey = 'seed_version';
 
   AssetBundle get _effectiveBundle => _bundle ?? rootBundle;
 
-  /// Ensures bundled seed packs are imported once, preserving user visits/settings.
+  /// Ensures bundled seed packs and pan-India curated catalog are imported,
+  /// preserving user visits, settings, and downloaded offline packs.
   Future<bool> ensureSeeded({
     void Function(double progress, String siteName)? onProgress,
   }) async {
@@ -40,7 +41,9 @@ class SeedLoader {
         .toList(growable: false);
 
     final bundledEntries = entries.where((e) => e.bundled).toList(growable: false);
-    final total = bundledEntries.isEmpty ? 1 : bundledEntries.length;
+    final extraCuratedSites = await loadBundledIndiaCatalog(_effectiveBundle);
+    final totalSteps = (bundledEntries.length + (extraCuratedSites.isEmpty ? 0 : 1))
+        .clamp(1, 999);
 
     await database.raw.transaction((txn) async {
       // Seed catalogue pack rows first so unbundled entries also appear in Packs tab.
@@ -72,7 +75,7 @@ class SeedLoader {
       for (var i = 0; i < bundledEntries.length; i++) {
         final entry = bundledEntries[i];
         onProgress?.call(
-          i / total,
+          i / totalSteps,
           resolveLocalized(entry.name, 'en', fallback: entry.id),
         );
         final packRaw = await _effectiveBundle.loadString(
@@ -85,14 +88,35 @@ class SeedLoader {
           installed: true,
           packVersion: entry.packVersion,
         );
+        final existingPack = await txn.query(
+          'packs',
+          where: 'siteId = ?',
+          whereArgs: [entry.id],
+          limit: 1,
+        );
+        final currentStatus = existingPack.isEmpty
+            ? PackStatus.bundled
+            : PackStatus.fromWire(existingPack.first['status'] as String?);
         await upsertSiteInTransaction(
           txn,
           site,
-          packStatus: PackStatus.bundled,
+          packStatus: currentStatus == PackStatus.notDownloaded
+              ? PackStatus.bundled
+              : currentStatus,
           packSizeMB: entry.sizeMB,
           languages: entry.languages,
           downloadUrl: entry.downloadUrl,
         );
+      }
+
+      if (extraCuratedSites.isNotEmpty) {
+        onProgress?.call(
+          bundledEntries.length / totalSteps,
+          'Heritage monuments across India',
+        );
+        for (final site in extraCuratedSites) {
+          await upsertSiteContentInTransaction(txn, site);
+        }
       }
 
       await txn.insert(
@@ -106,15 +130,30 @@ class SeedLoader {
     return true;
   }
 
-  /// Inserts or replaces a complete [site] graph atomically inside [txn].
-  static Future<void> upsertSiteInTransaction(
+  /// Loads the bundled Pan-India heritage catalog (`assets/india_heritage_catalog.json`).
+  static Future<List<Site>> loadBundledIndiaCatalog([
+    AssetBundle? bundle,
+  ]) async {
+    final effective = bundle ?? rootBundle;
+    try {
+      final raw = await effective.loadString('assets/india_heritage_catalog.json');
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final rawSites = (decoded['sites'] as List?) ?? const [];
+      return rawSites
+          .whereType<Map<String, dynamic>>()
+          .map((s) => Site.fromJson(s, installed: true))
+          .toList(growable: false);
+    } catch (_) {
+      return const <Site>[];
+    }
+  }
+
+  /// Inserts or replaces site, POI, segment, and Q&A rows atomically inside [txn]
+  /// without touching offline multimedia pack download metadata.
+  static Future<void> upsertSiteContentInTransaction(
     Transaction txn,
-    Site site, {
-    required PackStatus packStatus,
-    double packSizeMB = 0.0,
-    List<String> languages = const ['en'],
-    String? downloadUrl,
-  }) async {
+    Site site,
+  ) async {
     await txn.insert(
       'sites',
       site.toDb(),
@@ -154,6 +193,18 @@ class SeedLoader {
         conflictAlgorithm: ConflictAlgorithm.replace,
       );
     }
+  }
+
+  /// Inserts or replaces a complete [site] graph atomically inside [txn].
+  static Future<void> upsertSiteInTransaction(
+    Transaction txn,
+    Site site, {
+    required PackStatus packStatus,
+    double packSizeMB = 0.0,
+    List<String> languages = const ['en'],
+    String? downloadUrl,
+  }) async {
+    await upsertSiteContentInTransaction(txn, site);
 
     await txn.insert(
       'packs',

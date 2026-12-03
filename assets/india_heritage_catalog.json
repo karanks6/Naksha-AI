@@ -1,0 +1,1320 @@
+{
+  "version": 2,
+  "updatedAt": "2026-12-02",
+  "sites": [
+    {
+      "id": "red-fort-delhi",
+      "name": {
+        "en": "Red Fort (Lal Qila)",
+        "hi": "लाल किला, दिल्ली"
+      },
+      "city": "New Delhi",
+      "state": "Delhi",
+      "lat": 28.6562,
+      "lng": 77.241,
+      "radiusM": 700,
+      "type": "fort",
+      "unesco": true,
+      "timings": "09:30-16:30 (Closed Mondays)",
+      "entryFeeINR": {
+        "indian": 50,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Oct-Mar, morning",
+      "durationMin": 90,
+      "summary": {
+        "en": "Commissioned by Mughal Emperor Shah Jahan in 1638 when he shifted the capital from Agra to Shahjahanabad, the Red Fort is a UNESCO World Heritage red-sandstone citadel overlooking the Yamuna River.",
+        "hi": "1638 में मुगल सम्राट शाहजहाँ द्वारा निर्मित लाल किला यमुना नदी के किनारे बसा लाल बलुआ पत्थर का भव्य युनेस्को विश्व धरोहर दुर्ग है।"
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Red_Fort"
+      ],
+      "qa": [
+        {
+          "id": "redfort-built",
+          "intents": [
+            "who built",
+            "shah jahan",
+            "when built",
+            "1638",
+            "how old"
+          ],
+          "answer": {
+            "en": "Emperor Shah Jahan ordered construction of the Red Fort in 1638; it was completed around 1648 as the imperial palace of Shahjahanabad.",
+            "hi": "लाल किले का निर्माण सम्राट शाहजहाँ ने 1638 में शुरू कराया था और यह लगभग 1648 में पूरा हुआ।"
+          },
+          "source": "Wikipedia (Red Fort)"
+        }
+      ],
+      "pois": [
+        {
+          "id": "red-fort-lahori-gate",
+          "order": 1,
+          "name": {
+            "en": "Lahori Gate",
+            "hi": "लाहौरी गेट"
+          },
+          "lat": 28.6559,
+          "lng": 77.2392,
+          "shortFact": {
+            "en": "Main ceremonial western entrance facing Chandni Chowk where India's flag is hoisted each Independence Day."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Lahori Gate serves as the principal ceremonial entrance to the Red Fort complex."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Emperor Aurangzeb later added the outer defensive barbican screen wall."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/960px-Delhi_fort.jpg",
+              "attribution": "Wikimedia Commons (Red Fort)"
+            }
+          ]
+        },
+        {
+          "id": "red-fort-diwan-i-am",
+          "order": 2,
+          "name": {
+            "en": "Diwan-i-Am (Hall of Public Audience)",
+            "hi": "दीवान-ए-आम"
+          },
+          "lat": 28.6562,
+          "lng": 77.2422,
+          "shortFact": {
+            "en": "Pillared pavilion where the emperor heard public petitions beneath an elevated marble canopy."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "The Diwan-i-Am hosted imperial audiences before courtiers, petitioners, and ambassadors."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Its marble canopy features delicate pietra dura floral stone inlay work."
+              }
+            }
+          ]
+        },
+        {
+          "id": "red-fort-diwan-i-khas",
+          "order": 3,
+          "name": {
+            "en": "Diwan-i-Khas (Hall of Private Audience)",
+            "hi": "दीवान-ए-खास"
+          },
+          "lat": 28.6566,
+          "lng": 77.2439,
+          "shortFact": {
+            "en": "White marble pavilion once housing the Peacock Throne overlooking the Yamuna channel."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Reserved for state guests and nobles, the Diwan-i-Khas was adorned with gilded floral arches."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "The Nahr-i-Bihisht water channel flowed silently beneath its marble floor."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Delhi_fort.jpg/960px-Delhi_fort.jpg",
+      "imageAttribution": "Wikimedia Commons (Red Fort)"
+    },
+    {
+      "id": "qutub-minar-delhi",
+      "name": {
+        "en": "Qutub Minar Complex",
+        "hi": "क़ुतुब मीनार परिसर"
+      },
+      "city": "New Delhi",
+      "state": "Delhi",
+      "lat": 28.5245,
+      "lng": 77.1855,
+      "radiusM": 600,
+      "type": "monument",
+      "unesco": true,
+      "timings": "07:00-17:00",
+      "entryFeeINR": {
+        "indian": 40,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Oct-Mar, early morning",
+      "durationMin": 75,
+      "summary": {
+        "en": "Rising 72.5 metres in Mehrauli, Qutub Minar is the tallest brick minaret in the world, begun in 1199 CE and surrounded by the Quwwat-ul-Islam Mosque and the 4th-century Iron Pillar."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Qutb_Minar"
+      ],
+      "pois": [
+        {
+          "id": "qutub-tower",
+          "order": 1,
+          "name": {
+            "en": "Qutub Minar Tower",
+            "hi": "क़ुतुब मीनार"
+          },
+          "lat": 28.5245,
+          "lng": 77.1855,
+          "shortFact": {
+            "en": "Five-storey tapering sandstone and marble victory tower begun in 1199 CE."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Construction began under Qutb al-Din Aibak around 1199 CE and was expanded by Iltutmish."
+              }
+            },
+            {
+              "id": "s2",
+              "text": {
+                "en": "Fluted red and buff sandstone storeys taper from a 14.3 metre base toward the top balcony."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Qutb_Minar_2022.jpg/960px-Qutb_Minar_2022.jpg",
+              "attribution": "Wikimedia Commons (Qutb Minar)"
+            }
+          ]
+        },
+        {
+          "id": "qutub-iron-pillar",
+          "order": 2,
+          "name": {
+            "en": "Iron Pillar of Delhi",
+            "hi": "लौह स्तंभ"
+          },
+          "lat": 28.5247,
+          "lng": 77.185,
+          "shortFact": {
+            "en": "Gupta-era 7.2-metre wrought iron pillar renowned for its rust resistance after 1,600 years."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Raised during the reign of Chandragupta II in the 4th to 5th century CE, this pillar carries a Sanskrit Brahmi inscription."
+              }
+            }
+          ]
+        },
+        {
+          "id": "qutub-alai-darwaza",
+          "order": 3,
+          "name": {
+            "en": "Alai Darwaza",
+            "hi": "अलाई दरवाज़ा"
+          },
+          "lat": 28.524,
+          "lng": 77.1854,
+          "shortFact": {
+            "en": "Southern sandstone gateway built by Alauddin Khalji in 1311 CE with early true dome arches."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Completed in 1311 CE, the Alai Darwaza introduced horseshoe-shaped arches and carved geometric stone lattices."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Qutb_Minar_2022.jpg/960px-Qutb_Minar_2022.jpg",
+      "imageAttribution": "Wikimedia Commons (Qutb Minar)"
+    },
+    {
+      "id": "humayuns-tomb-delhi",
+      "name": {
+        "en": "Humayun's Tomb",
+        "hi": "हुमायूँ का मकबरा"
+      },
+      "city": "New Delhi",
+      "state": "Delhi",
+      "lat": 28.5933,
+      "lng": 77.2507,
+      "radiusM": 600,
+      "type": "monument",
+      "unesco": true,
+      "timings": "06:00-18:00",
+      "entryFeeINR": {
+        "indian": 40,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Oct-Mar, late afternoon",
+      "durationMin": 70,
+      "summary": {
+        "en": "Built in the 1560s under Empress Bega Begum, Humayun's Tomb introduced the Persian charbagh four-quadrant paradise garden and double-domed Mughal tomb architecture to India."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Humayun%27s_Tomb"
+      ],
+      "pois": [
+        {
+          "id": "humayun-west-gate",
+          "order": 1,
+          "name": {
+            "en": "Charbagh Gardens & West Gate"
+          },
+          "lat": 28.5931,
+          "lng": 77.2484,
+          "shortFact": {
+            "en": "30-acre Persian-inspired symmetrical gardens crossed by shallow water channels."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Four axial walkways divide the walled enclosure into thirty-two planted squares representing paradise gardens."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tomb_of_Humayun%2C_Delhi.jpg/960px-Tomb_of_Humayun%2C_Delhi.jpg",
+              "attribution": "Wikimedia Commons (Humayun's tomb)"
+            }
+          ]
+        },
+        {
+          "id": "humayun-mausoleum",
+          "order": 2,
+          "name": {
+            "en": "Main Red-Sandstone Mausoleum"
+          },
+          "lat": 28.5933,
+          "lng": 77.2507,
+          "shortFact": {
+            "en": "Elevated vaulted plinth crowned by a 42.5-metre white marble double dome."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Designed by Persian architect Mirak Mirza Ghiyas, this tomb inspired later Mughal monuments across North India."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tomb_of_Humayun%2C_Delhi.jpg/960px-Tomb_of_Humayun%2C_Delhi.jpg",
+      "imageAttribution": "Wikimedia Commons (Humayun's tomb)"
+    },
+    {
+      "id": "india-gate-delhi",
+      "name": {
+        "en": "India Gate & Kartavya Path",
+        "hi": "इंडिया गेट"
+      },
+      "city": "New Delhi",
+      "state": "Delhi",
+      "lat": 28.6129,
+      "lng": 77.2295,
+      "radiusM": 600,
+      "type": "monument",
+      "unesco": false,
+      "timings": "Open 24 hours",
+      "entryFeeINR": {
+        "indian": 0,
+        "foreigner": 0
+      },
+      "bestTimeToVisit": "Oct-Mar, evening lights",
+      "durationMin": 45,
+      "summary": {
+        "en": "Designed by Sir Edwin Lutyens and unveiled in 1931, the 42-metre sandstone memorial arch at Kartavya Path honours over 70,000 Indian soldiers who served in the First World War."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/India_Gate"
+      ],
+      "pois": [
+        {
+          "id": "india-gate-arch",
+          "order": 1,
+          "name": {
+            "en": "All India War Memorial Arch"
+          },
+          "lat": 28.6129,
+          "lng": 77.2295,
+          "shortFact": {
+            "en": "42-metre Bharatpur red and yellow sandstone arch bearing 13,300 engraved names."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Standing along the ceremonial axis of New Delhi, the arch commemorates soldiers of the British Indian Army."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/India_Gate_front.jpg/960px-India_Gate_front.jpg",
+              "attribution": "Wikimedia Commons (India Gate)"
+            }
+          ]
+        },
+        {
+          "id": "india-gate-canopy",
+          "order": 2,
+          "name": {
+            "en": "Eastern Canopy & Amar Jawan"
+          },
+          "lat": 28.6129,
+          "lng": 77.2311,
+          "shortFact": {
+            "en": "Cupola pavilion housing the granite statue of Netaji Subhas Chandra Bose."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Directly east of the arch stands the stone chhatri canopy designed to balance the ceremonial lawns."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/India_Gate_front.jpg/960px-India_Gate_front.jpg",
+      "imageAttribution": "Wikimedia Commons (India Gate)"
+    },
+    {
+      "id": "taj-mahal-agra",
+      "name": {
+        "en": "Taj Mahal",
+        "hi": "ताज महल, आगरा"
+      },
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "lat": 27.1751,
+      "lng": 78.0421,
+      "radiusM": 700,
+      "type": "monument",
+      "unesco": true,
+      "timings": "Sunrise to Sunset (Closed Fridays)",
+      "entryFeeINR": {
+        "indian": 50,
+        "foreigner": 1100
+      },
+      "bestTimeToVisit": "Oct-Mar, dawn light",
+      "durationMin": 90,
+      "summary": {
+        "en": "Built by Mughal Emperor Shah Jahan between 1632 and 1653 for Mumtaz Mahal, this ivory-white marble mausoleum on the southern bank of the Yamuna is recognized globally as a UNESCO World Heritage jewel."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Taj_Mahal"
+      ],
+      "pois": [
+        {
+          "id": "taj-great-gate",
+          "order": 1,
+          "name": {
+            "en": "Darwaza-i-Rauza (Great Gate)"
+          },
+          "lat": 27.1726,
+          "lng": 78.0421,
+          "shortFact": {
+            "en": "Red sandstone gateway framed with calligraphic panels opening the first view of the marble dome."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Designed to slow visitors as they pass from busy courtyards, the Great Gate dramatically frames the marble tomb ahead."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg",
+              "attribution": "Wikimedia Commons (Taj Mahal)"
+            }
+          ]
+        },
+        {
+          "id": "taj-mausoleum",
+          "order": 2,
+          "name": {
+            "en": "White Marble Mausoleum"
+          },
+          "lat": 27.1751,
+          "lng": 78.0421,
+          "shortFact": {
+            "en": "Symmetrical white Makrana marble dome inlaid with semi-precious stones overlooking the Yamuna."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Crafted under architect Ustad Ahmad Lahori, the four minarets tilt subtly outward as an earthquake safeguard."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Taj_Mahal_%28Edited%29.jpeg/960px-Taj_Mahal_%28Edited%29.jpeg",
+      "imageAttribution": "Wikimedia Commons (Taj Mahal)"
+    },
+    {
+      "id": "agra-fort-agra",
+      "name": {
+        "en": "Agra Fort",
+        "hi": "आगरा का किला"
+      },
+      "city": "Agra",
+      "state": "Uttar Pradesh",
+      "lat": 27.1795,
+      "lng": 78.0211,
+      "radiusM": 650,
+      "type": "fort",
+      "unesco": true,
+      "timings": "06:00-18:00",
+      "entryFeeINR": {
+        "indian": 50,
+        "foreigner": 650
+      },
+      "bestTimeToVisit": "Oct-Mar, afternoon",
+      "durationMin": 80,
+      "summary": {
+        "en": "Rebuilt by Emperor Akbar in 1565 with red sandstone ramparts stretching 2.5 kilometres, Agra Fort served as the primary residence of Mughal emperors before Shah Jahan moved the court to Delhi."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Agra_Fort"
+      ],
+      "pois": [
+        {
+          "id": "agra-fort-amar-singh-gate",
+          "order": 1,
+          "name": {
+            "en": "Amar Singh Gate"
+          },
+          "lat": 27.1774,
+          "lng": 78.0209,
+          "shortFact": {
+            "en": "Angled L-shaped defensive southern gateway designed to block direct elephant charges."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Today the sole visitor entry, the Amar Singh Gate incorporates steep ramps and dog-leg turns for fortress defence."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Agra_Fort_2.jpg/960px-Agra_Fort_2.jpg",
+              "attribution": "Wikimedia Commons (Agra Fort)"
+            }
+          ]
+        },
+        {
+          "id": "agra-fort-jahangiri-mahal",
+          "order": 2,
+          "name": {
+            "en": "Jahangiri Mahal & Khas Mahal"
+          },
+          "lat": 27.1796,
+          "lng": 78.0221,
+          "shortFact": {
+            "en": "Blend of sandstone carvings under Akbar and white marble river balconies added by Shah Jahan."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Across the riverside terrace of the Musamman Burj, visitors look directly eastward toward the Taj Mahal."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Agra_Fort_2.jpg/960px-Agra_Fort_2.jpg",
+      "imageAttribution": "Wikimedia Commons (Agra Fort)"
+    },
+    {
+      "id": "amer-fort-jaipur",
+      "name": {
+        "en": "Amer Fort (Amber Palace)",
+        "hi": "आमेर दुर्ग, जयपुर"
+      },
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "lat": 26.9855,
+      "lng": 75.8513,
+      "radiusM": 650,
+      "type": "fort",
+      "unesco": true,
+      "timings": "08:00-17:30",
+      "entryFeeINR": {
+        "indian": 100,
+        "foreigner": 550
+      },
+      "bestTimeToVisit": "Oct-Feb, morning",
+      "durationMin": 90,
+      "summary": {
+        "en": "Built high above Maota Lake by Raja Man Singh I from 1592 CE onward, Amer Fort marries Rajput hill fortification with Mughal-era mirrored palatial courtyards."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Amber_Fort"
+      ],
+      "pois": [
+        {
+          "id": "amer-jaleb-chowk",
+          "order": 1,
+          "name": {
+            "en": "Suraj Pol & Jaleb Chowk"
+          },
+          "lat": 26.9866,
+          "lng": 75.8514,
+          "shortFact": {
+            "en": "Expansive first parade courtyard framed by stables and the staircase to the upper palace."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Entering through the eastern Suraj Pol, royal guards assembled here before ascending to the palace."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg",
+              "attribution": "Wikimedia Commons (Amber Fort)"
+            }
+          ]
+        },
+        {
+          "id": "amer-sheesh-mahal",
+          "order": 2,
+          "name": {
+            "en": "Sheesh Mahal (Mirror Palace)"
+          },
+          "lat": 26.9855,
+          "lng": 75.8509,
+          "shortFact": {
+            "en": "Chamber inlaid with thousands of convex mirrors that reflect candlelight across the vaulted ceiling."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Crafted from tiny Belgian-style mirrors set in stucco, the Sheesh Mahal illuminated the winter quarters with minimal flame."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg/960px-20191219_Fort_Amber%2C_Amer%2C_Jaipur_0955_9481.jpg",
+      "imageAttribution": "Wikimedia Commons (Amber Fort)"
+    },
+    {
+      "id": "hawa-mahal-jaipur",
+      "name": {
+        "en": "Hawa Mahal",
+        "hi": "हवा महल, जयपुर"
+      },
+      "city": "Jaipur",
+      "state": "Rajasthan",
+      "lat": 26.9239,
+      "lng": 75.8267,
+      "radiusM": 450,
+      "type": "monument",
+      "unesco": false,
+      "timings": "09:00-17:00",
+      "entryFeeINR": {
+        "indian": 50,
+        "foreigner": 200
+      },
+      "bestTimeToVisit": "Oct-Mar, sunrise on eastern facade",
+      "durationMin": 45,
+      "summary": {
+        "en": "Constructed in 1799 by Maharaja Sawai Pratap Singh and designed by Lal Chand Ustad, Jaipur's five-storey Hawa Mahal features 953 honeycomb jharokha windows cooled by natural breeze."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hawa_Mahal"
+      ],
+      "pois": [
+        {
+          "id": "hawa-mahal-facade",
+          "order": 1,
+          "name": {
+            "en": "953-Jharokha Honeycomb Facade"
+          },
+          "lat": 26.9239,
+          "lng": 75.8267,
+          "shortFact": {
+            "en": "Pink sandstone lattice screen engineered to channel cool breezes using the Venturi effect."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Shaped like Krishna's crown, the narrow five-storey facade allowed royal women to watch street processions unseen."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+              "attribution": "Wikimedia Commons (Hawa Mahal)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg/960px-East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg",
+      "imageAttribution": "Wikimedia Commons (Hawa Mahal)"
+    },
+    {
+      "id": "gateway-of-india-mumbai",
+      "name": {
+        "en": "Gateway of India",
+        "hi": "गेटवे ऑफ़ इंडिया, मुंबई"
+      },
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 18.922,
+      "lng": 72.8347,
+      "radiusM": 500,
+      "type": "monument",
+      "unesco": false,
+      "timings": "Open 24 hours",
+      "entryFeeINR": {
+        "indian": 0,
+        "foreigner": 0
+      },
+      "bestTimeToVisit": "Nov-Feb, sunrise or sunset",
+      "durationMin": 35,
+      "summary": {
+        "en": "Completed in 1924 overlooking Apollo Bunder in Mumbai Harbour, George Wittet's yellow basalt triumphal arch blends Indo-Saracenic domes and Gujarati lattice stone traditions."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Gateway_of_India"
+      ],
+      "pois": [
+        {
+          "id": "gateway-arch",
+          "order": 1,
+          "name": {
+            "en": "Indo-Saracenic Basalt Arch"
+          },
+          "lat": 18.922,
+          "lng": 72.8347,
+          "shortFact": {
+            "en": "26-metre basalt waterfront arch facing Mumbai Harbour."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Opened in December 1924, the Gateway stands where ferries depart across the harbour toward Elephanta Island."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/960px-Mumbai_03-2016_30_Gateway_of_India.jpg",
+              "attribution": "Wikimedia Commons (Gateway of India)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Mumbai_03-2016_30_Gateway_of_India.jpg/960px-Mumbai_03-2016_30_Gateway_of_India.jpg",
+      "imageAttribution": "Wikimedia Commons (Gateway of India)"
+    },
+    {
+      "id": "elephanta-caves-mumbai",
+      "name": {
+        "en": "Elephanta Caves",
+        "hi": "एलिफेंटा की गुफाएँ"
+      },
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 18.9633,
+      "lng": 72.9315,
+      "radiusM": 650,
+      "type": "heritage",
+      "unesco": true,
+      "timings": "09:00-17:30 (Closed Mondays)",
+      "entryFeeINR": {
+        "indian": 40,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Nov-Feb",
+      "durationMin": 90,
+      "summary": {
+        "en": "Carved into solid basalt on Gharapuri Island in the 5th to 6th centuries CE, the UNESCO-listed Elephanta Caves house monumental Shaivite rock-cut panels including the three-headed Sadashiva."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Elephanta_Caves"
+      ],
+      "pois": [
+        {
+          "id": "elephanta-cave-1",
+          "order": 1,
+          "name": {
+            "en": "Main Cave & Trimurti Sadashiva"
+          },
+          "lat": 18.9633,
+          "lng": 72.9315,
+          "shortFact": {
+            "en": "Six-metre colossal basalt relief showing Shiva as creator, preserver, and destroyer."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Hewn out of Deccan trap basalt hillside, the pillared main hall centres around monumental carved reliefs of Shiva."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Elephanta_Caves_Trimurti.jpg/960px-Elephanta_Caves_Trimurti.jpg",
+              "attribution": "Wikimedia Commons (Elephanta Caves)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Elephanta_Caves_Trimurti.jpg/960px-Elephanta_Caves_Trimurti.jpg",
+      "imageAttribution": "Wikimedia Commons (Elephanta Caves)"
+    },
+    {
+      "id": "shaniwar-wada-pune",
+      "name": {
+        "en": "Shaniwar Wada",
+        "hi": "शनिवार वाड़ा, पुणे"
+      },
+      "city": "Pune",
+      "state": "Maharashtra",
+      "lat": 18.5195,
+      "lng": 73.8553,
+      "radiusM": 500,
+      "type": "fort",
+      "unesco": false,
+      "timings": "09:30-17:00",
+      "entryFeeINR": {
+        "indian": 25,
+        "foreigner": 300
+      },
+      "bestTimeToVisit": "Oct-Mar, morning",
+      "durationMin": 60,
+      "summary": {
+        "en": "Built in 1732 by Peshwa Bajirao I as the fortified seat of the Maratha Confederacy in Pune, Shaniwar Wada preserves its towering stone ramparts, spiked Dilli Darwaza gates, and lotus fountain terraces."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Shaniwar_Wada"
+      ],
+      "pois": [
+        {
+          "id": "shaniwar-dilli-darwaza",
+          "order": 1,
+          "name": {
+            "en": "Dilli Darwaza"
+          },
+          "lat": 18.5198,
+          "lng": 73.8553,
+          "shortFact": {
+            "en": "Massive northern spiked wooden gate oriented toward Delhi."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Shaniwar Wada served as the administrative heart of the Maratha Empire from 1732 until 1818."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Front_view_of_Shaniwar_Wada_illuminated.jpg/960px-Front_view_of_Shaniwar_Wada_illuminated.jpg",
+              "attribution": "Wikimedia Commons (Shaniwar Wada)"
+            }
+          ]
+        },
+        {
+          "id": "shaniwar-hazari-karanja",
+          "order": 2,
+          "name": {
+            "en": "Hazari Karanje Terrace & Plinths"
+          },
+          "lat": 18.5192,
+          "lng": 73.8553,
+          "shortFact": {
+            "en": "Sixteen-petalled lotus fountain basin inside the central palace courtyard."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Though the upper timber halls were lost to an 1828 fire, the basalt plinths trace the seven-storey layout."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Front_view_of_Shaniwar_Wada_illuminated.jpg/960px-Front_view_of_Shaniwar_Wada_illuminated.jpg",
+      "imageAttribution": "Wikimedia Commons (Shaniwar Wada)"
+    },
+    {
+      "id": "charminar-hyderabad",
+      "name": {
+        "en": "Charminar",
+        "hi": "चारमीनार, हैदराबाद"
+      },
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.3616,
+      "lng": 78.4747,
+      "radiusM": 450,
+      "type": "monument",
+      "unesco": false,
+      "timings": "09:00-17:30",
+      "entryFeeINR": {
+        "indian": 25,
+        "foreigner": 300
+      },
+      "bestTimeToVisit": "Nov-Feb, late afternoon",
+      "durationMin": 45,
+      "summary": {
+        "en": "Erected in 1591 CE by Muhammad Quli Qutb Shah to mark the founding of Hyderabad, Charminar stands at the historic crossroads of four bazaars with four 56-metre granite-and-lime stucco minarets."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Charminar"
+      ],
+      "pois": [
+        {
+          "id": "charminar-arches",
+          "order": 1,
+          "name": {
+            "en": "Four Arches & Minarets"
+          },
+          "lat": 17.3616,
+          "lng": 78.4747,
+          "shortFact": {
+            "en": "Symmetric Qutb Shahi granite landmark crowned by lotus-petal domes."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Four grand arches align with the cardinal roads leading to Laad Bazaar and Mecca Masjid."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/960px-Charminar_Hyderabad_1.jpg",
+              "attribution": "Wikimedia Commons (Charminar)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Charminar_Hyderabad_1.jpg/960px-Charminar_Hyderabad_1.jpg",
+      "imageAttribution": "Wikimedia Commons (Charminar)"
+    },
+    {
+      "id": "golconda-fort-hyderabad",
+      "name": {
+        "en": "Golconda Fort",
+        "hi": "गोलकोंडा किला"
+      },
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.3833,
+      "lng": 78.4011,
+      "radiusM": 750,
+      "type": "fort",
+      "unesco": false,
+      "timings": "09:00-17:30",
+      "entryFeeINR": {
+        "indian": 25,
+        "foreigner": 300
+      },
+      "bestTimeToVisit": "Nov-Feb, early morning",
+      "durationMin": 90,
+      "summary": {
+        "en": "Originally a Kakatiya hill citadel expanded into the Qutb Shahi capital in the 16th century, Golconda Fort is famed for its granite Hilltop Bala Hisar and clever acoustic clapping dome."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Golconda"
+      ],
+      "pois": [
+        {
+          "id": "golconda-clapping-arch",
+          "order": 1,
+          "name": {
+            "en": "Fateh Darwaza & Acoustic Dome"
+          },
+          "lat": 17.383,
+          "lng": 78.4036,
+          "shortFact": {
+            "en": "A hand clap beneath the portico resonates up to the hilltop Bala Hisar a kilometre away."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Engineered by Qutb Shahi builders, sound from this vaulted chamber warns guards high on the citadel."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/960px-Golconda_Fort_005.jpg",
+              "attribution": "Wikimedia Commons (Golconda)"
+            }
+          ]
+        },
+        {
+          "id": "golconda-bala-hisar",
+          "order": 2,
+          "name": {
+            "en": "Bala Hisar Citadel Summit"
+          },
+          "lat": 17.3833,
+          "lng": 78.4011,
+          "shortFact": {
+            "en": "120-metre granite summit offering panoramic views over western Hyderabad."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Climbing 380 stone steps brings visitors through tiered ramparts to the Baradari royal audience hall."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Golconda_Fort_005.jpg/960px-Golconda_Fort_005.jpg",
+      "imageAttribution": "Wikimedia Commons (Golconda)"
+    },
+    {
+      "id": "tipu-palace-bengaluru",
+      "name": {
+        "en": "Tipu Sultan's Summer Palace",
+        "hi": "टीपू सुल्तान का ग्रीष्मकालीन महल"
+      },
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "lat": 12.9593,
+      "lng": 77.5736,
+      "radiusM": 450,
+      "type": "fort",
+      "unesco": false,
+      "timings": "08:30-17:30",
+      "entryFeeINR": {
+        "indian": 20,
+        "foreigner": 250
+      },
+      "bestTimeToVisit": "Year-round, morning",
+      "durationMin": 40,
+      "summary": {
+        "en": "Completed in 1791 inside old Bangalore Fort walls, this two-storey teakwood Indo-Islamic pavilion served as the summer retreat of Mysore ruler Tipu Sultan."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Tipu_Sultan%27s_Summer_Palace"
+      ],
+      "pois": [
+        {
+          "id": "tipu-teak-hall",
+          "order": 1,
+          "name": {
+            "en": "Fluted Teakwood Colonnade"
+          },
+          "lat": 12.9593,
+          "lng": 77.5736,
+          "shortFact": {
+            "en": "Double-height carved teak pillars decorated with lotus motifs and upper balconies."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Begun by Hyder Ali in 1781 and finished by Tipu Sultan in 1791, the pavilion overlooks formal garden lawns."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tippu_Sultan%27s_Summer_palace.jpg/960px-Tippu_Sultan%27s_Summer_palace.jpg",
+              "attribution": "Wikimedia Commons (Tipu Sultan's Summer Palace)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Tippu_Sultan%27s_Summer_palace.jpg/960px-Tippu_Sultan%27s_Summer_palace.jpg",
+      "imageAttribution": "Wikimedia Commons (Tipu Sultan's Summer Palace)"
+    },
+    {
+      "id": "mysore-palace-mysuru",
+      "name": {
+        "en": "Mysore Palace (Amba Vilas)",
+        "hi": "मैसूर पैलेस"
+      },
+      "city": "Mysuru",
+      "state": "Karnataka",
+      "lat": 12.3052,
+      "lng": 76.6552,
+      "radiusM": 650,
+      "type": "heritage",
+      "unesco": false,
+      "timings": "10:00-17:30",
+      "entryFeeINR": {
+        "indian": 100,
+        "foreigner": 100
+      },
+      "bestTimeToVisit": "Oct-Feb, Sunday evening illumination",
+      "durationMin": 75,
+      "summary": {
+        "en": "Designed by Henry Irwin and completed in 1912 for the Wadiyar dynasty, Mysuru's Amba Vilas Palace blends Hindu, Rajput, Gothic, and Indo-Saracenic styles in granite, marble, and stained glass."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Mysore_Palace"
+      ],
+      "pois": [
+        {
+          "id": "mysore-durbar-hall",
+          "order": 1,
+          "name": {
+            "en": "Gombe Thotti & Durbar Hall"
+          },
+          "lat": 12.3052,
+          "lng": 76.6552,
+          "shortFact": {
+            "en": "Ceremonial colonnaded halls lined with cast-iron pillars and painted Dasara panels."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Built after an 1897 fire destroyed the earlier wooden palace, the stone residence opens across wide courtyards."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
+              "attribution": "Wikimedia Commons (Mysore Palace)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Mysore_Palace_Morning.jpg/960px-Mysore_Palace_Morning.jpg",
+      "imageAttribution": "Wikimedia Commons (Mysore Palace)"
+    },
+    {
+      "id": "vijaya-vittala-hampi",
+      "name": {
+        "en": "Vijaya Vittala Temple Complex",
+        "hi": "विजया विट्टल मंदिर, हम्पी"
+      },
+      "city": "Hampi",
+      "state": "Karnataka",
+      "lat": 15.3422,
+      "lng": 76.4751,
+      "radiusM": 650,
+      "type": "temple",
+      "unesco": true,
+      "timings": "08:30-17:00",
+      "entryFeeINR": {
+        "indian": 40,
+        "foreigner": 600
+      },
+      "bestTimeToVisit": "Nov-Feb, morning",
+      "durationMin": 80,
+      "summary": {
+        "en": "Built in the 15th to 16th centuries along the Tungabhadra River during the Vijayanagara Empire, the UNESCO-listed Vijaya Vittala Temple is celebrated for its granite Stone Chariot and musical pillars."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Hampi"
+      ],
+      "pois": [
+        {
+          "id": "vittala-stone-chariot",
+          "order": 1,
+          "name": {
+            "en": "Stone Chariot of Hampi"
+          },
+          "lat": 15.3423,
+          "lng": 76.4752,
+          "shortFact": {
+            "en": "Granite shrine dedicated to Garuda modelled like a temple processional chariot."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Standing in the eastern courtyard, the Stone Chariot appears built from monolithic rock yet comprises interlocked granite blocks."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/960px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+              "attribution": "Wikimedia Commons (Hampi)"
+            }
+          ]
+        },
+        {
+          "id": "vittala-ranga-mandapa",
+          "order": 2,
+          "name": {
+            "en": "Maha Mantapa (Musical Pillars Hall)"
+          },
+          "lat": 15.3422,
+          "lng": 76.4748,
+          "shortFact": {
+            "en": "56 carved granite columns grouped in colonnades flanking the central pavilion."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Each cluster features slim colonnettes sculpted around a central shaft, showcasing peak Vijayanagara stonework."
+              }
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg/960px-Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg",
+      "imageAttribution": "Wikimedia Commons (Hampi)"
+    },
+    {
+      "id": "dashashwamedh-ghat-varanasi",
+      "name": {
+        "en": "Dashashwamedh Ghat & Kashi Heritage",
+        "hi": "दशाश्वमेध घाट, वाराणसी"
+      },
+      "city": "Varanasi",
+      "state": "Uttar Pradesh",
+      "lat": 25.3069,
+      "lng": 83.0104,
+      "radiusM": 550,
+      "type": "temple",
+      "unesco": false,
+      "timings": "Open 24 hours",
+      "entryFeeINR": {
+        "indian": 0,
+        "foreigner": 0
+      },
+      "bestTimeToVisit": "Oct-Mar, dawn & evening Ganga Aarti",
+      "durationMin": 60,
+      "summary": {
+        "en": "Set on the western curve of the Ganga River beside Old Kashi, Dashashwamedh Ghat is Varanasi's oldest main ceremonial waterfront ghat where evening lamp rituals draw pilgrims daily."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Dashashwamedh_Ghat"
+      ],
+      "pois": [
+        {
+          "id": "varanasi-ghat-steps",
+          "order": 1,
+          "name": {
+            "en": "Sandstone Riverfront Steps"
+          },
+          "lat": 25.3069,
+          "lng": 83.0104,
+          "shortFact": {
+            "en": "Historic riverside steps rebuilt by Peshwa Balaji Bajirao in 1748 and Ahilyabai Holkar in 1774."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Every sunset, brass lamps and Vedic chants illuminate the sandstone steps above the Ganga."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dasaswamedh_ghat-varanasi_india-andres_larin.jpg/960px-Dasaswamedh_ghat-varanasi_india-andres_larin.jpg",
+              "attribution": "Wikimedia Commons (Dashashwamedh Ghat)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Dasaswamedh_ghat-varanasi_india-andres_larin.jpg/960px-Dasaswamedh_ghat-varanasi_india-andres_larin.jpg",
+      "imageAttribution": "Wikimedia Commons (Dashashwamedh Ghat)"
+    },
+    {
+      "id": "victoria-memorial-kolkata",
+      "name": {
+        "en": "Victoria Memorial",
+        "hi": "विक्टोरिया मेमोरियल, कोलकाता"
+      },
+      "city": "Kolkata",
+      "state": "West Bengal",
+      "lat": 22.5448,
+      "lng": 88.3426,
+      "radiusM": 600,
+      "type": "museum",
+      "unesco": false,
+      "timings": "10:00-18:00 (Museum closed Mondays)",
+      "entryFeeINR": {
+        "indian": 50,
+        "foreigner": 500
+      },
+      "bestTimeToVisit": "Nov-Feb, morning",
+      "durationMin": 75,
+      "summary": {
+        "en": "Built of white Makrana marble between 1906 and 1921 across lush Maidan gardens, William Emerson's Victoria Memorial houses galleries on Kolkata's history, paintings, and sculptures."
+      },
+      "sources": [
+        "https://en.wikipedia.org/wiki/Victoria_Memorial,_Kolkata"
+      ],
+      "pois": [
+        {
+          "id": "victoria-north-gallery",
+          "order": 1,
+          "name": {
+            "en": "Central Marble Dome & Galleries"
+          },
+          "lat": 22.5448,
+          "lng": 88.3426,
+          "shortFact": {
+            "en": "Indo-Saracenic revival Makrana marble monument surrounded by 64 acres of gardens."
+          },
+          "segments": [
+            {
+              "id": "s1",
+              "text": {
+                "en": "Crowned by the bronze Angel of Victory weathervane, the central rotunda opens into 25 museum galleries."
+              }
+            }
+          ],
+          "images": [
+            {
+              "file": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/960px-Victoria_Memorial_situated_in_Kolkata.jpg",
+              "attribution": "Wikimedia Commons (Victoria Memorial, Kolkata)"
+            }
+          ]
+        }
+      ],
+      "thumbnail": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Victoria_Memorial_situated_in_Kolkata.jpg/960px-Victoria_Memorial_situated_in_Kolkata.jpg",
+      "imageAttribution": "Wikimedia Commons (Victoria Memorial, Kolkata)"
+    }
+  ]
+}

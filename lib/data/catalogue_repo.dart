@@ -304,6 +304,32 @@ class CatalogueRepo {
     return rows.map(QaMiss.fromDb).toList(growable: false);
   }
 
+  /// Persists an internet-discovered or freshly hydrated [Site] graph locally
+  /// in SQLite so repeat opens, tours, and Q&A work offline.
+  Future<void> saveDiscoveredSite(Site site) async {
+    await database.raw.transaction((txn) async {
+      await SeedLoader.upsertSiteContentInTransaction(txn, site);
+    });
+  }
+
+  /// Loads curated Pan-India catalog sites directly from bundled JSON fallback.
+  static Future<List<Site>> loadIndiaHeritageCatalogFromAsset({
+    AssetBundle? bundle,
+  }) async {
+    try {
+      final effective = bundle ?? rootBundle;
+      final raw = await effective.loadString('assets/india_heritage_catalog.json');
+      final decoded = jsonDecode(raw) as Map<String, dynamic>;
+      final list = (decoded['sites'] as List?) ?? const [];
+      return list
+          .whereType<Map<String, dynamic>>()
+          .map((s) => Site.fromJson(s, installed: true))
+          .toList(growable: false);
+    } catch (_) {
+      return const <Site>[];
+    }
+  }
+
   /// Atomically installs or updates an unpacked offline [Site] graph in SQLite.
   Future<void> installSitePack({
     required Site site,

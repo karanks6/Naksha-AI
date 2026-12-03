@@ -38,6 +38,15 @@ class AppPermissions {
     return _mapStatus(status);
   }
 
+  /// Opens the Android/iOS app settings screen when permission is permanently denied.
+  static Future<bool> openSettings() async {
+    try {
+      return await openAppSettings();
+    } catch (_) {
+      return false;
+    }
+  }
+
   static PermissionOutcome _mapStatus(PermissionStatus status) {
     if (status.isGranted || status.isLimited) {
       return PermissionOutcome.granted;

@@ -10,13 +10,28 @@ class AppConstants {
   static const String customScheme = 'naksha';
   static const String customSiteHost = 'site';
   static const String webLinkHost = 'naksha.app';
+  static const Set<String> webLinkHosts = <String>{
+    'naksha.app',
+    'www.naksha.app',
+    'naksha-ai-register.web.app',
+    'naksha-ai-register.firebaseapp.com',
+  };
   static const String webLinkPathPrefix = '/s/';
+  static const String registerPortalOrigin =
+      'https://naksha-ai-register.web.app';
+  static const String approvedRegistryCollectionUrl =
+      'https://firestore.googleapis.com/v1/projects/naksha-ai-register/databases/(default)/documents/approved_sites';
 
-  /// OpenStreetMap tile endpoint and compliant User-Agent (Section 8 & 17).
+  /// OpenStreetMap-compatible tile endpoint, fast mirrors, and compliant User-Agent.
   static const String osmTileUrlTemplate =
-      'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+      'https://tile.openstreetmap.de/{z}/{x}/{y}.png';
+  static const List<String> tileMirrorUrlTemplates = <String>[
+    'https://tile.openstreetmap.de/{z}/{x}/{y}.png',
+    'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+  ];
   static const String osmUserAgent =
-      'NakshaAI/1.0 (https://naksha.app; zero-cost-offline-guide)';
+      'NakshaAI/1.0 (+https://github.com/karanks6/Naksha-AI; heritage-guide)';
   static const String osmAttribution = '© OpenStreetMap contributors';
 
   /// Static catalogue URL (Section 9B — silently falls back offline).
@@ -35,14 +50,15 @@ class AppConstants {
   static const Duration homeSiteBannerCheckInterval = Duration(seconds: 30);
 
   /// Voice interaction timings (Section 14 & 16).
-  static const Duration sttListenBurst = Duration(seconds: 8);
-  static const Duration sttPauseTimeout = Duration(milliseconds: 1500);
+  static const Duration sttListenBurst = Duration(seconds: 15);
+  static const Duration sttPauseTimeout = Duration(milliseconds: 1800);
+  static const Duration sttHoldPauseTimeout = Duration(seconds: 4);
   static const Duration qaFollowUpWindow = Duration(seconds: 5);
 
   /// Map zoom bounds (Section 12 S4 & Section 18).
-  static const double siteMapMinZoom = 15.0;
+  static const double siteMapMinZoom = 12.0;
   static const double siteMapDefaultZoom = 17.0;
-  static const double siteMapMaxZoom = 19.0;
+  static const double siteMapMaxZoom = 18.0;
 
   /// Accessible text scaling bounds (Section 22).
   static const double minTextScale = 1.0;

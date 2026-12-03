@@ -92,4 +92,43 @@ void main() {
     expect(site.matchesQuery('tamil nadu'), isTrue);
     expect(site.matchesQuery('jaipur'), isFalse);
   });
+
+  test('Expanded Pan-India heritage catalog parses cleanly with valid POIs',
+      () async {
+    final raw = await rootBundle.loadString('assets/india_heritage_catalog.json');
+    final decoded = jsonDecode(raw) as Map<String, dynamic>;
+    final rawSites = decoded['sites'] as List;
+    expect(rawSites.length, greaterThanOrEqualTo(15));
+
+    final states = <String>{};
+    final ids = <String>{};
+    for (final siteMap in rawSites.cast<Map<String, dynamic>>()) {
+      final site = Site.fromJson(siteMap, installed: true);
+      expect(ids.add(site.id), isTrue, reason: 'Duplicate site id ${site.id}');
+      expect(site.nameFor('en'), isNotEmpty);
+      expect(site.summaryFor('en'), isNotEmpty);
+      expect(site.lat, inInclusiveRange(6.0, 38.0));
+      expect(site.lng, inInclusiveRange(68.0, 98.0));
+      expect(site.pois, isNotEmpty, reason: '${site.id} should have POIs');
+      states.add(site.state);
+
+      for (final poi in site.pois) {
+        expect(poi.segments, isNotEmpty);
+        for (final seg in poi.segments) {
+          final line = seg.textFor('en');
+          expect(line, isNotEmpty);
+          expect(
+            line.contains('!'),
+            isFalse,
+            reason: 'Narration in ${site.id}/${poi.id} must avoid exclamation marks',
+          );
+        }
+      }
+    }
+
+    expect(
+      states,
+      containsAll(<String>{'Delhi', 'Rajasthan', 'Maharashtra', 'Karnataka'}),
+    );
+  });
 }
