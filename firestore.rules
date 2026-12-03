@@ -1,0 +1,245 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Assumed Data Model — Naksha AI Register & Live Mobile Registry
+    // ===============================================================
+    // Collection: /users/{userId} (PII strictly owner + admin only)
+    //   - uid: string (immutable, == userId)
+    //   - email: string (required, <= 160 chars)
+    //   - displayName: string (required, <= 100 chars)
+    //   - organization: string (optional, <= 120 chars)
+    //   - role: string ('user', immutable by non-admins)
+    //   - createdAt: timestamp
+    //
+    // Collection: /admins/{adminUid} (no PII, admin ACL lookup)
+    //   - role: string ('admin')
+    //   - grantedBy: string (uid)
+    //   - grantedAt: timestamp
+    //
+    // Collection: /slug_registry/{slug} (non-PII unique QR slug reservation)
+    //   - ownerUid: string
+    //   - submissionId: string
+    //   - createdAt: timestamp
+    //
+    // Collection: /submissions/{submissionId} (user workflow & Admin queue)
+    //   - submittedBy: string (uid, immutable)
+    //   - submitterName: string (<= 100 chars)
+    //   - organization: string (<= 120 chars)
+    //   - slug: string (^[a-z0-9]+(?:-[a-z0-9]+)*$, immutable after submit)
+    //   - status: string in ['draft','pending','changes_requested','approved','rejected']
+    //   - name: map (contains 'en' string 2..140 chars + optional langs)
+    //   - summary: map (contains 'en' string 10..4000 chars + optional langs)
+    //   - city: string (1..100 chars)
+    //   - state: string (1..100 chars)
+    //   - lat: number (-90..90)
+    //   - lng: number (-180..180)
+    //   - radiusM: int (50..5000)
+    //   - type: string in ['temple','fort','monument','museum','park']
+    //   - unesco: bool
+    //   - timings: string (<= 160 chars)
+    //   - entryFeeInr: map { indian: int, foreigner: int }
+    //   - thumbnail: string (<= 180000 chars for https URL or compressed data URI)
+    //   - imageAttribution: string (<= 240 chars)
+    //   - photos: list (<= 5 entries)
+    //   - pois: list (<= 40 entries)
+    //   - qa: list (<= 30 entries)
+    //   - reviewNote: string (admin only, <= 1000 chars)
+    //   - reviewedBy: string (admin uid)
+    //   - version: int (>= 1)
+    //   - createdAt: timestamp
+    //   - updatedAt: timestamp
+    //
+    // Collection: /approved_sites/{slug} (public live read-only guide for Naksha AI App & /s/<slug>)
+    //   - Identical core place schema as approved submission + publishedAt + qrPayload
+    //   - Publicly readable for offline/QR monument scans (user-authorized public directory)
+    //   - Writable ONLY by verified Admins
+    //
+    // Collection: /audit_logs/{logId} (immutable admin decision trail)
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        (
+          request.auth.token.email == 'suvarnakaran77@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
+        request.auth.token.admin == true ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidSlug(slug) {
+      return slug is string &&
+        slug.size() >= 3 &&
+        slug.size() <= 96 &&
+        slug.matches('^[a-z0-9]+(-[a-z0-9]+)*$');
+    }
+
+    function isValidMediaUrl(value) {
+      return value is string &&
+        value.size() <= 180000 &&
+        (
+          value == '' ||
+          value.matches('^https://.*') ||
+          value.matches('^data:image/(jpeg|jpg|png|webp);base64,.*')
+        );
+    }
+
+    function isValidSubmissionPayload(data) {
+      return data.keys().hasAll([
+          'submittedBy', 'submitterName', 'slug', 'status', 'name',
+          'summary', 'city', 'state', 'lat', 'lng', 'radiusM',
+          'type', 'unesco', 'timings', 'entryFeeInr', 'thumbnail',
+          'imageAttribution', 'photos', 'pois', 'qa', 'version',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'submittedBy', 'submitterName', 'organization', 'slug', 'status',
+          'name', 'summary', 'city', 'state', 'lat', 'lng', 'radiusM',
+          'type', 'unesco', 'timings', 'entryFeeInr', 'thumbnail',
+          'imageAttribution', 'photos', 'pois', 'qa', 'reviewNote',
+          'reviewedBy', 'reviewedAt', 'publishedAt', 'version',
+          'qrPayload', 'createdAt', 'updatedAt'
+        ]) &&
+        data.submittedBy is string &&
+        data.submitterName is string && data.submitterName.size() >= 1 && data.submitterName.size() <= 100 &&
+        (!('organization' in data) || (data.organization is string && data.organization.size() <= 120)) &&
+        isValidSlug(data.slug) &&
+        data.status in ['draft', 'pending', 'changes_requested', 'approved', 'rejected'] &&
+        data.name is map && data.name.en is string && data.name.en.size() >= 2 && data.name.en.size() <= 140 &&
+        data.summary is map && data.summary.en is string && data.summary.en.size() >= 10 && data.summary.en.size() <= 4000 &&
+        data.city is string && data.city.size() >= 1 && data.city.size() <= 100 &&
+        data.state is string && data.state.size() >= 1 && data.state.size() <= 100 &&
+        data.lat is number && data.lat >= -90 && data.lat <= 90 &&
+        data.lng is number && data.lng >= -180 && data.lng <= 180 &&
+        data.radiusM is int && data.radiusM >= 50 && data.radiusM <= 5000 &&
+        data.type in ['temple', 'fort', 'monument', 'museum', 'park'] &&
+        data.unesco is bool &&
+        data.timings is string && data.timings.size() <= 160 &&
+        data.entryFeeInr is map &&
+        isValidMediaUrl(data.thumbnail) &&
+        data.imageAttribution is string && data.imageAttribution.size() <= 240 &&
+        data.photos is list && data.photos.size() <= 5 &&
+        data.pois is list && data.pois.size() <= 40 &&
+        data.qa is list && data.qa.size() <= 30 &&
+        (!('reviewNote' in data) || (data.reviewNote is string && data.reviewNote.size() <= 1000)) &&
+        (!('reviewedBy' in data) || data.reviewedBy is string) &&
+        (!('qrPayload' in data) || (data.qrPayload is string && data.qrPayload.size() <= 240)) &&
+        data.version is int && data.version >= 1 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPayload(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'displayName', 'role', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'organization', 'role', 'createdAt', 'updatedAt']) &&
+        data.uid == userId &&
+        data.email is string && data.email.size() <= 160 &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
+        (!('organization' in data) || (data.organization is string && data.organization.size() <= 120)) &&
+        data.role in ['user', 'admin'];
+    }
+
+    match /users/{userId} {
+      allow read: if isOwner(userId) || isAdmin();
+      allow create: if isOwner(userId) &&
+        isValidUserPayload(request.resource.data, userId) &&
+        request.resource.data.role == 'user';
+      allow update: if isOwner(userId) &&
+        isValidUserPayload(request.resource.data, userId) &&
+        request.resource.data.uid == resource.data.uid &&
+        request.resource.data.role == resource.data.role &&
+        request.resource.data.createdAt == resource.data.createdAt;
+      allow delete: if isAdmin();
+    }
+
+    match /admins/{adminUid} {
+      allow read: if isAuthenticated();
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /slug_registry/{slug} {
+      allow read: if true;
+      allow create: if isAuthenticated() &&
+        isValidSlug(slug) &&
+        request.resource.data.keys().hasAll(['ownerUid', 'submissionId', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['ownerUid', 'submissionId', 'createdAt']) &&
+        request.resource.data.ownerUid == request.auth.uid &&
+        request.resource.data.submissionId is string &&
+        request.resource.data.createdAt is timestamp;
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (
+        isAuthenticated() &&
+        resource.data.ownerUid == request.auth.uid &&
+        !exists(/databases/$(database)/documents/approved_sites/$(slug))
+      );
+    }
+
+    match /submissions/{submissionId} {
+      allow read: if isAuthenticated() && (
+        resource.data.submittedBy == request.auth.uid || isAdmin()
+      );
+      allow create: if isAuthenticated() &&
+        request.resource.data.submittedBy == request.auth.uid &&
+        request.resource.data.status in ['draft', 'pending'] &&
+        (!('reviewNote' in request.resource.data) || request.resource.data.reviewNote == '') &&
+        !('reviewedBy' in request.resource.data) &&
+        request.resource.data.version == 1 &&
+        isValidSubmissionPayload(request.resource.data);
+      allow update: if isValidSubmissionPayload(request.resource.data) && (
+        isAdmin() || (
+          isAuthenticated() &&
+          resource.data.submittedBy == request.auth.uid &&
+          request.resource.data.submittedBy == resource.data.submittedBy &&
+          request.resource.data.slug == resource.data.slug &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.status in ['draft', 'pending'] &&
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'reviewNote', 'reviewedBy', 'reviewedAt', 'publishedAt', 'version'
+          ])
+        )
+      );
+      allow delete: if isAdmin() || (
+        isAuthenticated() &&
+        resource.data.submittedBy == request.auth.uid &&
+        resource.data.status in ['draft', 'rejected']
+      );
+    }
+
+    match /approved_sites/{slug} {
+      // Explicitly public so Naksha AI users can scan physical QR codes without logging in.
+      allow read: if true;
+      allow create, update: if isAdmin() &&
+        isValidSlug(slug) &&
+        request.resource.data.slug == slug &&
+        request.resource.data.status == 'approved' &&
+        isValidSubmissionPayload(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    match /audit_logs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() &&
+        request.resource.data.keys().hasAll(['submissionId', 'slug', 'action', 'actorUid', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['submissionId', 'slug', 'action', 'note', 'actorUid', 'actorName', 'createdAt']) &&
+        request.resource.data.actorUid == request.auth.uid &&
+        request.resource.data.action in ['approved', 'changes_requested', 'rejected', 'edited'] &&
+        request.resource.data.createdAt is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
