@@ -21,7 +21,7 @@ String? parseNakshaSiteId(
       return _cleanSiteId(uri.pathSegments.first);
     }
     if ((uri.scheme == 'https' || uri.scheme == 'http') &&
-        uri.host.toLowerCase() == AppConstants.webLinkHost &&
+        AppConstants.webLinkHosts.contains(uri.host.toLowerCase()) &&
         uri.pathSegments.length >= 2 &&
         uri.pathSegments.first == 's') {
       return _cleanSiteId(uri.pathSegments[1]);
