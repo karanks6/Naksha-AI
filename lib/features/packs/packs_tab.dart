@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -132,9 +133,12 @@ class PacksTab extends ConsumerWidget {
 
     return RefreshIndicator(
       onRefresh: notifier.refreshCatalogue,
-      child: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final horizontalPad = math.max(16.0, (constraints.maxWidth - 720) / 2);
+          return ListView(
+            padding: EdgeInsets.fromLTRB(horizontalPad, 16, horizontalPad, 24),
+            children: [
           Card(
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
@@ -205,6 +209,8 @@ class PacksTab extends ConsumerWidget {
               const SizedBox(height: 12),
             ],
         ],
+          );
+        },
       ),
     );
   }
@@ -253,8 +259,12 @@ class _PackCard extends StatelessWidget {
         ),
       PackStatus.downloaded => (
           strings.get('packs_status_downloaded'),
-          const Color(0xFFDCFCE7),
-          const Color(0xFF166534),
+          theme.brightness == Brightness.dark
+              ? const Color(0xFF1A3323)
+              : const Color(0xFFE3EDE6),
+          theme.brightness == Brightness.dark
+              ? const Color(0xFFA7CBB3)
+              : const Color(0xFF1D4F31),
         ),
       PackStatus.updateAvailable => (
           strings.get('packs_status_update'),

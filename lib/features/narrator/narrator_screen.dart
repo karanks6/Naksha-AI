@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/constants.dart';
+import '../../core/motion.dart';
 import '../../core/site_image.dart';
 import '../../core/theme.dart';
 import '../../data/models.dart';
@@ -41,11 +42,9 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(
-        ref.read(narrationProvider.notifier).loadPoi(
-              site: site,
-              poi: poi,
-              autoPlay: widget.autoPlay,
-            ),
+        ref
+            .read(narrationProvider.notifier)
+            .loadPoi(site: site, poi: poi, autoPlay: widget.autoPlay),
       );
     });
   }
@@ -126,8 +125,7 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
         final currentIndex = activeMatchesPoi && total > 0
             ? narration.currentSegmentIndex.clamp(0, total - 1)
             : 0;
-        final currentSegment =
-            total > 0 ? orderedSegments[currentIndex] : null;
+        final currentSegment = total > 0 ? orderedSegments[currentIndex] : null;
         final caption = currentSegment?.textFor(lang) ?? poi.shortFactFor(lang);
         final nextPoi = _findNextPoi(site, poi);
         final imagePath = poi.images.isNotEmpty
@@ -141,8 +139,7 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
         final hasNext = activeMatchesPoi
             ? narration.hasNext
             : currentIndex + 1 < total;
-        final showFallback =
-            activeMatchesPoi && narration.showFallbackNotice;
+        final showFallback = activeMatchesPoi && narration.showFallbackNotice;
 
         return Scaffold(
           appBar: AppBar(
@@ -173,25 +170,34 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
               ),
             ],
           ),
-          body: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(NakshaTheme.cardRadius),
-                        child: SizedBox(
-                          height: 172,
-                          child: SiteImage(
-                            path: imagePath,
-                            fit: BoxFit.cover,
+          body: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 720),
+              child: Column(
+                children: [
+                  Expanded(
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          NakshaEntrance(
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(
+                                NakshaTheme.cardRadius,
+                              ),
+                              child: SizedBox(
+                                height: 184,
+                                child: SiteImage(
+                                  path: imagePath,
+                                  fallbackQuery: poi.nameFor('en').isNotEmpty
+                                      ? poi.nameFor('en')
+                                      : site.nameFor('en'),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
                       if (imageAttribution.isNotEmpty) ...[
                         const SizedBox(height: 4),
                         Text(
@@ -204,11 +210,12 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
                       if (showFallback) ...[
                         const SizedBox(height: 12),
                         Material(
-                          borderRadius:
-                              BorderRadius.circular(NakshaTheme.cardRadius),
+                          borderRadius: BorderRadius.circular(
+                            NakshaTheme.cardRadius,
+                          ),
                           color: isDark
-                              ? const Color(0xFF422006)
-                              : const Color(0xFFFEF3C7),
+                              ? const Color(0xFF2C2318)
+                              : const Color(0xFFF4EAD8),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -220,20 +227,21 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
                                   Icons.info_outline,
                                   size: 20,
                                   color: isDark
-                                      ? const Color(0xFFFDE68A)
-                                      : const Color(0xFF92400E),
+                                      ? const Color(0xFFDCC39C)
+                                      : const Color(0xFF6B471C),
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
                                   child: Text(
                                     strings.get('audio_fallback_note', {
-                                      'language':
-                                          languageByCode(lang).englishName,
+                                      'language': languageByCode(
+                                        lang,
+                                      ).englishName,
                                     }),
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: isDark
-                                          ? const Color(0xFFFDE68A)
-                                          : const Color(0xFF78350F),
+                                          ? const Color(0xFFDCC39C)
+                                          : const Color(0xFF6B471C),
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -282,18 +290,26 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
                             color: theme.colorScheme.surfaceContainerLow,
-                            borderRadius:
-                                BorderRadius.circular(NakshaTheme.cardRadius),
+                            borderRadius: BorderRadius.circular(
+                              NakshaTheme.cardRadius,
+                            ),
                             border: Border.all(
                               color: theme.colorScheme.outlineVariant,
                             ),
                           ),
-                          child: Text(
-                            caption,
-                            style: theme.textTheme.headlineSmall?.copyWith(
-                              fontSize: 21,
-                              height: 1.45,
-                              fontWeight: FontWeight.w500,
+                          child: AnimatedSwitcher(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : NakshaMotion.fast,
+                            switchInCurve: NakshaMotion.emphasized,
+                            child: Text(
+                              caption,
+                              key: ValueKey('caption:$currentIndex:$lang'),
+                              style: theme.textTheme.headlineSmall?.copyWith(
+                                fontSize: 21,
+                                height: 1.45,
+                                fontWeight: FontWeight.w500,
+                              ),
                             ),
                           ),
                         ),
@@ -358,7 +374,9 @@ class _NarratorScreenState extends ConsumerState<NarratorScreen> {
                   context.push('/ask?siteId=${site.id}&poiId=${poi.id}');
                 },
               ),
-            ],
+                ],
+              ),
+            ),
           ),
         );
       },
@@ -422,8 +440,8 @@ class _NarratorControlsDeck extends StatelessWidget {
                     final label = option == 1.0
                         ? '1.0x'
                         : option == 0.75
-                            ? '0.75x'
-                            : '1.25x';
+                        ? '0.75x'
+                        : '1.25x';
                     return ChoiceChip(
                       label: Text(label),
                       selected: selected,
@@ -494,13 +512,16 @@ class _NarratorControlsDeck extends StatelessWidget {
               const SizedBox(height: 12),
               SizedBox(
                 height: NakshaTheme.primaryButtonHeight,
-                child: FilledButton.icon(
+                child: OutlinedButton.icon(
                   onPressed: onAskQuestion,
-                  style: FilledButton.styleFrom(
-                    backgroundColor: theme.colorScheme.secondary,
-                    foregroundColor: theme.colorScheme.onSecondary,
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: theme.colorScheme.surfaceContainerLow,
+                    side: BorderSide(color: theme.colorScheme.outline),
                   ),
-                  icon: const Icon(Icons.mic),
+                  icon: Icon(
+                    Icons.mic_none,
+                    color: theme.colorScheme.secondary,
+                  ),
                   label: Text(strings.get('narrator_ask')),
                 ),
               ),

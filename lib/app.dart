@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import 'core/constants.dart';
+import 'core/motion.dart';
 import 'core/theme.dart';
 import 'features/home/home_screen.dart';
 import 'features/map/site_map_screen.dart';
@@ -107,18 +108,12 @@ final onboardingCompleteProvider =
 
 /// Tour arrival behavior preferences persisted on-device.
 class TourPreferences {
-  const TourPreferences({
-    this.autoNarration = true,
-    this.vibration = true,
-  });
+  const TourPreferences({this.autoNarration = true, this.vibration = true});
 
   final bool autoNarration;
   final bool vibration;
 
-  TourPreferences copyWith({
-    bool? autoNarration,
-    bool? vibration,
-  }) {
+  TourPreferences copyWith({bool? autoNarration, bool? vibration}) {
     return TourPreferences(
       autoNarration: autoNarration ?? this.autoNarration,
       vibration: vibration ?? this.vibration,
@@ -145,8 +140,8 @@ class TourPreferencesNotifier extends Notifier<TourPreferences> {
 
 final tourPreferencesProvider =
     NotifierProvider<TourPreferencesNotifier, TourPreferences>(
-  TourPreferencesNotifier.new,
-);
+      TourPreferencesNotifier.new,
+    );
 
 /// Initial playback speed loaded from SQLite at startup.
 final initialVoiceSpeedProvider = Provider<double>((ref) => 1.0);
@@ -181,38 +176,61 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/onboarding',
         name: 'onboarding',
-        builder: (context, state) => const OnboardingScreen(),
+        pageBuilder: (context, state) => buildNakshaTransitionPage(
+          context: context,
+          key: state.pageKey,
+          child: const OnboardingScreen(),
+        ),
       ),
       GoRoute(
         path: '/home',
         name: 'home',
-        builder: (context, state) => const HomeScreen(),
+        pageBuilder: (context, state) => buildNakshaTransitionPage(
+          context: context,
+          key: state.pageKey,
+          child: const HomeScreen(),
+        ),
       ),
       GoRoute(
         path: '/scanner',
         name: 'scanner',
-        builder: (context, state) => const ScannerScreen(),
+        pageBuilder: (context, state) => buildNakshaTransitionPage(
+          context: context,
+          key: state.pageKey,
+          child: const ScannerScreen(),
+        ),
       ),
       GoRoute(
         path: '/site/:siteId',
         name: 'siteMap',
-        builder: (context, state) =>
-            SiteMapScreen(siteId: state.pathParameters['siteId'] ?? ''),
+        pageBuilder: (context, state) => buildNakshaTransitionPage(
+          context: context,
+          key: state.pageKey,
+          child: SiteMapScreen(siteId: state.pathParameters['siteId'] ?? ''),
+        ),
         routes: [
           GoRoute(
             path: 'poi/:poiId',
             name: 'placeDetail',
-            builder: (context, state) => PlaceDetailScreen(
-              siteId: state.pathParameters['siteId'] ?? '',
-              poiId: state.pathParameters['poiId'] ?? '',
+            pageBuilder: (context, state) => buildNakshaTransitionPage(
+              context: context,
+              key: state.pageKey,
+              child: PlaceDetailScreen(
+                siteId: state.pathParameters['siteId'] ?? '',
+                poiId: state.pathParameters['poiId'] ?? '',
+              ),
             ),
           ),
           GoRoute(
             path: 'narrator/:poiId',
             name: 'narrator',
-            builder: (context, state) => NarratorScreen(
-              siteId: state.pathParameters['siteId'] ?? '',
-              poiId: state.pathParameters['poiId'] ?? '',
+            pageBuilder: (context, state) => buildNakshaTransitionPage(
+              context: context,
+              key: state.pageKey,
+              child: NarratorScreen(
+                siteId: state.pathParameters['siteId'] ?? '',
+                poiId: state.pathParameters['poiId'] ?? '',
+              ),
             ),
           ),
         ],
@@ -220,17 +238,25 @@ final goRouterProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/ask',
         name: 'voiceQa',
-        builder: (context, state) => VoiceQaScreen(
-          siteId: state.uri.queryParameters['siteId'],
-          poiId: state.uri.queryParameters['poiId'],
+        pageBuilder: (context, state) => buildNakshaTransitionPage(
+          context: context,
+          key: state.pageKey,
+          child: VoiceQaScreen(
+            siteId: state.uri.queryParameters['siteId'],
+            poiId: state.uri.queryParameters['poiId'],
+          ),
         ),
       ),
       GoRoute(
         path: '/settings',
         name: 'settings',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final tab = state.uri.queryParameters['tab'] == 'packs' ? 0 : 1;
-          return SettingsScreen(initialTab: tab);
+          return buildNakshaTransitionPage(
+            context: context,
+            key: state.pageKey,
+            child: SettingsScreen(initialTab: tab),
+          );
         },
       ),
     ],

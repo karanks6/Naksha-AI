@@ -13,7 +13,9 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../../app.dart';
 import '../../core/constants.dart';
+import '../../core/motion.dart';
 import '../../core/permissions.dart';
+import '../../core/site_image.dart';
 import '../../core/theme.dart';
 import '../../data/catalogue_repo.dart';
 import '../../data/models.dart';
@@ -44,6 +46,8 @@ class SiteMapScreen extends ConsumerStatefulWidget {
 class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
     with SingleTickerProviderStateMixin {
   final MapController _mapController = MapController();
+  final StreamController<void> _tileResetController =
+      StreamController<void>.broadcast();
   late final AnimationController _pulseController;
   late NakshaTileProvider _tileProvider;
   late GeofenceEngine _engine;
@@ -62,17 +66,109 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
   String? _activeVisitId;
   bool _startingTour = false;
   String? _lastTriggeredPoiNavigated;
+  int _tileSuccessCount = 0;
+  int _tileErrorCount = 0;
+  bool _tilesUnavailable = false;
+  bool _autoRetriedAfterMirrorRecovery = false;
 
   @override
   void initState() {
     super.initState();
-    _tileProvider = NakshaTileProvider(siteId: widget.siteId);
+    _tileProvider = _createTileProvider(widget.siteId);
     _engine = GeofenceEngine();
     _pulseController = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1200),
     );
     _restoreLastVisit();
+    _initPassiveUserPosition();
+  }
+
+  /// Passively fetches live user location (when permission is already granted)
+  /// so the blue dot & stop distances appear on the site map even before tour start.
+  Future<void> _initPassiveUserPosition() async {
+    try {
+      final locationService = ref.read(locationServiceProvider);
+      final outcome = await locationService.resolveLivePosition(
+        requestPermission: false,
+        onCachedFix: (cached) {
+          if (!mounted || _userPosition != null) return;
+          setState(() => _userPosition = cached);
+          if (_loadedSite != null) {
+            _handlePosition(_loadedSite!, cached);
+          }
+        },
+      );
+      if (!mounted) return;
+      final pos = outcome.position;
+      if (pos != null) {
+        setState(() => _userPosition = pos);
+        if (_loadedSite != null) {
+          _handlePosition(_loadedSite!, pos);
+        }
+      }
+    } catch (_) {
+      // Safe no-op in headless widget tests or when location is disabled.
+    }
+  }
+
+  NakshaTileProvider _createTileProvider(String siteId) {
+    return NakshaTileProvider(
+      siteId: siteId,
+      onNetworkResult: _handleTileNetworkResult,
+    );
+  }
+
+  void _handleTileNetworkResult(bool succeeded) {
+    if (!mounted) return;
+    if (succeeded) {
+      final hadEarlyErrors = _tileErrorCount > 0;
+      _tileSuccessCount++;
+      _tileErrorCount = 0;
+      if (_tilesUnavailable) {
+        setState(() => _tilesUnavailable = false);
+      }
+      // Once a fallback mirror succeeds, reload any early visible tiles that failed
+      // against an initially unreachable mirror.
+      if (hadEarlyErrors && !_autoRetriedAfterMirrorRecovery) {
+        _autoRetriedAfterMirrorRecovery = true;
+        Future<void>.delayed(const Duration(milliseconds: 250), () {
+          if (mounted && !_tileResetController.isClosed) {
+            _tileResetController.add(null);
+          }
+        });
+      }
+      return;
+    }
+    _tileErrorCount++;
+    if (!_tilesUnavailable && _tileSuccessCount == 0 && _tileErrorCount >= 4) {
+      setState(() => _tilesUnavailable = true);
+    }
+  }
+
+  void _retryTiles() {
+    if (!mounted) return;
+    setState(() {
+      _tileErrorCount = 0;
+      _tilesUnavailable = false;
+      _autoRetriedAfterMirrorRecovery = false;
+    });
+    if (!_tileResetController.isClosed) {
+      _tileResetController.add(null);
+    }
+  }
+
+  void _zoomBy(double delta) {
+    try {
+      final camera = _mapController.camera;
+      final nextZoom = (camera.zoom + delta).clamp(
+        AppConstants.siteMapMinZoom,
+        AppConstants.siteMapMaxZoom,
+      );
+      _mapController.move(camera.center, nextZoom);
+    } catch (_) {
+      // Ignore if controller is not attached in isolated widget tests.
+    }
   }
 
   @override
@@ -93,7 +189,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
     super.didUpdateWidget(oldWidget);
     if (oldWidget.siteId != widget.siteId) {
       _stopActiveTourResources();
-      _tileProvider = NakshaTileProvider(siteId: widget.siteId);
+      _tileProvider = _createTileProvider(widget.siteId);
       _engine = GeofenceEngine();
       _loadedSite = null;
       _selectedPoi = null;
@@ -104,7 +200,12 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
       _narrationPaused = false;
       _activeVisitId = null;
       _lastTriggeredPoiNavigated = null;
+      _tileSuccessCount = 0;
+      _tileErrorCount = 0;
+      _tilesUnavailable = false;
+      _autoRetriedAfterMirrorRecovery = false;
       _restoreLastVisit();
+      _initPassiveUserPosition();
     }
   }
 
@@ -112,6 +213,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
   void dispose() {
     _pulseController.dispose();
     _stopActiveTourResources();
+    _tileResetController.close();
     _mapController.dispose();
     super.dispose();
   }
@@ -311,7 +413,8 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
     await _persistVisit(completed: false);
     final tourPrefs = ref.read(tourPreferencesProvider);
     if (tourPrefs.vibration) {
-      final LocationService locService = _locationService ??
+      final LocationService locService =
+          _locationService ??
           ref.read<LocationService>(locationServiceProvider);
       await locService.triggerArrivalVibration();
     }
@@ -407,17 +510,10 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
             TextButton.icon(
               onPressed: () async {
                 final shareBody =
-                    '${site.nameFor(lang)} — ${s.get('summary_stops_explored', {
-                  'visited': '$visitedCount',
-                  'total': '$totalCount',
-                  'mins': '$elapsedMin',
-                })}';
+                    '${site.nameFor(lang)} — ${s.get('summary_stops_explored', {'visited': '$visitedCount', 'total': '$totalCount', 'mins': '$elapsedMin'})}';
                 try {
                   await SharePlus.instance.share(
-                    ShareParams(
-                      text: shareBody,
-                      subject: site.nameFor(lang),
-                    ),
+                    ShareParams(text: shareBody, subject: site.nameFor(lang)),
                   );
                 } catch (_) {}
               },
@@ -550,9 +646,21 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
   }
 
   void _recenterMap(Site site) {
-    final target = _userPosition != null
-        ? LatLng(_userPosition!.latitude, _userPosition!.longitude)
-        : LatLng(site.lat, site.lng);
+    // Recenter to the user's live dot only if they are actually at/near this site
+    // (< 5 km); otherwise focus back onto the monument itself so remote browsing never jumps away.
+    var target = LatLng(site.lat, site.lng);
+    final pos = _userPosition;
+    if (pos != null) {
+      final distM = Geolocator.distanceBetween(
+        pos.latitude,
+        pos.longitude,
+        site.lat,
+        site.lng,
+      );
+      if (distM <= 5000) {
+        target = LatLng(pos.latitude, pos.longitude);
+      }
+    }
     try {
       _mapController.move(target, AppConstants.siteMapDefaultZoom);
     } catch (_) {
@@ -658,6 +766,16 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
           body: Stack(
             children: [
               Positioned.fill(
+                child: ColoredBox(
+                  color: isDark
+                      ? const Color(0xFF141A17)
+                      : const Color(0xFFEAE5D8),
+                  child: CustomPaint(
+                    painter: _CartographicGridPainter(isDark: isDark),
+                  ),
+                ),
+              ),
+              Positioned.fill(
                 child: FlutterMap(
                   mapController: _mapController,
                   options: MapOptions(
@@ -667,6 +785,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                     initialZoom: AppConstants.siteMapDefaultZoom,
                     minZoom: AppConstants.siteMapMinZoom,
                     maxZoom: AppConstants.siteMapMaxZoom,
+                    backgroundColor: Colors.transparent,
                     onTap: (_, _) {
                       if (_selectedPoi != null) {
                         setState(() => _selectedPoi = null);
@@ -680,6 +799,10 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                       minZoom: AppConstants.siteMapMinZoom,
                       maxZoom: AppConstants.siteMapMaxZoom,
                       tileProvider: _tileProvider,
+                      evictErrorTileStrategy:
+                          EvictErrorTileStrategy.notVisibleRespectMargin,
+                      errorImage: MemoryImage(kTransparentTileBytes),
+                      reset: _tileResetController.stream,
                     ),
                     if (orderedPois.length >= 2)
                       PolylineLayer(
@@ -706,12 +829,12 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                             radius: _userPosition!.accuracy.clamp(4.0, 90.0),
                             useRadiusInMeter: true,
                             color: const Color(
-                              0xFF2563EB,
+                              0xFF2E5A88,
                             ).withValues(alpha: 0.14),
                             borderStrokeWidth: 1.5,
                             borderColor: const Color(
-                              0xFF2563EB,
-                            ).withValues(alpha: 0.5),
+                              0xFF2E5A88,
+                            ).withValues(alpha: 0.45),
                           ),
                           CircleMarker(
                             point: LatLng(
@@ -719,7 +842,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                               _userPosition!.longitude,
                             ),
                             radius: 8,
-                            color: const Color(0xFF2563EB),
+                            color: const Color(0xFF2E5A88),
                             borderStrokeWidth: 2.5,
                             borderColor: Colors.white,
                           ),
@@ -867,8 +990,8 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                           elevation: 2,
                           borderRadius: BorderRadius.circular(12),
                           color: isDark
-                              ? const Color(0xFF422006)
-                              : const Color(0xFFFEF3C7),
+                              ? const Color(0xFF2C2318)
+                              : const Color(0xFFF4EAD8),
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 12,
@@ -880,8 +1003,8 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                                   Icons.gps_off,
                                   size: 20,
                                   color: isDark
-                                      ? const Color(0xFFFDE68A)
-                                      : const Color(0xFF92400E),
+                                      ? const Color(0xFFDCC39C)
+                                      : const Color(0xFF6B471C),
                                 ),
                                 const SizedBox(width: 10),
                                 Expanded(
@@ -889,8 +1012,8 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                                     s.get('map_gps_weak_banner'),
                                     style: theme.textTheme.bodyMedium?.copyWith(
                                       color: isDark
-                                          ? const Color(0xFFFDE68A)
-                                          : const Color(0xFF78350F),
+                                          ? const Color(0xFFDCC39C)
+                                          : const Color(0xFF6B471C),
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -900,6 +1023,68 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                           ),
                         ),
                       ],
+                      if (_tilesUnavailable) ...[
+                        const SizedBox(height: 8),
+                        Material(
+                          elevation: 2,
+                          borderRadius: BorderRadius.circular(12),
+                          color: theme.colorScheme.surfaceContainerHighest,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.layers_clear_outlined,
+                                  size: 18,
+                                  color: theme.colorScheme.onSurfaceVariant,
+                                ),
+                                const SizedBox(width: 8),
+                                Expanded(
+                                  child: Text(
+                                    s.get('map_tiles_offline'),
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                ),
+                                TextButton.icon(
+                                  onPressed: _retryTiles,
+                                  icon: const Icon(Icons.refresh, size: 16),
+                                  label: Text(s.get('map_retry')),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ),
+              Positioned(
+                right: 12,
+                top: 72,
+                child: Material(
+                  elevation: 3,
+                  color: theme.colorScheme.surface,
+                  borderRadius: BorderRadius.circular(16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: s.get('map_zoom_in'),
+                        onPressed: () => _zoomBy(1.0),
+                        icon: const Icon(Icons.add, size: 20),
+                      ),
+                      const Divider(height: 1, thickness: 1),
+                      IconButton(
+                        tooltip: s.get('map_zoom_out'),
+                        onPressed: () => _zoomBy(-1.0),
+                        icon: const Icon(Icons.remove, size: 20),
+                      ),
                     ],
                   ),
                 ),
@@ -941,20 +1126,34 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                           ),
                         ),
                       ),
-                      if (_selectedPoi != null)
-                        _PeekPoiSheet(
-                          poi: _selectedPoi!,
-                          lang: lang,
-                          distanceM: _displayedDistances[_selectedPoi!.id],
-                          visited: visitedIds.contains(_selectedPoi!.id),
-                          strings: s,
-                          onClose: () => setState(() => _selectedPoi = null),
-                          onListen: () =>
-                              _openListenForPoi(site, _selectedPoi!),
-                          onDetails: () => context.push(
-                            '/site/${site.id}/poi/${_selectedPoi!.id}',
-                          ),
-                        ),
+                      AnimatedSwitcher(
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : NakshaMotion.fast,
+                        switchInCurve: NakshaMotion.emphasized,
+                        switchOutCurve: Curves.easeInCubic,
+                        child: _selectedPoi != null
+                            ? _PeekPoiSheet(
+                                key: ValueKey(_selectedPoi!.id),
+                                poi: _selectedPoi!,
+                                fallbackPhotoUrl: site.thumbnail,
+                                fallbackSiteName: site.nameFor('en'),
+                                lang: lang,
+                                distanceM:
+                                    _displayedDistances[_selectedPoi!.id],
+                                visited:
+                                    visitedIds.contains(_selectedPoi!.id),
+                                strings: s,
+                                onClose: () =>
+                                    setState(() => _selectedPoi = null),
+                                onListen: () =>
+                                    _openListenForPoi(site, _selectedPoi!),
+                                onDetails: () => context.push(
+                                  '/site/${site.id}/poi/${_selectedPoi!.id}',
+                                ),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
                       Material(
                         elevation: 6,
                         color: theme.colorScheme.surface,
@@ -1235,7 +1434,10 @@ class _PoiPinWidget extends StatelessWidget {
 
 class _PeekPoiSheet extends StatelessWidget {
   const _PeekPoiSheet({
+    super.key,
     required this.poi,
+    required this.fallbackPhotoUrl,
+    required this.fallbackSiteName,
     required this.lang,
     required this.distanceM,
     required this.visited,
@@ -1246,6 +1448,8 @@ class _PeekPoiSheet extends StatelessWidget {
   });
 
   final Poi poi;
+  final String fallbackPhotoUrl;
+  final String fallbackSiteName;
   final String lang;
   final double? distanceM;
   final bool visited;
@@ -1257,6 +1461,11 @@ class _PeekPoiSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final thumbPath = poi.images.isNotEmpty
+        ? poi.images.first.file
+        : fallbackPhotoUrl;
+    final queryHint =
+        poi.nameFor('en').isNotEmpty ? poi.nameFor('en') : fallbackSiteName;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
       child: Material(
@@ -1272,18 +1481,47 @@ class _PeekPoiSheet extends StatelessWidget {
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  CircleAvatar(
-                    radius: 16,
-                    backgroundColor: visited
-                        ? NakshaTheme.visitedGreen
-                        : theme.colorScheme.primary,
-                    foregroundColor: Colors.white,
-                    child: Text(
-                      '${poi.order}',
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
+                  Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      SiteImage(
+                        path: thumbPath,
+                        fallbackQuery: queryHint,
+                        width: 52,
+                        height: 52,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      Positioned(
+                        left: -4,
+                        top: -4,
+                        child: Container(
+                          width: 22,
+                          height: 22,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: visited
+                                ? NakshaTheme.visitedGreen
+                                : theme.colorScheme.primary,
+                            border: Border.all(
+                              color: Colors.white,
+                              width: 1.5,
+                            ),
+                          ),
+                          child: Center(
+                            child: Text(
+                              '${poi.order}',
+                              style: const TextStyle(
+                                color: Colors.white,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1361,4 +1599,30 @@ class _PeekPoiSheet extends StatelessWidget {
       ),
     );
   }
+}
+
+class _CartographicGridPainter extends CustomPainter {
+  const _CartographicGridPainter({required this.isDark});
+
+  final bool isDark;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = (isDark ? Colors.white : NakshaTheme.primaryTeal).withValues(
+        alpha: isDark ? 0.05 : 0.07,
+      )
+      ..strokeWidth = 1.0;
+    const step = 36.0;
+    for (double x = 0; x <= size.width; x += step) {
+      canvas.drawLine(Offset(x, 0), Offset(x, size.height), paint);
+    }
+    for (double y = 0; y <= size.height; y += step) {
+      canvas.drawLine(Offset(0, y), Offset(size.width, y), paint);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CartographicGridPainter oldDelegate) =>
+      oldDelegate.isDark != isDark;
 }

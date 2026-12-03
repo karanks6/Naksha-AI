@@ -5,14 +5,17 @@ import 'package:go_router/go_router.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../app.dart';
+import '../../core/motion.dart';
 import '../../core/permissions.dart';
 import '../../core/site_image.dart';
 import '../../core/theme.dart';
 import '../../data/catalogue_repo.dart';
 import '../../data/models.dart';
 import '../../l10n/strings.dart';
+import '../../services/site_registry_service.dart';
 import '../../services/tts_service.dart';
 import '../home/home_screen.dart';
+import '../place/place_detail_screen.dart';
 import 'qr_parser.dart';
 
 /// S3: QR scanner with contextual camera permission, deep-link parse, and demo codes.
@@ -59,7 +62,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
 
   Future<void> _requestCameraPermission(AppStrings strings) async {
     final lang = ref.read(languageProvider);
-    await ref.read(ttsServiceProvider).speak(
+    await ref
+        .read(ttsServiceProvider)
+        .speak(
           strings.get('permission_camera_reason'),
           languageCode: lang,
           speed: ref.read(voiceSpeedProvider),
@@ -97,6 +102,27 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
         matched = site;
         break;
       }
+    }
+    matched ??= ref.read(discoveredSitesCacheProvider)[parsedId];
+
+    // Live check against Naksha AI Register for newly Admin-approved places or updates.
+    try {
+      final remote = await ref
+          .read(siteRegistryServiceProvider)
+          .fetchApprovedSite(parsedId);
+      if (remote != null &&
+          (matched == null ||
+              remote.packVersion > matched.packVersion ||
+              matched.pois.isEmpty)) {
+        matched = remote;
+        ref.read(discoveredSitesCacheProvider.notifier).put(remote);
+        try {
+          await ref.read(catalogueRepoProvider).saveDiscoveredSite(remote);
+          ref.invalidate(safeHomeSitesProvider);
+        } catch (_) {}
+      }
+    } catch (_) {
+      // Offline: continue gracefully with cached site if present.
     }
 
     if (matched == null) {
@@ -144,7 +170,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
     if (mounted) {
       setState(() => _invalidQrMessage = message);
     }
-    await ref.read(ttsServiceProvider).speak(
+    await ref
+        .read(ttsServiceProvider)
+        .speak(
           message,
           languageCode: lang,
           speed: ref.read(voiceSpeedProvider),
@@ -162,11 +190,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       'site': site.nameFor(lang),
       'mb': sizeText,
     });
-    await ref.read(ttsServiceProvider).speak(
-          prompt,
-          languageCode: lang,
-          speed: ref.read(voiceSpeedProvider),
-        );
+    await ref
+        .read(ttsServiceProvider)
+        .speak(prompt, languageCode: lang, speed: ref.read(voiceSpeedProvider));
     if (!mounted) return;
 
     await showModalBottomSheet<void>(
@@ -202,7 +228,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
               const SizedBox(height: 10),
               OutlinedButton.icon(
                 onPressed: () {
-                  ref.read(ttsServiceProvider).speak(
+                  ref
+                      .read(ttsServiceProvider)
+                      .speak(
                         site.summaryFor(lang),
                         languageCode: lang,
                         speed: ref.read(voiceSpeedProvider),
@@ -228,47 +256,90 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
       isScrollControlled: true,
       builder: (sheetContext) {
         final theme = Theme.of(sheetContext);
-        return Padding(
-          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                strings.get('scanner_demo_codes'),
-                style: theme.textTheme.titleLarge,
-              ),
-              const SizedBox(height: 6),
-              Text(
-                strings.get('scanner_demo_subtitle'),
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 14),
-              for (final site in sites) ...[
-                Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(10),
-                    leading: SiteImage(
-                      path: site.thumbnail,
-                      width: 56,
-                      height: 56,
-                      borderRadius: BorderRadius.circular(8),
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.72,
+          minChildSize: 0.45,
+          maxChildSize: 0.92,
+          builder: (context, scrollController) {
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                const SizedBox(height: 10),
+                Center(
+                  child: Container(
+                    width: 36,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.outline,
+                      borderRadius: BorderRadius.circular(2),
                     ),
-                    title: Text(site.nameFor(lang)),
-                    subtitle: Text('naksha://site/${site.id}'),
-                    trailing: const Icon(Icons.qr_code_2),
-                    onTap: () {
-                      Navigator.of(sheetContext).pop();
-                      _handleRawPayload('naksha://site/${site.id}');
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 14, 20, 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        strings.get('scanner_demo_codes'),
+                        style: theme.textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        strings.get('scanner_demo_subtitle'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Divider(height: 1, color: theme.colorScheme.outlineVariant),
+                Expanded(
+                  child: ListView.separated(
+                    controller: scrollController,
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
+                    itemCount: sites.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 8),
+                    itemBuilder: (context, index) {
+                      final site = sites[index];
+                      return NakshaScaleTap(
+                        child: Card(
+                          clipBehavior: Clip.antiAlias,
+                          child: ListTile(
+                            contentPadding: const EdgeInsets.all(10),
+                            leading: SiteImage(
+                              path: site.thumbnail,
+                              fallbackQuery: site.nameFor('en'),
+                              width: 56,
+                              height: 56,
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            title: Text(
+                              site.nameFor(lang),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            subtitle: Text(
+                              'naksha://site/${site.id}',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            trailing: const Icon(Icons.qr_code_2),
+                            onTap: () {
+                              Navigator.of(sheetContext).pop();
+                              _handleRawPayload('naksha://site/${site.id}');
+                            },
+                          ),
+                        ),
+                      );
                     },
                   ),
                 ),
-                const SizedBox(height: 8),
               ],
-            ],
-          ),
+            );
+          },
         );
       },
     );
@@ -280,11 +351,11 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
     final lang = ref.watch(languageProvider);
     final theme = Theme.of(context);
     final cameraGranted = _cameraStatus == PermissionOutcome.granted;
+    // Warm bundled + DB site list so Demo codes opens instantaneously when tapped.
+    ref.watch(safeHomeSitesProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(strings.get('route_scanner_title')),
-      ),
+      appBar: AppBar(title: Text(strings.get('route_scanner_title'))),
       body: SafeArea(
         child: Column(
           children: [
@@ -311,17 +382,15 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
                             onBackHome: () => context.go('/home'),
                           ),
                         ),
-                        // Viewfinder cutout frame + single-line instruction
+                        // Architectural corner-bracket viewfinder reticle
                         Center(
-                          child: Container(
-                            width: 240,
-                            height: 240,
-                            decoration: BoxDecoration(
-                              border: Border.all(
-                                color: Colors.white,
-                                width: 3,
+                          child: SizedBox(
+                            width: 244,
+                            height: 244,
+                            child: CustomPaint(
+                              painter: NakshaCornerReticle(
+                                color: Colors.white.withValues(alpha: 0.94),
                               ),
-                              borderRadius: BorderRadius.circular(18),
                             ),
                           ),
                         ),
@@ -392,7 +461,9 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 color: theme.colorScheme.surface,
-                border: Border(top: BorderSide(color: theme.colorScheme.outline)),
+                border: Border(
+                  top: BorderSide(color: theme.colorScheme.outline),
+                ),
               ),
               child: Row(
                 children: [
@@ -450,51 +521,69 @@ class _PermissionOrFallbackView extends StatelessWidget {
     final isDenied = permissionOutcome == PermissionOutcome.permanentlyDenied;
 
     return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Icon(
-                  Icons.qr_code_scanner,
-                  size: 48,
-                  color: theme.colorScheme.primary,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 540),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(24),
+          child: NakshaEntrance(
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(22),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Center(
+                      child: Container(
+                        width: 68,
+                        height: 68,
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Icon(
+                          Icons.qr_code_scanner,
+                          size: 34,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      strings.get('scanner_instruction'),
+                      style: theme.textTheme.titleLarge,
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      strings.get('permission_camera_reason'),
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 20),
+                    if (!isDenied) ...[
+                      FilledButton.icon(
+                        onPressed: onRequestPermission,
+                        icon: const Icon(Icons.camera_alt_outlined),
+                        label: Text(strings.get('route_scanner_title')),
+                      ),
+                      const SizedBox(height: 10),
+                    ],
+                    FilledButton.tonalIcon(
+                      onPressed: onOpenDemoCodes,
+                      icon: const Icon(Icons.qr_code_2),
+                      label: Text(strings.get('scanner_demo_codes')),
+                    ),
+                    const SizedBox(height: 10),
+                    OutlinedButton(
+                      onPressed: onBackHome,
+                      child: Text(strings.get('scanner_back_home')),
+                    ),
+                  ],
                 ),
-                const SizedBox(height: 12),
-                Text(
-                  strings.get('scanner_instruction'),
-                  style: theme.textTheme.titleLarge,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  strings.get('permission_camera_reason'),
-                  style: theme.textTheme.bodyMedium,
-                  textAlign: TextAlign.center,
-                ),
-                const SizedBox(height: 18),
-                if (!isDenied)
-                  FilledButton.icon(
-                    onPressed: onRequestPermission,
-                    icon: const Icon(Icons.camera_alt_outlined),
-                    label: Text(strings.get('route_scanner_title')),
-                  ),
-                const SizedBox(height: 10),
-                FilledButton.tonalIcon(
-                  onPressed: onOpenDemoCodes,
-                  icon: const Icon(Icons.qr_code_2),
-                  label: Text(strings.get('scanner_demo_codes')),
-                ),
-                const SizedBox(height: 10),
-                OutlinedButton(
-                  onPressed: onBackHome,
-                  child: Text(strings.get('scanner_back_home')),
-                ),
-              ],
+              ),
             ),
           ),
         ),
