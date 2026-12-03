@@ -16,23 +16,38 @@ import 'package:naksha_ai/services/tts_service.dart';
 class _FakeRecognizerAdapter implements SpeechRecognizerAdapter {
   _FakeRecognizerAdapter({
     this.failOnDevice = false,
+    this.failOnDeviceAsyncError,
+    this.hangLocales = false,
   });
 
   final List<String> locales = const ['en_IN', 'hi_IN', 'ta_IN'];
   final bool failOnDevice;
+  final String? failOnDeviceAsyncError;
+  final bool hangLocales;
   String? lastLocaleId;
   bool? lastOnDevice;
+  int listenCallCount = 0;
   SpeechTranscriptCallback? activeOnResult;
+  void Function(String status)? activeOnStatus;
+  void Function(String error)? activeOnError;
 
   @override
   Future<bool> initialize({
     void Function(String status)? onStatus,
     void Function(String error)? onError,
-  }) async =>
-      true;
+  }) async {
+    activeOnStatus = onStatus;
+    activeOnError = onError;
+    return true;
+  }
 
   @override
-  Future<List<String>> availableLocales() async => locales;
+  Future<List<String>> availableLocales() async {
+    if (hangLocales) {
+      await Future<void>.delayed(const Duration(seconds: 5));
+    }
+    return locales;
+  }
 
   @override
   Future<void> listen({
@@ -42,12 +57,18 @@ class _FakeRecognizerAdapter implements SpeechRecognizerAdapter {
     required bool onDevice,
     required SpeechTranscriptCallback onResult,
   }) async {
+    listenCallCount++;
     if (onDevice && failOnDevice) {
       throw Exception('offline recognizer unavailable');
     }
     lastLocaleId = localeId;
     lastOnDevice = onDevice;
     activeOnResult = onResult;
+    if (onDevice && failOnDeviceAsyncError != null) {
+      Future<void>.microtask(() {
+        activeOnError?.call(failOnDeviceAsyncError!);
+      });
+    }
   }
 
   @override
@@ -60,10 +81,14 @@ class _FakeRecognizerAdapter implements SpeechRecognizerAdapter {
 class _FakeSpeechService extends SpeechService {
   _FakeSpeechService({
     this.simulatedTranscript = 'What are the timings?',
+    this.emitFinal = true,
   });
 
   final PermissionOutcome permission = PermissionOutcome.granted;
   final String simulatedTranscript;
+  final bool emitFinal;
+  int startCount = 0;
+  int stopCount = 0;
 
   @override
   Future<PermissionOutcome> checkPermission() async => permission;
@@ -78,11 +103,17 @@ class _FakeSpeechService extends SpeechService {
     VoidCallback? onDone,
     ValueChanged<String>? onError,
   }) async {
+    startCount++;
     Future<void>.microtask(() {
-      onResult(simulatedTranscript, true);
+      onResult(simulatedTranscript, emitFinal);
       onDone?.call();
     });
     return true;
+  }
+
+  @override
+  Future<void> stopListening() async {
+    stopCount++;
   }
 }
 
@@ -318,6 +349,48 @@ void main() {
       adapter.activeOnResult?.call('கடற்கரை', true);
       expect(captured, 'கடற்கரை');
     });
+
+    test('retries async onDevice failure with system recognition and rebinds callbacks', () async {
+      final adapter = _FakeRecognizerAdapter(
+        failOnDeviceAsyncError: 'error_language_unavailable',
+      );
+      final service = SpeechService(adapter: adapter);
+
+      var caller1Done = 0;
+      var caller2Done = 0;
+      final ok1 = await service.startListening(
+        languageCode: 'en',
+        onResult: (_, _) {},
+        onDone: () => caller1Done++,
+      );
+      expect(ok1, isTrue);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(adapter.lastOnDevice, isFalse);
+      expect(adapter.listenCallCount, greaterThanOrEqualTo(2));
+
+      // Second caller binds new onDone handler instead of keeping caller #1's closure.
+      final ok2 = await service.startListening(
+        languageCode: 'en',
+        onResult: (_, _) {},
+        onDone: () => caller2Done++,
+      );
+      expect(ok2, isTrue);
+      adapter.activeOnStatus?.call('done');
+      expect(caller1Done, 0);
+      expect(caller2Done, 1);
+    });
+
+    test('times out stalled availableLocales on Android 13+ instead of hanging', () async {
+      final adapter = _FakeRecognizerAdapter(hangLocales: true);
+      final service = SpeechService(adapter: adapter);
+
+      final ok = await service.startListening(
+        languageCode: 'hi',
+        onResult: (_, _) {},
+      );
+      expect(ok, isTrue);
+      expect(adapter.lastLocaleId, 'hi-IN');
+    });
   });
 
   group('VoiceQaScreen (S7 UI)', () {
@@ -377,6 +450,45 @@ void main() {
       expect(repo.loggedMisses, hasLength(1));
       expect(repo.loggedMisses.first.question, 'Where is nearest airport');
       expect(find.textContaining('South Gopuram'), findsWidgets);
+    });
+
+    testWidgets('supports press-and-hold voice gesture and submits partial transcript onDone',
+        (tester) async {
+      final tts = _FakeTtsService();
+      final speech = _FakeSpeechService(
+        simulatedTranscript: 'Who built this?',
+        emitFinal: false,
+      );
+      final repo = _FakeQaMissRepo();
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            initialAppStringsProvider.overrideWithValue(enStrings),
+            ttsServiceProvider.overrideWithValue(tts),
+            speechServiceProvider.overrideWithValue(speech),
+            catalogueRepoProvider.overrideWithValue(repo),
+            siteDetailProvider('meenakshi-temple-madurai')
+                .overrideWith((ref) async => _qaTestSite),
+          ],
+          child: const MaterialApp(
+            home: VoiceQaScreen(
+              siteId: 'meenakshi-temple-madurai',
+              poiId: 'meenakshi-gopuram-south',
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final micCenter = tester.getCenter(find.byIcon(Icons.mic));
+      final gesture = await tester.startGesture(micCenter);
+      await tester.pump(const Duration(milliseconds: 250));
+      await gesture.up();
+      await tester.pumpAndSettle();
+
+      expect(speech.startCount, 1);
+      expect(find.textContaining('Madurai Nayak'), findsOneWidget);
     });
   });
 }

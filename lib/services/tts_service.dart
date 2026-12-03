@@ -3,10 +3,19 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:just_audio/just_audio.dart';
 
 import '../core/constants.dart';
+import 'gemini_config.dart';
+import 'gemini_service.dart';
 
-/// Result of attempting to speak via on-device TTS (Section 7 fallback chain).
+/// Resolves expressive neural audio on disk (cached/synthesized) for [text].
+typedef NeuralAudioResolver = Future<String?> Function({
+  required String text,
+  required String languageCode,
+});
+
+/// Result of attempting to speak via neural voice pack or on-device TTS.
 class TtsSpeakOutcome {
   const TtsSpeakOutcome({
     required this.started,
@@ -17,14 +26,29 @@ class TtsSpeakOutcome {
   final bool usedEnglishFallback;
 }
 
-/// On-device Text-to-Speech wrapper with language availability checks and
-/// automatic fallback to `en-IN` when a regional voice pack is absent.
+/// Hybrid Text-to-Speech player:
+/// 1. When Gemini expressive voice is configured & resolved (cached/synthesized WAV),
+///    plays natural voice audio via `just_audio` at the requested speed.
+/// 2. Falls back seamlessly to on-device Android TTS (`en-IN` fallback if needed).
 class TtsService {
-  TtsService({FlutterTts? tts}) : _tts = tts ?? FlutterTts();
+  TtsService({
+    FlutterTts? tts,
+    NeuralAudioResolver? neuralAudioResolver,
+    AudioPlayer? audioPlayer,
+  })  : _tts = tts ?? FlutterTts(),
+        _neuralAudioResolver = neuralAudioResolver,
+        _injectedAudioPlayer = audioPlayer;
 
   final FlutterTts _tts;
+  final NeuralAudioResolver? _neuralAudioResolver;
+  final AudioPlayer? _injectedAudioPlayer;
+  AudioPlayer? _audioPlayer;
+  StreamSubscription<PlayerState>? _audioSub;
   bool _initialized = false;
   VoidCallback? _onComplete;
+  VoidCallback? _onAudioComplete;
+  bool _audioCompletedFired = false;
+  int _speakToken = 0;
 
   Future<void> _ensureInitialized() async {
     if (_initialized) return;
@@ -39,6 +63,36 @@ class TtsService {
     }
   }
 
+  AudioPlayer _ensureAudioPlayer() {
+    final existing = _audioPlayer ?? _injectedAudioPlayer;
+    if (existing != null) {
+      _audioPlayer = existing;
+      _audioSub ??= existing.playerStateStream.listen((state) {
+        if (state.processingState == ProcessingState.completed &&
+            !_audioCompletedFired) {
+          _audioCompletedFired = true;
+          final cb = _onAudioComplete;
+          _onAudioComplete = null;
+          cb?.call();
+        }
+      });
+      return existing;
+    }
+
+    final created = AudioPlayer();
+    _audioPlayer = created;
+    _audioSub = created.playerStateStream.listen((state) {
+      if (state.processingState == ProcessingState.completed &&
+          !_audioCompletedFired) {
+        _audioCompletedFired = true;
+        final cb = _onAudioComplete;
+        _onAudioComplete = null;
+        cb?.call();
+      }
+    });
+    return created;
+  }
+
   /// Maps user playback multiplier (`0.75`, `1.0`, `1.25`) to Android TTS rate.
   static double mapPlaybackSpeedToTtsRate(double speed) {
     if (speed <= 0.85) return 0.40;
@@ -46,8 +100,11 @@ class TtsService {
     return 0.50;
   }
 
-  /// Checks whether an on-device TTS voice exists for [languageCode].
+  /// Checks whether a voice (neural Gemini or on-device TTS) exists for [languageCode].
   Future<bool> isLanguageAvailable(String languageCode) async {
+    if (_neuralAudioResolver != null) {
+      return true;
+    }
     await _ensureInitialized();
     final target = languageByCode(languageCode);
     try {
@@ -58,7 +115,8 @@ class TtsService {
     }
   }
 
-  /// Speaks [text] in [languageCode], optionally falling back to `en-IN`.
+  /// Speaks [text] in [languageCode], preferring cached/neural Gemini voice if active,
+  /// otherwise falling back to Android TTS (`en-IN` fallback if allowed).
   Future<TtsSpeakOutcome> speak(
     String text, {
     required String languageCode,
@@ -71,7 +129,48 @@ class TtsService {
       return const TtsSpeakOutcome(started: false, usedEnglishFallback: false);
     }
 
+    final token = ++_speakToken;
+    await _stopActiveOutputs();
+    if (token != _speakToken) {
+      return const TtsSpeakOutcome(started: false, usedEnglishFallback: false);
+    }
+
+    final neuralResolver = _neuralAudioResolver;
+    if (neuralResolver != null) {
+      try {
+        final wavPath = await neuralResolver(
+          text: trimmed,
+          languageCode: languageCode,
+        );
+        if (token != _speakToken) {
+          return const TtsSpeakOutcome(
+            started: false,
+            usedEnglishFallback: false,
+          );
+        }
+        if (wavPath != null && wavPath.isNotEmpty) {
+          final player = _ensureAudioPlayer();
+          _audioCompletedFired = false;
+          _onAudioComplete = onComplete;
+          await player.setFilePath(wavPath);
+          await player.setSpeed(speed.clamp(0.75, 1.5));
+          unawaited(player.play());
+          return const TtsSpeakOutcome(
+            started: true,
+            usedEnglishFallback: false,
+          );
+        }
+      } catch (_) {
+        _onAudioComplete = null;
+        // Fall through seamlessly to offline device TTS.
+      }
+    }
+
     await _ensureInitialized();
+    if (token != _speakToken) {
+      return const TtsSpeakOutcome(started: false, usedEnglishFallback: false);
+    }
+
     _onComplete = onComplete;
     final target = languageByCode(languageCode);
     var usedFallback = false;
@@ -112,18 +211,51 @@ class TtsService {
     }
   }
 
-  Future<void> stop() async {
+  Future<void> _stopActiveOutputs() async {
     _onComplete = null;
+    _onAudioComplete = null;
+    _audioCompletedFired = true;
+    try {
+      await _audioPlayer?.stop();
+    } catch (_) {}
     try {
       await _tts.stop();
     } catch (_) {
       // Ignore missing platform implementation in tests.
     }
   }
+
+  Future<void> stop() async {
+    _speakToken++;
+    await _stopActiveOutputs();
+  }
+
+  Future<void> dispose() async {
+    await stop();
+    await _audioSub?.cancel();
+    if (_injectedAudioPlayer == null) {
+      try {
+        await _audioPlayer?.dispose();
+      } catch (_) {}
+    }
+  }
 }
 
 final ttsServiceProvider = Provider<TtsService>((ref) {
-  final service = TtsService();
-  ref.onDispose(service.stop);
+  final aiConfig = ref.watch(aiVoiceConfigProvider);
+  final gemini = ref.watch(geminiServiceProvider);
+
+  final service = TtsService(
+    neuralAudioResolver: aiConfig.shouldUseGeminiVoice
+        ? ({required String text, required String languageCode}) =>
+            gemini.synthesizeSpeechCached(
+              apiKey: aiConfig.apiKey,
+              text: text,
+              languageCode: languageCode,
+              voiceName: aiConfig.voiceName,
+            )
+        : null,
+  );
+  ref.onDispose(service.dispose);
   return service;
 });
