@@ -15,7 +15,8 @@
     <application
         android:label="Naksha AI"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:enableOnBackInvokedCallback="true">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -48,7 +49,7 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="naksha" android:host="site" />
             </intent-filter>
-            <!-- Section 8: HTTPS App Link form https://naksha.app/s/<siteId> -->
+            <!-- Section 8: HTTPS App Link forms (/s/<siteId>) -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -56,6 +57,14 @@
                 <data
                     android:scheme="https"
                     android:host="naksha.app"
+                    android:pathPrefix="/s/" />
+                <data
+                    android:scheme="https"
+                    android:host="naksha-ai-register.web.app"
+                    android:pathPrefix="/s/" />
+                <data
+                    android:scheme="https"
+                    android:host="naksha-ai-register.firebaseapp.com"
                     android:pathPrefix="/s/" />
             </intent-filter>
         </activity>

@@ -49,3 +49,18 @@ app.*.map.json
 __pycache__/
 *.tmp
 /android/build/
+
+# Local secrets & build-time API keys (never commit)
+.env
+.env.*
+dart_defines.json
+dart_defines.*.json
+!dart_defines.example.json
+secrets.json
+secrets.*.json
+
+# Firebase & Naksha AI Register web build artifacts
+.firebase/
+web_register/node_modules/
+web_register/dist/
+
