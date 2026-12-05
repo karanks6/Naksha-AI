@@ -1,10 +1,19 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { User } from 'firebase/auth';
 import {
   CheckCircle2,
+  ExternalLink,
+  Eye,
   EyeOff,
+  Plus,
+  RefreshCw,
   RotateCcw,
+  Search,
+  ShieldCheck,
   Sparkles,
+  Star,
+  Trash2,
   XCircle,
 } from 'lucide-react';
 import { LocationMapPicker } from '../components/LocationMapPicker';
@@ -31,10 +40,13 @@ interface AdminDashboardPageProps {
   user: User;
 }
 
+type AdminTab = SubmissionStatus | 'all' | 'audit';
+
 export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
-  const [filter, setFilter] = useState<SubmissionStatus | 'all' | 'audit'>('pending');
+  const [filter, setFilter] = useState<AdminTab>('pending');
   const [items, setItems] = useState<PlaceSubmission[]>([]);
   const [logs, setLogs] = useState<AuditLogEntry[]>([]);
+  const [queueSearch, setQueueSearch] = useState('');
   const [selected, setSelected] = useState<PlaceSubmission | null>(null);
   const [reviewNote, setReviewNote] = useState('');
   const [loading, setLoading] = useState(true);
@@ -46,6 +58,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
   const [geminiKey, setGeminiKey] = useState(
     () => localStorage.getItem(ADMIN_GEMINI_STORAGE_KEY) ?? ''
   );
+  const [showGeminiKey, setShowGeminiKey] = useState(false);
   const [generatingAi, setGeneratingAi] = useState(false);
 
   async function loadQueue(activeFilter = filter) {
@@ -173,7 +186,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
       );
       setMessage({
         kind: 'ok',
-        text: 'Gemini generated refined English summary, Hindi/Tamil translations, 3 walking stops, and 3 Q&As! Review/edit fields below before publishing.',
+        text: 'Gemini generated refined English overview, Hindi/Tamil translations, 3 walking stops, and 3 Q&As. Review or tweak fields below before publishing.',
       });
     } catch (e) {
       setMessage({
@@ -185,42 +198,124 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
     }
   }
 
-  const tabs: { key: typeof filter; label: string }[] = [
+  const filteredQueue = useMemo(() => {
+    const q = queueSearch.trim().toLowerCase();
+    if (!q) return items;
+    return items.filter(
+      (item) =>
+        item.name.en.toLowerCase().includes(q) ||
+        item.city.toLowerCase().includes(q) ||
+        item.state.toLowerCase().includes(q) ||
+        item.slug.toLowerCase().includes(q) ||
+        item.submitterName.toLowerCase().includes(q)
+    );
+  }, [items, queueSearch]);
+
+  const tabs: { key: AdminTab; label: string }[] = [
     { key: 'pending', label: 'Pending Review' },
     { key: 'changes_requested', label: 'Changes Requested' },
     { key: 'approved', label: 'Approved Live' },
     { key: 'rejected', label: 'Rejected' },
-    { key: 'all', label: 'All' },
+    { key: 'all', label: 'All Submissions' },
     { key: 'audit', label: 'Audit Trail' },
   ];
 
+  function formatAuditTime(ts: unknown): string {
+    if (ts && typeof ts === 'object' && 'toDate' in ts) {
+      const dateFn = (ts as { toDate: () => Date }).toDate;
+      if (typeof dateFn === 'function') {
+        return dateFn().toLocaleString('en-IN', {
+          dateStyle: 'medium',
+          timeStyle: 'short',
+        });
+      }
+    }
+    return '';
+  }
+
   return (
-    <main className="container" style={{ paddingTop: 28, paddingBottom: 72 }}>
-      <div style={{ marginBottom: 18 }}>
-        <span className="brand-sub" style={{ color: 'var(--accent)' }}>
-          ADMIN MODERATION &amp; PUBLISHING CONSOLE
-        </span>
-        <h1 style={{ margin: '4px 0 0', fontSize: '1.75rem' }}>
-          Review, Edit &amp; Publish Heritage Sites
-        </h1>
+    <main className="container" style={{ paddingTop: 32, paddingBottom: 80 }}>
+      {/* Editorial Curatorial Masthead */}
+      <div
+        className="no-print reveal"
+        style={{
+          display: 'flex',
+          alignItems: 'flex-end',
+          justifyContent: 'space-between',
+          gap: 16,
+          flexWrap: 'wrap',
+          paddingBottom: 20,
+          marginBottom: 20,
+          borderBottom: '1px solid var(--border)',
+        }}
+      >
+        <div>
+          <span
+            className="eyebrow"
+            style={{
+              color: 'var(--accent)',
+              background: 'var(--accent-soft)',
+              borderColor: 'rgba(166, 58, 20, 0.2)',
+              marginBottom: 10,
+            }}
+          >
+            <ShieldCheck size={13} /> CURATORIAL REVIEW DESK · ADMIN ONLY
+          </span>
+          <h1
+            className="serif-heading"
+            style={{ margin: 0, fontSize: 'clamp(1.95rem, 3.8vw, 2.65rem)' }}
+          >
+            Moderate &amp; Publish <em>Heritage Records</em>
+          </h1>
+        </div>
+
+        <button
+          type="button"
+          className="btn btn-outline btn-sm"
+          disabled={loading}
+          onClick={() => void loadQueue(filter)}
+        >
+          <RefreshCw size={14} /> Refresh Queue
+        </button>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 20 }}>
-        {tabs.map((tab) => (
-          <button
-            key={tab.key}
-            type="button"
-            className={`btn btn-sm ${filter === tab.key ? 'btn-primary' : 'btn-outline'}`}
-            onClick={() => setFilter(tab.key)}
-          >
-            {tab.label}
-          </button>
-        ))}
+      {/* Segmented Queue Tabs */}
+      <div
+        className="no-print reveal-1"
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: 12,
+          flexWrap: 'wrap',
+          marginBottom: 20,
+        }}
+      >
+        <div className="pill-bar" role="tablist" aria-label="Moderation queue filters">
+          {tabs.map((tab) => {
+            const isActive = filter === tab.key;
+            const activeCount =
+              tab.key === 'audit' ? logs.length : items.length;
+            return (
+              <button
+                key={tab.key}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
+                className={`pill-tab ${isActive ? 'active' : ''}`}
+                onClick={() => setFilter(tab.key)}
+              >
+                {tab.label}
+                {isActive && !loading ? ` (${activeCount})` : ''}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {message && (
         <div
-          className={`alert ${message.kind === 'ok' ? 'alert-ok' : 'alert-error'}`}
+          className={`alert ${message.kind === 'ok' ? 'alert-ok' : 'alert-error'} no-print`}
           style={{ marginBottom: 18 }}
         >
           {message.text}
@@ -228,40 +323,80 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
       )}
 
       {loading ? (
-        <div className="card card-pad">Loading queue...</div>
+        <div className="card card-pad" style={{ color: 'var(--muted)' }}>
+          Loading curatorial moderation queue...
+        </div>
       ) : filter === 'audit' ? (
-        <div className="card card-pad" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <div className="card reveal-2">
+          <div
+            style={{
+              padding: '14px 18px',
+              borderBottom: '1px solid var(--border-subtle)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}
+          >
+            <span className="mono" style={{ fontSize: '0.73rem', fontWeight: 700 }}>
+              IMMUTABLE MODERATION AUDIT LEDGER
+            </span>
+            <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>
+              {logs.length} recorded actions
+            </span>
+          </div>
           {logs.length === 0 ? (
-            <div style={{ color: 'var(--muted)' }}>No admin actions recorded yet.</div>
+            <div style={{ padding: 24, color: 'var(--muted)' }}>
+              No admin actions recorded yet.
+            </div>
           ) : (
-            logs.map((entry) => (
-              <div
-                key={entry.id}
-                style={{
-                  padding: 12,
-                  borderBottom: '1px solid var(--border-subtle)',
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  gap: 12,
-                  flexWrap: 'wrap',
-                }}
-              >
-                <div>
-                  <span className={`badge badge-${entry.action === 'edited' ? 'approved' : entry.action}`}>
-                    {entry.action}
-                  </span>{' '}
-                  <strong>{entry.slug}</strong>
-                  {entry.note && (
-                    <div style={{ fontSize: '0.86rem', color: 'var(--muted)', marginTop: 4 }}>
-                      {entry.note}
+            logs.map((entry) => {
+              const timestamp = formatAuditTime(entry.createdAt);
+              return (
+                <div key={entry.id} className="audit-row">
+                  <div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                      <span
+                        className={`badge badge-${
+                          entry.action === 'edited' ? 'approved' : entry.action
+                        }`}
+                      >
+                        {entry.action.replace('_', ' ')}
+                      </span>
+                      <span className="mono" style={{ fontWeight: 700, fontSize: '0.86rem' }}>
+                        /s/{entry.slug}
+                      </span>
+                      {(entry.action === 'approved' || entry.action === 'edited') && (
+                        <Link
+                          to={`/s/${entry.slug}`}
+                          style={{
+                            fontSize: '0.78rem',
+                            color: 'var(--primary)',
+                            fontWeight: 600,
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: 4,
+                          }}
+                        >
+                          Open <ExternalLink size={12} />
+                        </Link>
+                      )}
                     </div>
-                  )}
+                    {entry.note && (
+                      <div style={{ fontSize: '0.86rem', color: 'var(--ink-body)', marginTop: 6 }}>
+                        {entry.note}
+                      </div>
+                    )}
+                  </div>
+                  <div
+                    className="mono"
+                    style={{ fontSize: '0.74rem', color: 'var(--muted)', textAlign: 'right' }}
+                  >
+                    <div>Curator: {entry.actorName || entry.actorUid}</div>
+                    {timestamp && <div style={{ marginTop: 2 }}>{timestamp}</div>}
+                  </div>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--muted)' }}>
-                  By {entry.actorName || entry.actorUid}
-                </div>
-              </div>
-            ))
+              );
+            })
           )}
         </div>
       ) : items.length === 0 ? (
@@ -269,122 +404,262 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
           No submissions in this queue right now.
         </div>
       ) : (
-        <div className="split-panel">
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {items.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                className="card card-pad"
+        <div className="admin-desk reveal-2">
+          {/* LEFT QUEUE COLUMN */}
+          <aside className="no-print" style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ position: 'relative' }}>
+              <Search
+                size={15}
+                color="var(--muted)"
                 style={{
-                  textAlign: 'left',
-                  cursor: 'pointer',
-                  borderColor:
-                    selected?.id === item.id ? 'var(--primary)' : 'var(--border)',
-                  background:
-                    selected?.id === item.id ? 'var(--primary-soft)' : 'var(--surface)',
+                  position: 'absolute',
+                  left: 12,
+                  top: '50%',
+                  transform: 'translateY(-50%)',
                 }}
-                onClick={() => selectItem(item)}
-              >
+              />
+              <input
+                className="input"
+                style={{ paddingLeft: 36 }}
+                placeholder="Filter queue by title, city, slug..."
+                value={queueSearch}
+                onChange={(e) => setQueueSearch(e.target.value)}
+              />
+            </div>
+
+            <div className="admin-queue">
+              {filteredQueue.map((item) => {
+                const isSelected = selected?.id === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className="card"
+                    style={{
+                      padding: 14,
+                      textAlign: 'left',
+                      cursor: 'pointer',
+                      borderColor: isSelected ? 'var(--primary)' : 'var(--border)',
+                      background: isSelected ? 'var(--primary-soft)' : 'var(--surface)',
+                      boxShadow: isSelected
+                        ? '0 0 0 1px var(--primary), var(--shadow-xs)'
+                        : undefined,
+                    }}
+                    onClick={() => selectItem(item)}
+                  >
+                    <div
+                      style={{
+                        display: 'flex',
+                        justifyContent: 'space-between',
+                        gap: 10,
+                        alignItems: 'center',
+                      }}
+                    >
+                      <div style={{ minWidth: 0, flex: 1 }}>
+                        <div
+                          style={{
+                            display: 'flex',
+                            gap: 6,
+                            alignItems: 'center',
+                            marginBottom: 5,
+                          }}
+                        >
+                          <span className={`badge badge-${item.status}`}>
+                            {item.status.replace('_', ' ')}
+                          </span>
+                          <span
+                            className="mono"
+                            style={{ fontSize: '0.7rem', color: 'var(--muted)' }}
+                          >
+                            v{item.version}
+                          </span>
+                        </div>
+                        <div
+                          style={{
+                            fontWeight: 700,
+                            fontSize: '0.98rem',
+                            color: 'var(--ink)',
+                            whiteSpace: 'nowrap',
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                          }}
+                        >
+                          {item.name.en}
+                        </div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--muted)', marginTop: 2 }}>
+                          {item.city}, {item.state}
+                        </div>
+                        <div
+                          className="mono"
+                          style={{ fontSize: '0.68rem', color: 'var(--muted)', marginTop: 4 }}
+                        >
+                          {item.submitterName} · {item.photos.length} img · {item.pois.length} stops
+                        </div>
+                      </div>
+                      {item.thumbnail && (
+                        <img
+                          src={item.thumbnail}
+                          alt={item.name.en}
+                          style={{
+                            width: 56,
+                            height: 56,
+                            borderRadius: 9,
+                            objectFit: 'cover',
+                            border: '1px solid var(--border)',
+                            flexShrink: 0,
+                          }}
+                        />
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* RIGHT MODERATION DESK */}
+          {selected && (
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+              <div className="card card-pad no-print">
+                {/* Inline Editor Masthead */}
                 <div
                   style={{
                     display: 'flex',
                     justifyContent: 'space-between',
-                    gap: 10,
-                    alignItems: 'center',
+                    alignItems: 'flex-start',
+                    flexWrap: 'wrap',
+                    gap: 12,
+                    paddingBottom: 16,
+                    marginBottom: 18,
+                    borderBottom: '1px solid var(--border-subtle)',
                   }}
                 >
                   <div>
-                    <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 4 }}>
-                      <span className={`badge badge-${item.status}`}>{item.status}</span>
-                      <span style={{ fontSize: '0.76rem', color: 'var(--muted)' }}>
-                        v{item.version}
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 8,
+                        marginBottom: 6,
+                        flexWrap: 'wrap',
+                      }}
+                    >
+                      <span className={`badge badge-${selected.status}`}>
+                        {selected.status.replace('_', ' ')}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{ fontSize: '0.73rem', color: 'var(--primary)' }}
+                      >
+                        /s/{selected.slug}
+                      </span>
+                      <span
+                        className="mono"
+                        style={{ fontSize: '0.72rem', color: 'var(--muted)' }}
+                      >
+                        v{selected.version} · Submitter: {selected.submitterName}
                       </span>
                     </div>
-                    <div style={{ fontWeight: 700, fontSize: '1.04rem' }}>{item.name.en}</div>
-                    <div style={{ fontSize: '0.84rem', color: 'var(--muted)' }}>
-                      {item.city}, {item.state} · By {item.submitterName}
-                    </div>
+                    <h2
+                      className="serif-heading"
+                      style={{ margin: 0, fontSize: '1.75rem', lineHeight: 1.12 }}
+                    >
+                      {selected.name.en || 'Curatorial Inline Editor'}
+                    </h2>
                   </div>
-                  {item.thumbnail && (
-                    <img
-                      src={item.thumbnail}
-                      alt={item.name.en}
-                      style={{
-                        width: 60,
-                        height: 60,
-                        borderRadius: 9,
-                        objectFit: 'cover',
-                        flexShrink: 0,
-                      }}
-                    />
+
+                  {selected.status === 'approved' && (
+                    <Link
+                      to={`/s/${selected.slug}`}
+                      className="btn btn-outline btn-sm"
+                    >
+                      <ExternalLink size={14} /> View Public Exhibit
+                    </Link>
                   )}
                 </div>
-              </button>
-            ))}
-          </div>
 
-          {selected && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-              <div className="card card-pad">
+                {/* Optional Gemini AI Co-Curator Drawer */}
                 <div
                   style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    flexWrap: 'wrap',
-                    gap: 10,
-                    marginBottom: 14,
-                  }}
-                >
-                  <h2 style={{ margin: 0, fontSize: '1.25rem' }}>Admin Inline Editor</h2>
-                  <span className="field-hint">Slug: {selected.slug}</span>
-                </div>
-
-                {/* Optional Gemini AI Draft & Translate box */}
-                <div
-                  style={{
-                    padding: 14,
+                    padding: 15,
                     borderRadius: 12,
-                    background: 'var(--surface-alt)',
-                    border: '1px solid var(--border)',
-                    marginBottom: 16,
+                    background: 'var(--primary-soft)',
+                    border: '1px solid rgba(22, 78, 70, 0.2)',
+                    marginBottom: 18,
                   }}
                 >
                   <div
                     style={{
                       display: 'flex',
                       alignItems: 'center',
-                      gap: 6,
-                      fontWeight: 700,
-                      fontSize: '0.88rem',
-                      marginBottom: 8,
+                      justifyContent: 'space-between',
+                      gap: 8,
+                      flexWrap: 'wrap',
+                      marginBottom: 10,
                     }}
                   >
-                    <Sparkles size={15} color="var(--primary)" /> Optional: 1-Click Gemini AI
-                    Draft &amp; Translate
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: 7,
+                        fontWeight: 700,
+                        fontSize: '0.88rem',
+                        color: 'var(--primary)',
+                      }}
+                    >
+                      <Sparkles size={15} /> Gemini AI Co-Curator · Translations, Audio
+                      Stops &amp; Q&amp;A
+                    </div>
+                    <span className="mono" style={{ fontSize: '0.68rem', color: 'var(--primary)' }}>
+                      KEY STORED IN BROWSER ONLY
+                    </span>
                   </div>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-                    <input
-                      type="password"
-                      className="input"
-                      style={{ flex: '1 1 200px' }}
-                      placeholder="Paste Gemini API key (saved locally in your browser)"
-                      value={geminiKey}
-                      onChange={(e) => setGeminiKey(e.target.value)}
-                    />
+                    <div style={{ position: 'relative', flex: '1 1 220px' }}>
+                      <input
+                        type={showGeminiKey ? 'text' : 'password'}
+                        className="input"
+                        style={{ paddingRight: 40 }}
+                        placeholder="Paste Gemini API key..."
+                        value={geminiKey}
+                        onChange={(e) => setGeminiKey(e.target.value)}
+                      />
+                      <button
+                        type="button"
+                        aria-label={showGeminiKey ? 'Hide API key' : 'Show API key'}
+                        onClick={() => setShowGeminiKey((v) => !v)}
+                        style={{
+                          position: 'absolute',
+                          right: 8,
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          border: 0,
+                          background: 'transparent',
+                          color: 'var(--muted)',
+                          cursor: 'pointer',
+                          padding: 4,
+                          display: 'inline-flex',
+                        }}
+                      >
+                        {showGeminiKey ? <EyeOff size={15} /> : <Eye size={15} />}
+                      </button>
+                    </div>
                     <button
                       type="button"
-                      className="btn btn-tonal btn-sm"
+                      className="btn btn-primary btn-sm"
                       disabled={generatingAi}
                       onClick={() => void handleGeminiAiDraft()}
                     >
                       <Sparkles size={14} />
-                      {generatingAi ? 'Generating...' : 'Auto-Draft Stops, Q&A & Hi/Ta'}
+                      {generatingAi
+                        ? 'Drafting with Gemini...'
+                        : 'Auto-Draft Stops, Q&A & Hi/Ta'}
                     </button>
                   </div>
                 </div>
 
+                {/* Core Metadata */}
                 <div className="grid-2" style={{ marginBottom: 12 }}>
                   <div>
                     <label className="field-label">English Name</label>
@@ -476,13 +751,14 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   </div>
                 </div>
 
-                <div className="grid-3" style={{ marginBottom: 12 }}>
+                <div className="grid-3" style={{ marginBottom: 14 }}>
                   <div>
-                    <label className="field-label">Lat</label>
+                    <label className="field-label">Latitude</label>
                     <input
                       type="number"
                       step="any"
-                      className="input"
+                      className="input mono"
+                      style={{ fontSize: '0.84rem' }}
                       value={selected.lat}
                       onChange={(e) =>
                         setSelected({ ...selected, lat: Number(e.target.value) })
@@ -490,11 +766,12 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                     />
                   </div>
                   <div>
-                    <label className="field-label">Lng</label>
+                    <label className="field-label">Longitude</label>
                     <input
                       type="number"
                       step="any"
-                      className="input"
+                      className="input mono"
+                      style={{ fontSize: '0.84rem' }}
                       value={selected.lng}
                       onChange={(e) =>
                         setSelected({ ...selected, lng: Number(e.target.value) })
@@ -502,10 +779,13 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                     />
                   </div>
                   <div>
-                    <label className="field-label">Radius (m)</label>
+                    <label className="field-label">Geofence Radius (m)</label>
                     <input
                       type="number"
-                      className="input"
+                      min={50}
+                      max={5000}
+                      className="input mono"
+                      style={{ fontSize: '0.84rem' }}
                       value={selected.radiusM}
                       onChange={(e) =>
                         setSelected({ ...selected, radiusM: Number(e.target.value) })
@@ -514,7 +794,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   </div>
                 </div>
 
-                <div style={{ marginBottom: 14 }}>
+                <div style={{ marginBottom: 16 }}>
                   <LocationMapPicker
                     lat={selected.lat}
                     lng={selected.lng}
@@ -525,7 +805,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   />
                 </div>
 
-                <div style={{ marginBottom: 12 }}>
+                <div style={{ marginBottom: 14 }}>
                   <label className="field-label">Overview (English)</label>
                   <textarea
                     className="textarea"
@@ -539,40 +819,132 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   />
                 </div>
 
+                {(selected.summary.hi || selected.summary.ta) && (
+                  <div className="grid-2" style={{ marginBottom: 14 }}>
+                    <div>
+                      <label className="field-label">Hindi Summary (AI / Translated)</label>
+                      <textarea
+                        className="textarea"
+                        style={{ minHeight: 86 }}
+                        value={selected.summary.hi ?? ''}
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            summary: { ...selected.summary, hi: e.target.value },
+                          })
+                        }
+                      />
+                    </div>
+                    <div>
+                      <label className="field-label">Tamil Summary (AI / Translated)</label>
+                      <textarea
+                        className="textarea"
+                        style={{ minHeight: 86 }}
+                        value={selected.summary.ta ?? ''}
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            summary: { ...selected.summary, ta: e.target.value },
+                          })
+                        }
+                      />
+                    </div>
+                  </div>
+                )}
+
+                {/* Curated Photos Strip */}
                 {selected.photos.length > 0 && (
-                  <div style={{ marginBottom: 14 }}>
+                  <div style={{ marginBottom: 16 }}>
                     <label className="field-label">
-                      Uploaded Photos ({selected.photos.length})
+                      Submitted Photographs ({selected.photos.length})
                     </label>
                     <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
                       {selected.photos.map((photo, idx) => (
                         <div
                           key={`${idx}-${photo.url.slice(0, 16)}`}
-                          style={{ position: 'relative', width: 120 }}
+                          className="card"
+                          style={{
+                            position: 'relative',
+                            width: 146,
+                            overflow: 'hidden',
+                            borderColor: idx === 0 ? 'var(--primary)' : 'var(--border)',
+                          }}
                         >
                           <img
                             src={photo.url}
                             alt={`Submitted ${idx + 1}`}
                             style={{
-                              width: 120,
-                              height: 82,
+                              width: '100%',
+                              height: 92,
                               objectFit: 'cover',
-                              borderRadius: 10,
-                              border: '1px solid var(--border)',
+                              display: 'block',
                             }}
                           />
+                          <div
+                            style={{
+                              padding: '6px 8px',
+                              display: 'flex',
+                              justifyContent: 'space-between',
+                              alignItems: 'center',
+                              gap: 4,
+                            }}
+                          >
+                            <span
+                              className="mono"
+                              style={{
+                                fontSize: '0.67rem',
+                                fontWeight: 700,
+                                color: idx === 0 ? 'var(--primary)' : 'var(--muted)',
+                              }}
+                            >
+                              {idx === 0 ? '★ COVER' : `#${idx + 1}`}
+                            </span>
+                            {idx > 0 && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  const picked = selected.photos[idx];
+                                  const nextPhotos = [
+                                    picked,
+                                    ...selected.photos.filter((_, i) => i !== idx),
+                                  ].map((p, orderIdx) => ({ ...p, order: orderIdx + 1 }));
+                                  setSelected({
+                                    ...selected,
+                                    photos: nextPhotos,
+                                    thumbnail: nextPhotos[0]?.url ?? '',
+                                    imageAttribution:
+                                      nextPhotos[0]?.attribution ?? selected.imageAttribution,
+                                  });
+                                }}
+                                style={{
+                                  border: '1px solid var(--border)',
+                                  background: 'var(--surface-alt)',
+                                  borderRadius: 5,
+                                  padding: '2px 6px',
+                                  fontSize: '0.66rem',
+                                  fontWeight: 700,
+                                  cursor: 'pointer',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: 3,
+                                }}
+                              >
+                                <Star size={9} /> Cover
+                              </button>
+                            )}
+                          </div>
                           <button
                             type="button"
                             title="Remove photo"
                             style={{
                               position: 'absolute',
-                              top: 4,
-                              right: 4,
+                              top: 5,
+                              right: 5,
                               width: 22,
                               height: 22,
                               borderRadius: 999,
                               border: 0,
-                              background: 'rgba(0,0,0,0.75)',
+                              background: 'rgba(16, 42, 37, 0.84)',
                               color: '#fff',
                               cursor: 'pointer',
                             }}
@@ -593,20 +965,253 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   </div>
                 )}
 
-                <div style={{ marginBottom: 14 }}>
-                  <label className="field-label">
-                    Tour Stops ({selected.pois.length}) &amp; FAQ ({selected.qa.length})
-                  </label>
-                  <div className="field-hint">
-                    {selected.pois.length > 0
-                      ? selected.pois.map((p, i) => `${i + 1}. ${p.name.en}`).join(' · ')
-                      : 'No individual sub-stops yet — mobile app will create an overview stop automatically, or use AI Auto-Draft above.'}
+                {/* Tour Stops & FAQ Inspector */}
+                <div
+                  style={{
+                    marginBottom: 16,
+                    padding: 14,
+                    borderRadius: 12,
+                    background: 'var(--surface-alt)',
+                    border: '1px solid var(--border-subtle)',
+                  }}
+                >
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'center',
+                      flexWrap: 'wrap',
+                      gap: 8,
+                      marginBottom: 10,
+                    }}
+                  >
+                    <span className="field-label" style={{ margin: 0 }}>
+                      Walking Stops ({selected.pois.length}) &amp; FAQ ({selected.qa.length})
+                    </span>
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() =>
+                          setSelected({
+                            ...selected,
+                            pois: [
+                              ...selected.pois,
+                              {
+                                id: `${selected.slug}-stop-${selected.pois.length + 1}`,
+                                order: selected.pois.length + 1,
+                                name: { en: '' },
+                                lat: selected.lat,
+                                lng: selected.lng,
+                                triggerRadiusM: 25,
+                                shortFact: { en: '' },
+                                segments: [{ id: 's1', order: 1, text: { en: '' } }],
+                              },
+                            ],
+                          })
+                        }
+                      >
+                        <Plus size={12} /> Stop
+                      </button>
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() =>
+                          setSelected({
+                            ...selected,
+                            qa: [
+                              ...selected.qa,
+                              {
+                                id: `qa-${selected.qa.length + 1}`,
+                                question: { en: '' },
+                                answer: { en: '' },
+                              },
+                            ],
+                          })
+                        }
+                      >
+                        <Plus size={12} /> FAQ
+                      </button>
+                    </div>
                   </div>
+
+                  {selected.pois.length === 0 && selected.qa.length === 0 ? (
+                    <div className="field-hint" style={{ marginTop: 0 }}>
+                      No custom sub-stops or Q&amp;As yet. Use Gemini Co-Curator above or
+                      click + Stop / + FAQ to add curatorial entries.
+                    </div>
+                  ) : (
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                      {selected.pois.map((poi, idx) => (
+                        <div
+                          key={`${poi.id}-${idx}`}
+                          style={{
+                            padding: 10,
+                            borderRadius: 9,
+                            background: 'var(--surface)',
+                            border: '1px solid var(--border-subtle)',
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: 'flex',
+                              gap: 8,
+                              alignItems: 'center',
+                              marginBottom: 8,
+                            }}
+                          >
+                            <span
+                              className="mono"
+                              style={{ fontSize: '0.7rem', color: 'var(--primary)' }}
+                            >
+                              STOP {idx + 1}
+                            </span>
+                            <input
+                              className="input"
+                              style={{ padding: '7px 10px', fontSize: '0.86rem' }}
+                              placeholder="Stop title"
+                              value={poi.name.en}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setSelected({
+                                  ...selected,
+                                  pois: selected.pois.map((item, i) =>
+                                    i === idx
+                                      ? { ...item, name: { ...item.name, en: val } }
+                                      : item
+                                  ),
+                                });
+                              }}
+                            />
+                            <button
+                              type="button"
+                              aria-label="Delete stop"
+                              className="btn btn-danger btn-sm"
+                              onClick={() =>
+                                setSelected({
+                                  ...selected,
+                                  pois: selected.pois.filter((_, i) => i !== idx),
+                                })
+                              }
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                          <textarea
+                            className="textarea"
+                            style={{ minHeight: 62, fontSize: '0.86rem' }}
+                            placeholder="Narration script..."
+                            value={poi.segments[0]?.text.en ?? ''}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setSelected({
+                                ...selected,
+                                pois: selected.pois.map((item, i) =>
+                                  i === idx
+                                    ? {
+                                        ...item,
+                                        shortFact: {
+                                          ...item.shortFact,
+                                          en: val.slice(0, 140),
+                                        },
+                                        segments: [{ id: 's1', order: 1, text: { en: val } }],
+                                      }
+                                    : item
+                                ),
+                              });
+                            }}
+                          />
+                        </div>
+                      ))}
+
+                      {selected.qa.map((item, idx) => (
+                        <div
+                          key={`${item.id}-${idx}`}
+                          style={{
+                            padding: 10,
+                            borderRadius: 9,
+                            background: 'var(--surface)',
+                            border: '1px solid var(--border-subtle)',
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: 'flex',
+                              gap: 8,
+                              alignItems: 'center',
+                              marginBottom: 6,
+                            }}
+                          >
+                            <span
+                              className="mono"
+                              style={{ fontSize: '0.7rem', color: 'var(--muted)' }}
+                            >
+                              Q&amp;A {idx + 1}
+                            </span>
+                            <input
+                              className="input"
+                              style={{ padding: '7px 10px', fontSize: '0.86rem' }}
+                              placeholder="Question"
+                              value={item.question.en}
+                              onChange={(e) => {
+                                const val = e.target.value;
+                                setSelected({
+                                  ...selected,
+                                  qa: selected.qa.map((qItem, i) =>
+                                    i === idx
+                                      ? {
+                                          ...qItem,
+                                          question: { ...qItem.question, en: val },
+                                        }
+                                      : qItem
+                                  ),
+                                });
+                              }}
+                            />
+                            <button
+                              type="button"
+                              aria-label="Delete FAQ"
+                              className="btn btn-danger btn-sm"
+                              onClick={() =>
+                                setSelected({
+                                  ...selected,
+                                  qa: selected.qa.filter((_, i) => i !== idx),
+                                })
+                              }
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          </div>
+                          <input
+                            className="input"
+                            style={{ padding: '7px 10px', fontSize: '0.86rem' }}
+                            placeholder="Answer"
+                            value={item.answer.en}
+                            onChange={(e) => {
+                              const val = e.target.value;
+                              setSelected({
+                                ...selected,
+                                qa: selected.qa.map((qItem, i) =>
+                                  i === idx
+                                    ? {
+                                        ...qItem,
+                                        answer: { ...qItem.answer, en: val },
+                                      }
+                                    : qItem
+                                ),
+                              });
+                            }}
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
+                {/* Review Note & Actions */}
                 <div style={{ marginBottom: 16 }}>
                   <label className="field-label">
-                    Admin Feedback Note (Visible to Submitter on Changes / Reject)
+                    Curator Feedback Note (Visible to Submitter on Changes / Reject)
                   </label>
                   <textarea
                     className="textarea"
@@ -617,7 +1222,15 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                   />
                 </div>
 
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    gap: 10,
+                    flexWrap: 'wrap',
+                    paddingTop: 14,
+                    borderTop: '1px solid var(--border-subtle)',
+                  }}
+                >
                   <button
                     type="button"
                     className="btn btn-primary"
