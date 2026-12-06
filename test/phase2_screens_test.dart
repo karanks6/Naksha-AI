@@ -136,9 +136,9 @@ void main() {
 
     expect(find.text('South Gopuram'), findsOneWidget);
     expect(find.textContaining('52 metres'), findsWidgets);
-    await tester.drag(find.byType(Scrollable), const Offset(0, -1000));
-    await tester.pumpAndSettle();
-    expect(find.text('Next stop: Golden Lotus Tank'), findsOneWidget);
+    final nextStop = find.text('Next stop: Golden Lotus Tank');
+    await tester.scrollUntilVisible(nextStop, 280);
+    expect(nextStop, findsOneWidget);
   });
 
   testWidgets('HomeScreen displays live location prompt when GPS permission missing',

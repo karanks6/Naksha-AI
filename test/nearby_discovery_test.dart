@@ -421,12 +421,12 @@ void main() {
       expect(find.byType(FlutterMap), findsOneWidget);
       expect(find.text('Hide map'), findsOneWidget);
 
-      // Scroll from below the interactive map canvas to inspect filter chips and list cards.
-      await tester.dragFrom(const Offset(400, 560), const Offset(0, -450));
+      // Drag the page margin so the interactive map does not consume the gesture.
+      await tester.dragFrom(const Offset(8, 560), const Offset(0, -450));
       await tester.pumpAndSettle();
       expect(find.text(enStrings.get('home_filter_live')), findsOneWidget);
 
-      await tester.dragFrom(const Offset(400, 560), const Offset(0, -350));
+      await tester.dragFrom(const Offset(8, 560), const Offset(0, -350));
       await tester.pumpAndSettle();
       expect(find.text(enStrings.get('home_live_badge')), findsWidgets);
     });

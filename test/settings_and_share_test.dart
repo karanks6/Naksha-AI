@@ -83,10 +83,11 @@ void main() {
 
         final listScrollable = find.byType(Scrollable).last;
         await tester.scrollUntilVisible(
-          find.text(enStrings.get('settings_high_contrast')),
+          find.text(enStrings.get('settings_high_contrast')).hitTestable(),
           200,
           scrollable: listScrollable,
         );
+        await tester.pumpAndSettle();
         await tester.tap(find.text(enStrings.get('settings_high_contrast')));
         await tester.pumpAndSettle();
         expect(repo.savedSettings['high_contrast'], 'true');
@@ -112,10 +113,11 @@ void main() {
 
         // Open Q&A misses dialog
         await tester.scrollUntilVisible(
-          find.text(enStrings.get('settings_qa_misses')),
+          find.text(enStrings.get('settings_qa_misses')).hitTestable(),
           200,
           scrollable: listScrollable,
         );
+        await tester.pumpAndSettle();
         await tester.tap(find.text(enStrings.get('settings_qa_misses')));
         await tester.pumpAndSettle();
         expect(find.text('Where is the shoe counter?'), findsOneWidget);
@@ -124,10 +126,11 @@ void main() {
 
         // Open Demo QR dialog -> renders QrImageView & deep link URI
         await tester.scrollUntilVisible(
-          find.text(enStrings.get('settings_site_qr_demo')),
+          find.text(enStrings.get('settings_site_qr_demo')).hitTestable(),
           200,
           scrollable: listScrollable,
         );
+        await tester.pumpAndSettle();
         await tester.tap(find.text(enStrings.get('settings_site_qr_demo')));
         await tester.pumpAndSettle();
         expect(find.byType(QrImageView), findsOneWidget);
