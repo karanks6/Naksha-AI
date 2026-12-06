@@ -136,7 +136,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       Expanded(
                         child: LayoutBuilder(
                           builder: (context, constraints) {
-                            final useGrid = constraints.maxWidth >= 600;
+                            final useGrid =
+                                constraints.maxWidth >= 600 &&
+                                MediaQuery.textScalerOf(context).scale(16) <=
+                                    19;
                             if (!useGrid) {
                               return ListView.separated(
                                 padding: const EdgeInsets.fromLTRB(
@@ -147,7 +150,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                 ),
                                 itemCount: kSupportedLanguages.length,
                                 separatorBuilder: (_, __) =>
-                                    const SizedBox(height: 10),
+                                    const SizedBox(height: 6),
                                 itemBuilder: (context, index) =>
                                     _buildLanguageTile(
                                       theme,
@@ -158,12 +161,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                               );
                             }
                             return GridView.builder(
-                              padding: const EdgeInsets.fromLTRB(
-                                16,
-                                8,
-                                16,
-                                16,
-                              ),
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 2,
@@ -239,7 +237,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       child: NakshaScaleTap(
         child: Card(
           color: isSelected
-              ? theme.colorScheme.surfaceContainerLow
+              ? theme.colorScheme.primaryContainer
               : theme.colorScheme.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(NakshaTheme.cardRadius),
@@ -257,6 +255,19 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               child: Row(
                 children: [
+                  ExcludeSemantics(
+                    child: SizedBox(
+                      width: 45,
+                      child: Text(
+                        lang.code.toUpperCase(),
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          fontWeight: FontWeight.w700,
+                          letterSpacing: 1.1,
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                  ),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -350,6 +361,25 @@ class _HowItWorksView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(
+                            NakshaTheme.cardRadius,
+                          ),
+                          child: Image.asset(
+                            'assets/images/meenakshi.jpg',
+                            height: 144,
+                            fit: BoxFit.cover,
+                            semanticLabel: 'Meenakshi Amman Temple, Madurai',
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          'Madurai · எஸ்ஸார் · CC BY 3.0',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(height: 16),
                         NakshaEntrance(
                           child: _IntroCard(
                             icon: Icons.qr_code_scanner,

@@ -37,10 +37,13 @@ class PacksTab extends ConsumerWidget {
     switch (outcome) {
       case Success():
         final doneMessage = strings.get('download_done', {'site': siteName});
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(doneMessage)));
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(doneMessage)));
         unawaited(
-          ref.read(ttsServiceProvider).speak(
+          ref
+              .read(ttsServiceProvider)
+              .speak(
                 doneMessage,
                 languageCode: lang,
                 speed: ref.read(voiceSpeedProvider),
@@ -135,80 +138,88 @@ class PacksTab extends ConsumerWidget {
       onRefresh: notifier.refreshCatalogue,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final horizontalPad = math.max(16.0, (constraints.maxWidth - 720) / 2);
+          final horizontalPad = math.max(
+            16.0,
+            (constraints.maxWidth - 720) / 2,
+          );
           return ListView(
             padding: EdgeInsets.fromLTRB(horizontalPad, 16, horizontalPad, 24),
             children: [
-          Card(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  ListTile(
-                    leading: Icon(
-                      Icons.storage_outlined,
-                      color: theme.colorScheme.primary,
-                    ),
-                    title: Text(
-                      strings.get('packs_storage_total', {
-                        'mb': packState.totalStorageMB.toStringAsFixed(1),
-                      }),
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    trailing: packState.isRefreshingCatalogue
-                        ? const SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(strokeWidth: 2),
-                          )
-                        : IconButton(
-                            icon: const Icon(Icons.refresh),
-                            tooltip: strings.get('packs_refresh'),
-                            onPressed: notifier.refreshCatalogue,
+              Card(
+                color: theme.colorScheme.surfaceContainerLow,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      ListTile(
+                        leading: Icon(
+                          Icons.storage_outlined,
+                          color: theme.colorScheme.primary,
+                        ),
+                        title: Text(
+                          strings.get('packs_storage_total', {
+                            'mb': packState.totalStorageMB.toStringAsFixed(1),
+                          }),
+                          style: theme.textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
                           ),
+                        ),
+                        trailing: packState.isRefreshingCatalogue
+                            ? const SizedBox(
+                                width: 24,
+                                height: 24,
+                                child: CircularProgressIndicator(
+                                  strokeWidth: 2,
+                                ),
+                              )
+                            : IconButton(
+                                icon: const Icon(Icons.refresh),
+                                tooltip: strings.get('packs_refresh'),
+                                onPressed: notifier.refreshCatalogue,
+                              ),
+                      ),
+                      const Divider(height: 1),
+                      SwitchListTile(
+                        secondary: const Icon(Icons.wifi),
+                        title: Text(strings.get('packs_wifi_only')),
+                        value: packState.wifiOnly,
+                        onChanged: notifier.setWifiOnly,
+                      ),
+                    ],
                   ),
-                  const Divider(height: 1),
-                  SwitchListTile(
-                    secondary: const Icon(Icons.wifi),
-                    title: Text(strings.get('packs_wifi_only')),
-                    value: packState.wifiOnly,
-                    onChanged: notifier.setWifiOnly,
-                  ),
-                ],
-              ),
-            ),
-          ),
-          const SizedBox(height: 12),
-          if (packState.items.isEmpty)
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(20),
-                child: Text(
-                  strings.get('home_empty_sites'),
-                  textAlign: TextAlign.center,
                 ),
               ),
-            )
-          else
-            for (final item in packState.items) ...[
-              _PackCard(
-                item: item,
-                strings: strings,
-                lang: lang,
-                progress: packState.downloadProgress[item.pack.siteId],
-                onDownload: () => _startDownload(context, ref, item, strings, lang),
-                onCancel: () => notifier.cancelDownload(item.pack.siteId),
-                onDelete: () => _confirmDelete(context, ref, item, strings, lang),
-                onOpenSite: (item.site?.installed == true)
-                    ? () => context.push('/site/${item.pack.siteId}')
-                    : null,
-              ),
               const SizedBox(height: 12),
+              if (packState.items.isEmpty)
+                Card(
+                  child: Padding(
+                    padding: const EdgeInsets.all(20),
+                    child: Text(
+                      strings.get('home_empty_sites'),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
+                )
+              else
+                for (final item in packState.items) ...[
+                  _PackCard(
+                    item: item,
+                    strings: strings,
+                    lang: lang,
+                    progress: packState.downloadProgress[item.pack.siteId],
+                    onDownload: () =>
+                        _startDownload(context, ref, item, strings, lang),
+                    onCancel: () => notifier.cancelDownload(item.pack.siteId),
+                    onDelete: () =>
+                        _confirmDelete(context, ref, item, strings, lang),
+                    onOpenSite: (item.site?.installed == true)
+                        ? () => context.push('/site/${item.pack.siteId}')
+                        : null,
+                  ),
+                  const SizedBox(height: 12),
+                ],
             ],
-        ],
           );
         },
       ),
@@ -247,35 +258,36 @@ class _PackCard extends StatelessWidget {
         ? '${site.city}, ${site.state}'
         : '';
     final isDownloading = progress != null;
-    final canDelete = item.diskBytes > 0 ||
+    final canDelete =
+        item.diskBytes > 0 ||
         pack.status == PackStatus.downloaded ||
         pack.status == PackStatus.updateAvailable;
 
     final (statusLabel, badgeBg, badgeFg) = switch (pack.status) {
       PackStatus.bundled => (
-          strings.get('packs_status_bundled'),
-          theme.colorScheme.primaryContainer,
-          theme.colorScheme.onPrimaryContainer,
-        ),
+        strings.get('packs_status_bundled'),
+        theme.colorScheme.primaryContainer,
+        theme.colorScheme.onPrimaryContainer,
+      ),
       PackStatus.downloaded => (
-          strings.get('packs_status_downloaded'),
-          theme.brightness == Brightness.dark
-              ? const Color(0xFF1A3323)
-              : const Color(0xFFE3EDE6),
-          theme.brightness == Brightness.dark
-              ? const Color(0xFFA7CBB3)
-              : const Color(0xFF1D4F31),
-        ),
+        strings.get('packs_status_downloaded'),
+        theme.brightness == Brightness.dark
+            ? const Color(0xFF1A3323)
+            : const Color(0xFFE3EDE6),
+        theme.brightness == Brightness.dark
+            ? const Color(0xFFA7CBB3)
+            : const Color(0xFF1D4F31),
+      ),
       PackStatus.updateAvailable => (
-          strings.get('packs_status_update'),
-          theme.colorScheme.secondaryContainer,
-          theme.colorScheme.onSecondaryContainer,
-        ),
+        strings.get('packs_status_update'),
+        theme.colorScheme.secondaryContainer,
+        theme.colorScheme.onSecondaryContainer,
+      ),
       PackStatus.notDownloaded => (
-          strings.get('packs_status_not_downloaded'),
-          theme.colorScheme.surfaceContainerHighest,
-          theme.colorScheme.onSurfaceVariant,
-        ),
+        strings.get('packs_status_not_downloaded'),
+        theme.colorScheme.surfaceContainerHighest,
+        theme.colorScheme.onSurfaceVariant,
+      ),
     };
 
     return Card(
@@ -287,21 +299,41 @@ class _PackCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                title,
-                style: theme.textTheme.titleMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (location.isNotEmpty) ...[
-                const SizedBox(height: 2),
-                Text(
-                  location,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+              Row(
+                children: [
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(
+                        NakshaTheme.cardRadius,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Icon(
+                        Icons.map_outlined,
+                        color: theme.colorScheme.onPrimaryContainer,
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                  const SizedBox(width: 14),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(title, style: theme.textTheme.titleLarge),
+                        if (location.isNotEmpty)
+                          Text(
+                            location,
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
               const SizedBox(height: 10),
               Wrap(
                 spacing: 8,
@@ -331,12 +363,14 @@ class _PackCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
                   ),
-                  for (final code in pack.languages)
-                    Chip(
-                      label: Text(code.toUpperCase()),
-                      visualDensity: VisualDensity.compact,
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  Text(
+                    pack.languages
+                        .map((code) => code.toUpperCase())
+                        .join(' · '),
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
                     ),
+                  ),
                 ],
               ),
               const SizedBox(height: 12),

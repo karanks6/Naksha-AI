@@ -205,47 +205,61 @@ class PlaceDetailScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Stack(
-                            children: [
-                              SiteImage(
-                                path: imageFile,
-                                fallbackQuery: poi.nameFor('en').isNotEmpty
-                                    ? poi.nameFor('en')
-                                    : site.nameFor('en'),
-                                height: 224,
-                                width: double.infinity,
-                                borderRadius: BorderRadius.circular(
-                                  NakshaTheme.cardRadius,
-                                ),
-                              ),
-                              Positioned(
-                                left: 12,
-                                bottom: 12,
-                                child: Container(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 10,
-                                    vertical: 5,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: theme.colorScheme.surface.withValues(
-                                      alpha: 0.92,
-                                    ),
-                                    borderRadius: BorderRadius.circular(20),
-                                    border: Border.all(
-                                      color: theme.colorScheme.outlineVariant,
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(
+                              NakshaTheme.cardRadius,
+                            ),
+                            child: ColoredBox(
+                              color: theme.colorScheme.primaryContainer,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  AspectRatio(
+                                    aspectRatio: 1.95,
+                                    child: SiteImage(
+                                      path: imageFile,
+                                      fallbackQuery:
+                                          poi.nameFor('en').isNotEmpty
+                                          ? poi.nameFor('en')
+                                          : site.nameFor('en'),
                                     ),
                                   ),
-                                  child: Text(
-                                    '${poi.order} / ${site.pois.length} · ${site.city}',
-                                    style: theme.textTheme.labelMedium
-                                        ?.copyWith(
-                                          color: theme.colorScheme.primary,
-                                          fontWeight: FontWeight.w700,
+                                  Padding(
+                                    padding: const EdgeInsets.fromLTRB(
+                                      18,
+                                      14,
+                                      18,
+                                      16,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${poi.order} / ${site.pois.length} · ${site.nameFor(lang)}',
+                                          style: theme.textTheme.labelMedium
+                                              ?.copyWith(
+                                                color: theme
+                                                    .colorScheme
+                                                    .onPrimaryContainer,
+                                              ),
                                         ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          poi.nameFor(lang),
+                                          style: theme.textTheme.headlineMedium
+                                              ?.copyWith(
+                                                color: theme
+                                                    .colorScheme
+                                                    .onPrimaryContainer,
+                                              ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
+                                ],
                               ),
-                            ],
+                            ),
                           ),
                           if (imageAttribution.isNotEmpty) ...[
                             const SizedBox(height: 6),
@@ -260,19 +274,6 @@ class PlaceDetailScreen extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 14),
-
-                    Text(
-                      '${poi.order} / ${site.pois.length} · ${site.nameFor(lang)}',
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: theme.colorScheme.primary,
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      poi.nameFor(lang),
-                      style: theme.textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 10),
 
                     if (poi.shortFactFor(lang).isNotEmpty)
                       Container(

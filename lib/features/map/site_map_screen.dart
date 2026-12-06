@@ -858,11 +858,12 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                             final isSelected = _selectedPoi?.id == poi.id;
                             final distM = _displayedDistances[poi.id];
 
-                            final pinColor = isVisited
-                                ? NakshaTheme.visitedGreen
-                                : (isSuggested
-                                      ? NakshaTheme.terracottaAccent
-                                      : NakshaTheme.primaryTeal);
+                            final scheme = Theme.of(context).colorScheme;
+                            final (pinColor, pinInk) = isVisited
+                                ? (scheme.tertiary, scheme.onTertiary)
+                                : isSuggested
+                                ? (scheme.secondary, scheme.onSecondary)
+                                : (scheme.primary, scheme.onPrimary);
 
                             final semanticLabel = distM != null
                                 ? s.get(
@@ -892,6 +893,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                               child: _PoiPinWidget(
                                 order: poi.order,
                                 color: pinColor,
+                                ink: pinInk,
                                 isVisited: isVisited,
                                 isSuggested: isSuggested,
                                 isSelected: isSelected,
@@ -1132,6 +1134,16 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                             : NakshaMotion.fast,
                         switchInCurve: NakshaMotion.emphasized,
                         switchOutCurve: Curves.easeInCubic,
+                        transitionBuilder: (child, animation) => FadeTransition(
+                          opacity: animation,
+                          child: SlideTransition(
+                            position: Tween<Offset>(
+                              begin: const Offset(0, 0.06),
+                              end: Offset.zero,
+                            ).animate(animation),
+                            child: child,
+                          ),
+                        ),
                         child: _selectedPoi != null
                             ? _PeekPoiSheet(
                                 key: ValueKey(_selectedPoi!.id),
@@ -1141,8 +1153,7 @@ class _SiteMapScreenState extends ConsumerState<SiteMapScreen>
                                 lang: lang,
                                 distanceM:
                                     _displayedDistances[_selectedPoi!.id],
-                                visited:
-                                    visitedIds.contains(_selectedPoi!.id),
+                                visited: visitedIds.contains(_selectedPoi!.id),
                                 strings: s,
                                 onClose: () =>
                                     setState(() => _selectedPoi = null),
@@ -1264,9 +1275,12 @@ class _MapControlPillButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return Material(
-      elevation: 3,
+      elevation: 2,
       color: theme.colorScheme.surface,
-      borderRadius: BorderRadius.circular(24),
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: theme.colorScheme.outline),
+        borderRadius: BorderRadius.circular(NakshaTheme.cardRadius),
+      ),
       child: InkWell(
         onTap: onPressed,
         borderRadius: BorderRadius.circular(24),
@@ -1307,6 +1321,7 @@ class _PoiPinWidget extends StatelessWidget {
   const _PoiPinWidget({
     required this.order,
     required this.color,
+    required this.ink,
     required this.isVisited,
     required this.isSuggested,
     required this.isSelected,
@@ -1318,6 +1333,7 @@ class _PoiPinWidget extends StatelessWidget {
 
   final int order;
   final Color color;
+  final Color ink;
   final bool isVisited;
   final bool isSuggested;
   final bool isSelected;
@@ -1394,8 +1410,8 @@ class _PoiPinWidget extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Text(
                       '$order',
-                      style: const TextStyle(
-                        color: Colors.white,
+                      style: TextStyle(
+                        color: ink,
                         fontWeight: FontWeight.w800,
                         fontSize: 15,
                       ),
@@ -1416,11 +1432,7 @@ class _PoiPinWidget extends StatelessWidget {
                         color: color,
                         border: Border.all(color: Colors.white, width: 1.5),
                       ),
-                      child: const Icon(
-                        Icons.check,
-                        size: 11,
-                        color: Colors.white,
-                      ),
+                      child: Icon(Icons.check, size: 11, color: ink),
                     ),
                   ),
                 ),
@@ -1464,8 +1476,9 @@ class _PeekPoiSheet extends StatelessWidget {
     final thumbPath = poi.images.isNotEmpty
         ? poi.images.first.file
         : fallbackPhotoUrl;
-    final queryHint =
-        poi.nameFor('en').isNotEmpty ? poi.nameFor('en') : fallbackSiteName;
+    final queryHint = poi.nameFor('en').isNotEmpty
+        ? poi.nameFor('en')
+        : fallbackSiteName;
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
       child: Material(
@@ -1487,8 +1500,8 @@ class _PeekPoiSheet extends StatelessWidget {
                       SiteImage(
                         path: thumbPath,
                         fallbackQuery: queryHint,
-                        width: 52,
-                        height: 52,
+                        width: 68,
+                        height: 68,
                         borderRadius: BorderRadius.circular(10),
                       ),
                       Positioned(
@@ -1500,18 +1513,17 @@ class _PeekPoiSheet extends StatelessWidget {
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             color: visited
-                                ? NakshaTheme.visitedGreen
+                                ? theme.colorScheme.tertiary
                                 : theme.colorScheme.primary,
-                            border: Border.all(
-                              color: Colors.white,
-                              width: 1.5,
-                            ),
+                            border: Border.all(color: Colors.white, width: 1.5),
                           ),
                           child: Center(
                             child: Text(
                               '${poi.order}',
-                              style: const TextStyle(
-                                color: Colors.white,
+                              style: TextStyle(
+                                color: visited
+                                    ? theme.colorScheme.onTertiary
+                                    : theme.colorScheme.onPrimary,
                                 fontSize: 11,
                                 fontWeight: FontWeight.w800,
                               ),
@@ -1528,9 +1540,7 @@ class _PeekPoiSheet extends StatelessWidget {
                       children: [
                         Text(
                           poi.nameFor(lang),
-                          style: theme.textTheme.titleMedium?.copyWith(
-                            fontWeight: FontWeight.w700,
-                          ),
+                          style: theme.textTheme.titleLarge,
                         ),
                         if (distanceM != null)
                           Text(

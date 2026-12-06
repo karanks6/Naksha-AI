@@ -35,6 +35,7 @@ class SettingsScreen extends ConsumerWidget {
         appBar: AppBar(
           title: Text(strings.get('route_settings_title')),
           bottom: TabBar(
+            indicatorSize: TabBarIndicatorSize.tab,
             tabs: [
               Tab(
                 icon: const Icon(Icons.download_for_offline_outlined),
@@ -240,281 +241,290 @@ class _AppSettingsTab extends ConsumerWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(horizontalPad, 16, horizontalPad, 28),
           children: [
-        _SettingsSectionLabel(strings.get('settings_section_display')),
-        const SizedBox(height: 8),
-        Card(
-          child: Column(
-            children: [
-              ListTile(
-                leading: const Icon(Icons.translate),
-                title: Text(strings.get('settings_language')),
-                subtitle: Text(
-                  '${currentLang.nativeName} (${currentLang.englishName})',
-                ),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => showQuickLanguagePicker(context),
-              ),
-              const Divider(height: 1),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      strings.get('settings_theme_mode'),
-                      style: theme.textTheme.titleSmall,
+            _SettingsSectionLabel(strings.get('settings_section_display')),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.translate),
+                    title: Text(strings.get('settings_language')),
+                    subtitle: Text(
+                      '${currentLang.nativeName} (${currentLang.englishName})',
                     ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: themeModeOptions
-                          .map((option) {
-                            return ChoiceChip(
-                              label: Text(option.$2),
-                              selected: display.themeMode == option.$1,
-                              onSelected: (_) {
-                                ref
-                                    .read(displaySettingsProvider.notifier)
-                                    .setThemeMode(option.$1);
-                                unawaited(
-                                  _persistSetting(
-                                    ref,
-                                    'theme_mode',
-                                    option.$1.name,
-                                  ),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => showQuickLanguagePicker(context),
+                  ),
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          strings.get('settings_theme_mode'),
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: themeModeOptions
+                              .map((option) {
+                                return ChoiceChip(
+                                  label: Text(option.$2),
+                                  selected: display.themeMode == option.$1,
+                                  onSelected: (_) {
+                                    ref
+                                        .read(displaySettingsProvider.notifier)
+                                        .setThemeMode(option.$1);
+                                    unawaited(
+                                      _persistSetting(
+                                        ref,
+                                        'theme_mode',
+                                        option.$1.name,
+                                      ),
+                                    );
+                                  },
                                 );
-                              },
-                            );
-                          })
-                          .toList(growable: false),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      strings.get('settings_voice_speed'),
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: _speedOptions
-                          .map((option) {
-                            final selected = (voiceSpeed - option).abs() < 0.05;
-                            final label = option == 1.0
-                                ? '1.0x'
-                                : option == 0.75
-                                ? '0.75x'
-                                : '1.25x';
-                            return ChoiceChip(
-                              label: Text(label),
-                              selected: selected,
-                              onSelected: (_) {
-                                ref
-                                    .read(voiceSpeedProvider.notifier)
-                                    .setSpeed(option);
-                                unawaited(
-                                  _persistSetting(
-                                    ref,
-                                    'voice_speed',
-                                    option.toString(),
-                                  ),
-                                );
-                              },
-                            );
-                          })
-                          .toList(growable: false),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      strings.get('settings_text_size'),
-                      style: theme.textTheme.titleSmall,
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 6,
-                      children: textScaleOptions
-                          .map((option) {
-                            final selected =
-                                (display.textScale - option.$1).abs() < 0.08;
-                            return ChoiceChip(
-                              label: Text(option.$2),
-                              selected: selected,
-                              onSelected: (_) {
-                                ref
-                                    .read(displaySettingsProvider.notifier)
-                                    .setTextScale(option.$1);
-                                unawaited(
-                                  _persistSetting(
-                                    ref,
-                                    'text_scale',
-                                    option.$1.toString(),
-                                  ),
-                                );
-                              },
-                            );
-                          })
-                          .toList(growable: false),
-                    ),
-                  ],
-                ),
-              ),
-              const Divider(height: 1),
-              SwitchListTile(
-                secondary: const Icon(Icons.contrast),
-                title: Text(strings.get('settings_high_contrast')),
-                value: display.highContrast,
-                onChanged: (val) {
-                  ref
-                      .read(displaySettingsProvider.notifier)
-                      .setHighContrast(val);
-                  unawaited(
-                    _persistSetting(ref, 'high_contrast', val.toString()),
-                  );
-                },
-              ),
-              const Divider(height: 1),
-              SwitchListTile(
-                secondary: const Icon(Icons.animation_outlined),
-                title: Text(strings.get('settings_reduced_motion')),
-                value: display.reducedMotion,
-                onChanged: (val) {
-                  ref
-                      .read(displaySettingsProvider.notifier)
-                      .setReducedMotion(val);
-                  unawaited(
-                    _persistSetting(ref, 'reduced_motion', val.toString()),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        _SettingsSectionLabel(strings.get('settings_section_guide')),
-        const SizedBox(height: 8),
-        Card(
-          child: Column(
-            children: [
-              SwitchListTile(
-                secondary: const Icon(Icons.spatial_audio_off_outlined),
-                title: Text(strings.get('settings_auto_narration')),
-                value: tourPrefs.autoNarration,
-                onChanged: (val) {
-                  ref
-                      .read(tourPreferencesProvider.notifier)
-                      .setAutoNarration(val);
-                  unawaited(
-                    _persistSetting(ref, 'auto_narration', val.toString()),
-                  );
-                },
-              ),
-              const Divider(height: 1),
-              SwitchListTile(
-                secondary: const Icon(Icons.vibration),
-                title: Text(strings.get('settings_vibration')),
-                value: tourPrefs.vibration,
-                onChanged: (val) {
-                  ref.read(tourPreferencesProvider.notifier).setVibration(val);
-                  unawaited(
-                    _persistSetting(ref, 'vibration_enabled', val.toString()),
-                  );
-                },
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(height: 18),
-        _SettingsSectionLabel(strings.get('settings_ai_section')),
-        const SizedBox(height: 8),
-        const _GeminiSettingsCard(),
-        const SizedBox(height: 18),
-        _SettingsSectionLabel(strings.get('settings_section_about')),
-        const SizedBox(height: 8),
-        Card(
-          color: theme.colorScheme.surfaceContainerLow,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Icon(
-                  Icons.verified_user_outlined,
-                  color: theme.colorScheme.primary,
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Text(
-                    strings.get('settings_privacy_note'),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      fontWeight: FontWeight.w600,
+                              })
+                              .toList(growable: false),
+                        ),
+                      ],
                     ),
                   ),
-                ),
-              ],
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          strings.get('settings_text_size'),
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: textScaleOptions
+                              .map((option) {
+                                final selected =
+                                    (display.textScale - option.$1).abs() <
+                                    0.08;
+                                return ChoiceChip(
+                                  label: Text(option.$2),
+                                  selected: selected,
+                                  onSelected: (_) {
+                                    ref
+                                        .read(displaySettingsProvider.notifier)
+                                        .setTextScale(option.$1);
+                                    unawaited(
+                                      _persistSetting(
+                                        ref,
+                                        'text_scale',
+                                        option.$1.toString(),
+                                      ),
+                                    );
+                                  },
+                                );
+                              })
+                              .toList(growable: false),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.contrast),
+                    title: Text(strings.get('settings_high_contrast')),
+                    value: display.highContrast,
+                    onChanged: (val) {
+                      ref
+                          .read(displaySettingsProvider.notifier)
+                          .setHighContrast(val);
+                      unawaited(
+                        _persistSetting(ref, 'high_contrast', val.toString()),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.animation_outlined),
+                    title: Text(strings.get('settings_reduced_motion')),
+                    value: display.reducedMotion,
+                    onChanged: (val) {
+                      ref
+                          .read(displaySettingsProvider.notifier)
+                          .setReducedMotion(val);
+                      unawaited(
+                        _persistSetting(ref, 'reduced_motion', val.toString()),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        Card(
-          child: Column(
-            children: [
-              ListTile(
-                leading: const Icon(Icons.question_answer_outlined),
-                title: Text(strings.get('settings_qa_misses')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _showQaMissesDialog(context, ref, strings),
+            const SizedBox(height: 18),
+            _SettingsSectionLabel(strings.get('settings_section_guide')),
+            const SizedBox(height: 8),
+            Card(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          strings.get('settings_voice_speed'),
+                          style: theme.textTheme.titleSmall,
+                        ),
+                        const SizedBox(height: 8),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 6,
+                          children: _speedOptions
+                              .map((option) {
+                                final selected =
+                                    (voiceSpeed - option).abs() < 0.05;
+                                final label = option == 1.0
+                                    ? '1.0x'
+                                    : option == 0.75
+                                    ? '0.75x'
+                                    : '1.25x';
+                                return ChoiceChip(
+                                  label: Text(label),
+                                  selected: selected,
+                                  onSelected: (_) {
+                                    ref
+                                        .read(voiceSpeedProvider.notifier)
+                                        .setSpeed(option);
+                                    unawaited(
+                                      _persistSetting(
+                                        ref,
+                                        'voice_speed',
+                                        option.toString(),
+                                      ),
+                                    );
+                                  },
+                                );
+                              })
+                              .toList(growable: false),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.spatial_audio_off_outlined),
+                    title: Text(strings.get('settings_auto_narration')),
+                    value: tourPrefs.autoNarration,
+                    onChanged: (val) {
+                      ref
+                          .read(tourPreferencesProvider.notifier)
+                          .setAutoNarration(val);
+                      unawaited(
+                        _persistSetting(ref, 'auto_narration', val.toString()),
+                      );
+                    },
+                  ),
+                  const Divider(height: 1),
+                  SwitchListTile(
+                    secondary: const Icon(Icons.vibration),
+                    title: Text(strings.get('settings_vibration')),
+                    value: tourPrefs.vibration,
+                    onChanged: (val) {
+                      ref
+                          .read(tourPreferencesProvider.notifier)
+                          .setVibration(val);
+                      unawaited(
+                        _persistSetting(
+                          ref,
+                          'vibration_enabled',
+                          val.toString(),
+                        ),
+                      );
+                    },
+                  ),
+                ],
               ),
-              const Divider(height: 1),
-              ListTile(
-                leading: const Icon(Icons.qr_code_2),
-                title: Text(strings.get('settings_site_qr_demo')),
-                trailing: const Icon(Icons.chevron_right),
-                onTap: () => _showDemoQrDialog(context, ref, strings, langCode),
-              ),
-              const Divider(height: 1),
-              Padding(
+            ),
+            const SizedBox(height: 18),
+            _SettingsSectionLabel(strings.get('settings_ai_section')),
+            const SizedBox(height: 8),
+            const _GeminiSettingsCard(),
+            const SizedBox(height: 18),
+            _SettingsSectionLabel(strings.get('settings_section_about')),
+            const SizedBox(height: 8),
+            Card(
+              color: theme.colorScheme.surfaceContainerLow,
+              child: Padding(
                 padding: const EdgeInsets.all(16),
-                child: Column(
+                child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      strings.get('settings_credits'),
-                      style: theme.textTheme.bodyMedium,
+                    Icon(
+                      Icons.verified_user_outlined,
+                      color: theme.colorScheme.primary,
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      strings.get('settings_version', {
-                        'version': AppConstants.appVersion,
-                      }),
-                      style: theme.textTheme.labelMedium?.copyWith(
-                        color: theme.colorScheme.onSurfaceVariant,
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        strings.get('settings_privacy_note'),
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                     ),
                   ],
                 ),
               ),
-            ],
-          ),
-        ),
-      ],
+            ),
+            const SizedBox(height: 12),
+            Card(
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.question_answer_outlined),
+                    title: Text(strings.get('settings_qa_misses')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => _showQaMissesDialog(context, ref, strings),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.qr_code_2),
+                    title: Text(strings.get('settings_site_qr_demo')),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () =>
+                        _showDemoQrDialog(context, ref, strings, langCode),
+                  ),
+                  const Divider(height: 1),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          strings.get('settings_credits'),
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 8),
+                        Text(
+                          strings.get('settings_version', {
+                            'version': AppConstants.appVersion,
+                          }),
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
         );
       },
     );
@@ -864,15 +874,14 @@ class _SettingsSectionLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Padding(
-      padding: const EdgeInsets.only(left: 4),
-      child: Text(
-        title.toUpperCase(),
-        style: theme.textTheme.labelSmall?.copyWith(
-          color: theme.colorScheme.primary,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.9,
-        ),
+    return Semantics(
+      header: true,
+      child: Row(
+        children: [
+          Flexible(child: Text(title, style: theme.textTheme.headlineSmall)),
+          const SizedBox(width: 12),
+          const Expanded(child: Divider()),
+        ],
       ),
     );
   }

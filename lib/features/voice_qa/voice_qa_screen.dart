@@ -592,465 +592,502 @@ class _VoiceQaScreenState extends ConsumerState<VoiceQaScreen>
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  if (contextSubtitle.isNotEmpty) ...[
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 12,
-                        vertical: 8,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerLow,
-                        borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                      ),
-                      child: Row(
-                        children: [
-                          Icon(
-                            Icons.place_outlined,
-                            size: 18,
-                            color: theme.colorScheme.primary,
+                      if (contextSubtitle.isNotEmpty) ...[
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
                           ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: Text(
-                              contextSubtitle,
-                              style: theme.textTheme.labelLarge?.copyWith(
-                                color: theme.colorScheme.onSurface,
-                              ),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerLow,
+                            borderRadius: BorderRadius.circular(10),
+                            border: Border.all(
+                              color: theme.colorScheme.outlineVariant,
                             ),
                           ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                  ],
-                  Text(
-                    strings.get('qa_prompt_title'),
-                    style: theme.textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: chips
-                        .map((label) {
-                          return ActionChip(
-                            avatar: const Icon(Icons.help_outline, size: 18),
-                            label: Text(label),
-                            onPressed: () => _submitQuestion(
-                              label,
-                              site: site,
-                              activePoi: activePoi,
-                            ),
-                          );
-                        })
-                        .toList(growable: false),
-                  ),
-                  const SizedBox(height: 20),
-                  Center(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          width: 96,
-                          height: 96,
-                          child: Stack(
-                            alignment: Alignment.center,
+                          child: Row(
                             children: [
-                              if (_isListening && !reduceMotion)
-                                AnimatedBuilder(
-                                  animation: _micPulseController,
-                                  builder: (context, _) {
-                                    final t = _micPulseController.value;
-                                    final innerScale = 0.92 + (t * 0.24);
-                                    final outerScale = 1.0 + (t * 0.42);
-                                    return Stack(
-                                      alignment: Alignment.center,
-                                      children: [
-                                        Transform.scale(
-                                          scale: outerScale,
-                                          child: Container(
-                                            width: 88,
-                                            height: 88,
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: theme.colorScheme.secondary
-                                                  .withValues(
-                                                    alpha:
-                                                        (1.0 - t) * 0.14 + 0.03,
-                                                  ),
-                                            ),
-                                          ),
-                                        ),
-                                        Transform.scale(
-                                          scale: innerScale,
-                                          child: Container(
-                                            width: 84,
-                                            height: 84,
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color: theme.colorScheme.secondary
-                                                  .withValues(alpha: 0.22),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    );
-                                  },
-                                ),
-                              SizedBox(
-                                width: 72,
-                                height: 72,
-                                child: Semantics(
-                                  button: true,
-                                  label: _isListening
-                                      ? strings.get('qa_tap_to_stop')
-                                      : strings.get('qa_hold_to_talk'),
-                                  child: RawGestureDetector(
-                                    gestures: <Type, GestureRecognizerFactory>{
-                                      TapGestureRecognizer:
-                                          GestureRecognizerFactoryWithHandlers<
-                                            TapGestureRecognizer
-                                          >(TapGestureRecognizer.new, (
-                                            instance,
-                                          ) {
-                                            instance.onTap = () => _toggleMic(
-                                              site: site,
-                                              activePoi: activePoi,
-                                            );
-                                          }),
-                                      LongPressGestureRecognizer:
-                                          GestureRecognizerFactoryWithHandlers<
-                                            LongPressGestureRecognizer
-                                          >(
-                                            () => LongPressGestureRecognizer(
-                                              duration: const Duration(
-                                                milliseconds: 180,
-                                              ),
-                                            ),
-                                            (instance) {
-                                              instance.onLongPressStart = (_) {
-                                                _holdActive = true;
-                                                unawaited(
-                                                  HapticFeedback.mediumImpact(),
-                                                );
-                                                if (!_isListening) {
-                                                  unawaited(
-                                                    _beginListening(
-                                                      site: site,
-                                                      activePoi: activePoi,
-                                                      holdMode: true,
-                                                    ),
-                                                  );
-                                                }
-                                              };
-                                              instance.onLongPressEnd = (_) {
-                                                _holdActive = false;
-                                                if (_isHoldRecording &&
-                                                    _isListening) {
-                                                  unawaited(
-                                                    HapticFeedback.lightImpact(),
-                                                  );
-                                                  unawaited(
-                                                    _finishListening(
-                                                      site: site,
-                                                      activePoi: activePoi,
-                                                    ),
-                                                  );
-                                                }
-                                              };
-                                              instance.onLongPressCancel = () {
-                                                _holdActive = false;
-                                                if (_isHoldRecording &&
-                                                    _isListening) {
-                                                  unawaited(
-                                                    _finishListening(
-                                                      site: site,
-                                                      activePoi: activePoi,
-                                                    ),
-                                                  );
-                                                }
-                                              };
-                                            },
-                                          ),
-                                    },
-                                    child: Material(
-                                      shape: const CircleBorder(),
-                                      elevation: _isListening ? 4 : 2,
-                                      color: _isListening
-                                          ? theme.colorScheme.secondary
-                                          : theme.colorScheme.primary,
-                                      child: InkWell(
-                                        customBorder: const CircleBorder(),
-                                        onTap: null,
-                                        child: Center(
-                                          child: Icon(
-                                            _isListening
-                                                ? Icons.stop
-                                                : Icons.mic,
-                                            size: 32,
-                                            color: _isListening
-                                                ? theme.colorScheme.onSecondary
-                                                : theme.colorScheme.onPrimary,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
+                              Icon(
+                                Icons.place_outlined,
+                                size: 18,
+                                color: theme.colorScheme.primary,
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  contextSubtitle,
+                                  style: theme.textTheme.labelLarge?.copyWith(
+                                    color: theme.colorScheme.onSurface,
                                   ),
                                 ),
                               ),
                             ],
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        Text(
-                          _isListening
-                              ? (_isHoldRecording
-                                    ? strings.get('qa_release_to_send')
-                                    : strings.get('qa_listening'))
-                              : strings.get('qa_hold_to_talk'),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            fontWeight: FontWeight.w600,
-                            color: _isListening
-                                ? theme.colorScheme.secondary
-                                : theme.colorScheme.onSurfaceVariant,
-                          ),
-                          textAlign: TextAlign.center,
-                        ),
-                        if (_liveTranscript.isNotEmpty) ...[
-                          const SizedBox(height: 8),
-                          Text(
-                            '"$_liveTranscript"',
-                            style: theme.textTheme.titleMedium,
-                            textAlign: TextAlign.center,
-                          ),
-                        ],
+                        const SizedBox(height: 16),
                       ],
-                    ),
-                  ),
-                  if (_micUnavailable) ...[
-                    const SizedBox(height: 14),
-                    Card(
-                      color: theme.colorScheme.surfaceContainerHighest,
-                      child: Padding(
-                        padding: const EdgeInsets.all(14),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              _micServiceDisabled
-                                  ? strings.get('qa_mic_service_unavailable')
-                                  : strings.get('qa_mic_unavailable'),
-                            ),
-                            const SizedBox(height: 8),
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                TextButton.icon(
-                                  onPressed: () => _beginListening(
-                                    site: site,
-                                    activePoi: activePoi,
-                                    holdMode: false,
-                                  ),
-                                  icon: const Icon(Icons.refresh, size: 18),
-                                  label: Text(strings.get('qa_speech_retry')),
-                                ),
-                                if (_micServiceDisabled)
-                                  TextButton.icon(
-                                    onPressed: () =>
-                                        unawaited(openAppSettings()),
-                                    icon: const Icon(
-                                      Icons.settings_outlined,
-                                      size: 18,
-                                    ),
-                                    label: Text(strings.get('tab_settings')),
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ],
-                  if (_isProcessingVoice) ...[
-                    const SizedBox(height: 14),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        const SizedBox(
-                          width: 16,
-                          height: 16,
-                          child: CircularProgressIndicator(strokeWidth: 2),
-                        ),
-                        const SizedBox(width: 10),
-                        Text(
-                          _processingLabel,
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                  if (_askedQuestion != null) ...[
-                    const SizedBox(height: 18),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: Container(
+                      Container(
                         padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 10,
+                          horizontal: 16,
+                          vertical: 16,
                         ),
                         decoration: BoxDecoration(
-                          color: theme.colorScheme.surfaceContainerLow,
-                          border: Border.all(
-                            color: theme.colorScheme.outlineVariant,
-                          ),
+                          color: theme.colorScheme.primaryContainer,
                           borderRadius: BorderRadius.circular(
                             NakshaTheme.cardRadius,
                           ),
                         ),
-                        child: Text(
-                          _askedQuestion!,
-                          style: theme.textTheme.bodyLarge?.copyWith(
-                            color: theme.colorScheme.onSurface,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                  AnimatedSwitcher(
-                    duration: reduceMotion ? Duration.zero : NakshaMotion.fast,
-                    switchInCurve: NakshaMotion.emphasized,
-                    child: _lastResult != null
-                        ? Padding(
-                            key: ValueKey('qa-ans:${_lastResult!.answerText}'),
-                            padding: const EdgeInsets.only(top: 12),
-                            child: Semantics(
-                              liveRegion: true,
-                              child: Card(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        _lastResult!.answerText,
-                                        style: theme.textTheme.bodyLarge
-                                            ?.copyWith(
-                                              fontSize: 18,
-                                              height: 1.45,
-                                            ),
-                                      ),
-                                      const SizedBox(height: 12),
-                                      Row(
-                                        children: [
-                                          if (_lastResult!.matched &&
-                                              _lastResult!
-                                                  .sourceAttribution
-                                                  .isNotEmpty)
-                                            Expanded(
-                                              child: Text(
-                                                strings.get(
-                                                  'qa_source_prefix',
-                                                  {
-                                                    'source': _lastResult!
-                                                        .sourceAttribution,
-                                                  },
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              width: 96,
+                              height: 96,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  if (_isListening && !reduceMotion)
+                                    AnimatedBuilder(
+                                      animation: _micPulseController,
+                                      builder: (context, _) {
+                                        final t = _micPulseController.value;
+                                        final innerScale = 0.92 + (t * 0.24);
+                                        final outerScale = 1.0 + (t * 0.42);
+                                        return Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Transform.scale(
+                                              scale: outerScale,
+                                              child: Container(
+                                                width: 88,
+                                                height: 88,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: theme
+                                                      .colorScheme
+                                                      .secondary
+                                                      .withValues(
+                                                        alpha:
+                                                            (1.0 - t) * 0.14 +
+                                                            0.03,
+                                                      ),
                                                 ),
-                                                style: theme
-                                                    .textTheme
-                                                    .labelMedium
-                                                    ?.copyWith(
-                                                      color: theme
-                                                          .colorScheme
-                                                          .onSurfaceVariant,
-                                                    ),
                                               ),
-                                            )
-                                          else
-                                            const Spacer(),
-                                          IconButton.outlined(
-                                            tooltip: strings.get(
-                                              'qa_replay_answer',
                                             ),
-                                            onPressed: () {
-                                              unawaited(
-                                                ref
-                                                    .read(ttsServiceProvider)
-                                                    .speak(
-                                                      _lastResult!.answerText,
-                                                      languageCode: lang,
-                                                      speed: ref.read(
-                                                        voiceSpeedProvider,
+                                            Transform.scale(
+                                              scale: innerScale,
+                                              child: Container(
+                                                width: 84,
+                                                height: 84,
+                                                decoration: BoxDecoration(
+                                                  shape: BoxShape.circle,
+                                                  color: theme
+                                                      .colorScheme
+                                                      .secondary
+                                                      .withValues(alpha: 0.22),
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        );
+                                      },
+                                    ),
+                                  SizedBox(
+                                    width: 72,
+                                    height: 72,
+                                    child: Semantics(
+                                      button: true,
+                                      label: _isListening
+                                          ? strings.get('qa_tap_to_stop')
+                                          : strings.get('qa_hold_to_talk'),
+                                      child: RawGestureDetector(
+                                        gestures: <Type, GestureRecognizerFactory>{
+                                          TapGestureRecognizer:
+                                              GestureRecognizerFactoryWithHandlers<
+                                                TapGestureRecognizer
+                                              >(TapGestureRecognizer.new, (
+                                                instance,
+                                              ) {
+                                                instance.onTap = () =>
+                                                    _toggleMic(
+                                                      site: site,
+                                                      activePoi: activePoi,
+                                                    );
+                                              }),
+                                          LongPressGestureRecognizer:
+                                              GestureRecognizerFactoryWithHandlers<
+                                                LongPressGestureRecognizer
+                                              >(
+                                                () =>
+                                                    LongPressGestureRecognizer(
+                                                      duration: const Duration(
+                                                        milliseconds: 180,
                                                       ),
                                                     ),
-                                              );
-                                            },
-                                            icon: const Icon(
-                                              Icons.volume_up_outlined,
+                                                (instance) {
+                                                  instance
+                                                      .onLongPressStart = (_) {
+                                                    _holdActive = true;
+                                                    unawaited(
+                                                      HapticFeedback.mediumImpact(),
+                                                    );
+                                                    if (!_isListening) {
+                                                      unawaited(
+                                                        _beginListening(
+                                                          site: site,
+                                                          activePoi: activePoi,
+                                                          holdMode: true,
+                                                        ),
+                                                      );
+                                                    }
+                                                  };
+                                                  instance
+                                                      .onLongPressEnd = (_) {
+                                                    _holdActive = false;
+                                                    if (_isHoldRecording &&
+                                                        _isListening) {
+                                                      unawaited(
+                                                        HapticFeedback.lightImpact(),
+                                                      );
+                                                      unawaited(
+                                                        _finishListening(
+                                                          site: site,
+                                                          activePoi: activePoi,
+                                                        ),
+                                                      );
+                                                    }
+                                                  };
+                                                  instance
+                                                      .onLongPressCancel = () {
+                                                    _holdActive = false;
+                                                    if (_isHoldRecording &&
+                                                        _isListening) {
+                                                      unawaited(
+                                                        _finishListening(
+                                                          site: site,
+                                                          activePoi: activePoi,
+                                                        ),
+                                                      );
+                                                    }
+                                                  };
+                                                },
+                                              ),
+                                        },
+                                        child: Material(
+                                          shape: const CircleBorder(),
+                                          elevation: _isListening ? 4 : 2,
+                                          color: _isListening
+                                              ? theme.colorScheme.secondary
+                                              : theme.colorScheme.primary,
+                                          child: InkWell(
+                                            customBorder: const CircleBorder(),
+                                            onTap: null,
+                                            child: Center(
+                                              child: Icon(
+                                                _isListening
+                                                    ? Icons.stop
+                                                    : Icons.mic,
+                                                size: 32,
+                                                color: _isListening
+                                                    ? theme
+                                                          .colorScheme
+                                                          .onSecondary
+                                                    : theme
+                                                          .colorScheme
+                                                          .onPrimary,
+                                              ),
                                             ),
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 8),
+                            Text(
+                              _isListening
+                                  ? (_isHoldRecording
+                                        ? strings.get('qa_release_to_send')
+                                        : strings.get('qa_listening'))
+                                  : strings.get('qa_hold_to_talk'),
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                fontWeight: FontWeight.w600,
+                                color: theme.colorScheme.onPrimaryContainer,
+                              ),
+                              textAlign: TextAlign.center,
+                            ),
+                            if (_liveTranscript.isNotEmpty) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                '"$_liveTranscript"',
+                                style: theme.textTheme.titleMedium,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 18),
+                      const Divider(),
+                      const SizedBox(height: 16),
+                      Text(
+                        strings.get('qa_prompt_title'),
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: chips
+                            .map((label) {
+                              return ActionChip(
+                                label: Text(label),
+                                onPressed: () => _submitQuestion(
+                                  label,
+                                  site: site,
+                                  activePoi: activePoi,
+                                ),
+                              );
+                            })
+                            .toList(growable: false),
+                      ),
+                      const SizedBox(height: 20),
+                      if (_micUnavailable) ...[
+                        const SizedBox(height: 14),
+                        Card(
+                          color: theme.colorScheme.surfaceContainerHighest,
+                          child: Padding(
+                            padding: const EdgeInsets.all(14),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  _micServiceDisabled
+                                      ? strings.get(
+                                          'qa_mic_service_unavailable',
+                                        )
+                                      : strings.get('qa_mic_unavailable'),
+                                ),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  children: [
+                                    TextButton.icon(
+                                      onPressed: () => _beginListening(
+                                        site: site,
+                                        activePoi: activePoi,
+                                        holdMode: false,
+                                      ),
+                                      icon: const Icon(Icons.refresh, size: 18),
+                                      label: Text(
+                                        strings.get('qa_speech_retry'),
+                                      ),
+                                    ),
+                                    if (_micServiceDisabled)
+                                      TextButton.icon(
+                                        onPressed: () =>
+                                            unawaited(openAppSettings()),
+                                        icon: const Icon(
+                                          Icons.settings_outlined,
+                                          size: 18,
+                                        ),
+                                        label: Text(
+                                          strings.get('tab_settings'),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                      if (_isProcessingVoice) ...[
+                        const SizedBox(height: 14),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            const SizedBox(
+                              width: 16,
+                              height: 16,
+                              child: CircularProgressIndicator(strokeWidth: 2),
+                            ),
+                            const SizedBox(width: 10),
+                            Text(
+                              _processingLabel,
+                              style: theme.textTheme.bodyMedium?.copyWith(
+                                color: theme.colorScheme.primary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                      if (_askedQuestion != null) ...[
+                        const SizedBox(height: 18),
+                        Align(
+                          alignment: Alignment.centerRight,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 14,
+                              vertical: 10,
+                            ),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.surfaceContainerLow,
+                              border: Border.all(
+                                color: theme.colorScheme.outlineVariant,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                NakshaTheme.cardRadius,
+                              ),
+                            ),
+                            child: Text(
+                              _askedQuestion!,
+                              style: theme.textTheme.bodyLarge?.copyWith(
+                                color: theme.colorScheme.onSurface,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                      AnimatedSwitcher(
+                        duration: reduceMotion
+                            ? Duration.zero
+                            : NakshaMotion.fast,
+                        switchInCurve: NakshaMotion.emphasized,
+                        child: _lastResult != null
+                            ? Padding(
+                                key: ValueKey(
+                                  'qa-ans:${_lastResult!.answerText}',
+                                ),
+                                padding: const EdgeInsets.only(top: 12),
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: Card(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(16),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            _lastResult!.answerText,
+                                            style: theme.textTheme.bodyLarge
+                                                ?.copyWith(
+                                                  fontSize: 18,
+                                                  height: 1.45,
+                                                ),
+                                          ),
+                                          const SizedBox(height: 12),
+                                          Row(
+                                            children: [
+                                              if (_lastResult!.matched &&
+                                                  _lastResult!
+                                                      .sourceAttribution
+                                                      .isNotEmpty)
+                                                Expanded(
+                                                  child: Text(
+                                                    strings.get(
+                                                      'qa_source_prefix',
+                                                      {
+                                                        'source': _lastResult!
+                                                            .sourceAttribution,
+                                                      },
+                                                    ),
+                                                    style: theme
+                                                        .textTheme
+                                                        .labelMedium
+                                                        ?.copyWith(
+                                                          color: theme
+                                                              .colorScheme
+                                                              .onSurfaceVariant,
+                                                        ),
+                                                  ),
+                                                )
+                                              else
+                                                const Spacer(),
+                                              IconButton.outlined(
+                                                tooltip: strings.get(
+                                                  'qa_replay_answer',
+                                                ),
+                                                onPressed: () {
+                                                  unawaited(
+                                                    ref
+                                                        .read(
+                                                          ttsServiceProvider,
+                                                        )
+                                                        .speak(
+                                                          _lastResult!
+                                                              .answerText,
+                                                          languageCode: lang,
+                                                          speed: ref.read(
+                                                            voiceSpeedProvider,
+                                                          ),
+                                                        ),
+                                                  );
+                                                },
+                                                icon: const Icon(
+                                                  Icons.volume_up_outlined,
+                                                ),
+                                              ),
+                                            ],
                                           ),
                                         ],
                                       ),
-                                    ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ),
-                          )
-                        : const SizedBox.shrink(),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
                   ),
-                ],
-              ),
-            ),
-          ),
-          Material(
-            elevation: 6,
-            color: theme.colorScheme.surface,
-            child: SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: TextField(
-                        controller: _textController,
-                        textInputAction: TextInputAction.send,
-                        onSubmitted: (val) => _submitQuestion(
-                          val,
-                          site: site,
-                          activePoi: activePoi,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: strings.get('qa_type_hint'),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    SizedBox(
-                      height: NakshaTheme.minTouchTarget,
-                      child: FilledButton(
-                        onPressed: () => _submitQuestion(
-                          _textController.text,
-                          site: site,
-                          activePoi: activePoi,
-                        ),
-                        child: Text(strings.get('qa_send')),
-                      ),
-                    ),
-                  ],
                 ),
               ),
-            ),
-          ),
+              Material(
+                elevation: 6,
+                color: theme.colorScheme.surface,
+                child: SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: TextField(
+                            controller: _textController,
+                            textInputAction: TextInputAction.send,
+                            onSubmitted: (val) => _submitQuestion(
+                              val,
+                              site: site,
+                              activePoi: activePoi,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: strings.get('qa_type_hint'),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        SizedBox(
+                          height: NakshaTheme.minTouchTarget,
+                          child: FilledButton(
+                            onPressed: () => _submitQuestion(
+                              _textController.text,
+                              site: site,
+                              activePoi: activePoi,
+                            ),
+                            child: Text(strings.get('qa_send')),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),

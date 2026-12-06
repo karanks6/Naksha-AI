@@ -375,11 +375,10 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
                               }
                             }
                           },
-                          errorBuilder: (_, __) => _CameraUnavailableFallback(
+                          errorBuilder: (_, __) => _PermissionOrFallbackView(
                             strings: strings,
-                            onDemoCodes: () =>
-                                _openDemoCodesSheet(strings, lang),
-                            onBackHome: () => context.go('/home'),
+                            permissionOutcome:
+                                PermissionOutcome.permanentlyDenied,
                           ),
                         ),
                         // Architectural corner-bracket viewfinder reticle
@@ -423,8 +422,6 @@ class _ScannerScreenState extends ConsumerState<ScannerScreen> {
                       permissionOutcome: _cameraStatus,
                       onRequestPermission: () =>
                           _requestCameraPermission(strings),
-                      onOpenDemoCodes: () => _openDemoCodesSheet(strings, lang),
-                      onBackHome: () => context.go('/home'),
                     ),
             ),
 
@@ -504,16 +501,12 @@ class _PermissionOrFallbackView extends StatelessWidget {
   const _PermissionOrFallbackView({
     required this.strings,
     required this.permissionOutcome,
-    required this.onRequestPermission,
-    required this.onOpenDemoCodes,
-    required this.onBackHome,
+    this.onRequestPermission,
   });
 
   final AppStrings strings;
   final PermissionOutcome? permissionOutcome;
-  final VoidCallback onRequestPermission;
-  final VoidCallback onOpenDemoCodes;
-  final VoidCallback onBackHome;
+  final VoidCallback? onRequestPermission;
 
   @override
   Widget build(BuildContext context) {
@@ -534,17 +527,17 @@ class _PermissionOrFallbackView extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Center(
-                      child: Container(
-                        width: 68,
-                        height: 68,
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.primaryContainer,
-                          borderRadius: BorderRadius.circular(18),
-                        ),
-                        child: Icon(
-                          Icons.qr_code_scanner,
-                          size: 34,
+                      child: CustomPaint(
+                        foregroundPainter: NakshaCornerReticle(
                           color: theme.colorScheme.primary,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(18),
+                          child: Icon(
+                            Icons.qr_code_2,
+                            size: 54,
+                            color: theme.colorScheme.primary,
+                          ),
                         ),
                       ),
                     ),
@@ -571,16 +564,6 @@ class _PermissionOrFallbackView extends StatelessWidget {
                       ),
                       const SizedBox(height: 10),
                     ],
-                    FilledButton.tonalIcon(
-                      onPressed: onOpenDemoCodes,
-                      icon: const Icon(Icons.qr_code_2),
-                      label: Text(strings.get('scanner_demo_codes')),
-                    ),
-                    const SizedBox(height: 10),
-                    OutlinedButton(
-                      onPressed: onBackHome,
-                      child: Text(strings.get('scanner_back_home')),
-                    ),
                   ],
                 ),
               ),
@@ -588,29 +571,6 @@ class _PermissionOrFallbackView extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _CameraUnavailableFallback extends StatelessWidget {
-  const _CameraUnavailableFallback({
-    required this.strings,
-    required this.onDemoCodes,
-    required this.onBackHome,
-  });
-
-  final AppStrings strings;
-  final VoidCallback onDemoCodes;
-  final VoidCallback onBackHome;
-
-  @override
-  Widget build(BuildContext context) {
-    return _PermissionOrFallbackView(
-      strings: strings,
-      permissionOutcome: PermissionOutcome.permanentlyDenied,
-      onRequestPermission: onBackHome,
-      onOpenDemoCodes: onDemoCodes,
-      onBackHome: onBackHome,
     );
   }
 }

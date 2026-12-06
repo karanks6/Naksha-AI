@@ -892,7 +892,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       ],
                       const SizedBox(height: 10),
                       SizedBox(
-                        height: 204,
+                        height:
+                            112 + MediaQuery.textScalerOf(context).scale(96),
                         child: ListView.separated(
                           scrollDirection: Axis.horizontal,
                           itemCount: nearbySites.length,
@@ -1168,111 +1169,72 @@ class _HomeIntroductionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(NakshaTheme.cardRadius),
-        border: Border.all(color: theme.colorScheme.outline),
-      ),
-      padding: const EdgeInsets.fromLTRB(14, 10, 10, 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(NakshaTheme.cardRadius),
+      child: Stack(
         children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  strings.get('home_intro_eyebrow'),
-                  style: theme.textTheme.labelSmall?.copyWith(
-                    color: theme.colorScheme.primary,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 1.0,
+          Positioned.fill(
+            child: Image.asset(
+              'assets/images/shore_temple.jpg',
+              fit: BoxFit.cover,
+              alignment: Alignment.centerRight,
+              excludeFromSemantics: true,
+            ),
+          ),
+          const Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xEE201B18), Color(0xB3231C18)],
+                ),
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 6, 8, 12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        strings.get('home_intro_eyebrow'),
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: Colors.white,
+                          letterSpacing: 1.5,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: strings.get('home_hide_intro'),
+                      color: Colors.white,
+                      onPressed: onDismiss,
+                      icon: const Icon(Icons.close, size: 20),
+                    ),
+                  ],
+                ),
+                Text(
+                  strings.get('home_intro_title'),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    color: Colors.white,
                   ),
                 ),
-              ),
-              IconButton(
-                tooltip: strings.get('home_hide_intro'),
-                padding: EdgeInsets.zero,
-                constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
-                visualDensity: VisualDensity.compact,
-                icon: Icon(
-                  Icons.close,
-                  size: 16,
-                  color: theme.colorScheme.onSurfaceVariant,
+                const SizedBox(height: 7),
+                Text(
+                  strings.get('home_intro_body'),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: Colors.white,
+                  ),
                 ),
-                onPressed: onDismiss,
-              ),
-            ],
-          ),
-          Text(
-            strings.get('home_intro_title'),
-            style: theme.textTheme.titleMedium?.copyWith(
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.3,
-              height: 1.2,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            strings.get('home_intro_body'),
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-              height: 1.3,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 6,
-            runSpacing: 6,
-            children: [
-              _IntroPillarChip(
-                icon: Icons.spatial_audio_off_outlined,
-                label: strings.get('home_intro_pillar_gps'),
-              ),
-              _IntroPillarChip(
-                icon: Icons.map_outlined,
-                label: strings.get('home_intro_pillar_offline'),
-              ),
-              _IntroPillarChip(
-                icon: Icons.mic_none,
-                label: strings.get('home_intro_pillar_voice'),
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _IntroPillarChip extends StatelessWidget {
-  const _IntroPillarChip({required this.icon, required this.label});
-
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerLow,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: theme.colorScheme.outlineVariant),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 14, color: theme.colorScheme.primary),
-          const SizedBox(width: 5),
-          Text(
-            label,
-            style: theme.textTheme.labelSmall?.copyWith(
-              color: theme.colorScheme.onSurface,
-              fontWeight: FontWeight.w600,
+                const SizedBox(height: 14),
+                Text(
+                  'Shore Temple · Swarna1311 · CC BY-SA 4.0',
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: Colors.white,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
@@ -1672,7 +1634,9 @@ class _HomeExplorerMapCard extends StatelessWidget {
                                             ? Icons.place
                                             : Icons.account_balance,
                                         size: isSelected ? 20 : 16,
-                                        color: Colors.white,
+                                        color: isLive
+                                            ? theme.colorScheme.onSecondary
+                                            : theme.colorScheme.onPrimary,
                                       ),
                                     ),
                                   ),
