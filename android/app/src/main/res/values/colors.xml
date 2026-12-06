@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="splash_background">#F6F3EC</color>
-    <color name="splash_primary">#164E46</color>
-    <color name="splash_accent">#A63A14</color>
+    <color name="splash_background">#F7F4EE</color>
+    <color name="splash_primary">#703830</color>
+    <color name="splash_accent">#805B28</color>
+    <color name="naksha_icon_background">#702F27</color>
 </resources>

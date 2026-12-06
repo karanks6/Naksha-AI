@@ -5,5 +5,5 @@
         android:width="124dp"
         android:height="124dp"
         android:gravity="center"
-        android:drawable="@drawable/naksha_splash_mark" />
+        android:drawable="@mipmap/ic_launcher" />
 </layer-list>
