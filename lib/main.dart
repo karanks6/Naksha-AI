@@ -1,5 +1,3 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -14,16 +12,8 @@ import 'l10n/strings.dart';
 import 'services/gemini_config.dart';
 
 void main() {
-  runZonedGuarded(
-    () {
-      WidgetsFlutterBinding.ensureInitialized();
-      NakshaTheme.configureOfflineFontFallback();
-      runApp(const _NakshaBootstrapRoot());
-    },
-    (_, __) {
-      // Prevent offline google_fonts fetch rejections from crashing the app.
-    },
-  );
+  WidgetsFlutterBinding.ensureInitialized();
+  runApp(const _NakshaBootstrapRoot());
 }
 
 class _BootstrapResult {
@@ -266,21 +256,13 @@ class NakshaSplashView extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       const SizedBox(height: 24),
-                      Container(
-                        padding: const EdgeInsets.all(20),
-                        decoration: BoxDecoration(
-                          color: theme.colorScheme.surface,
-                          shape: BoxShape.circle,
-                          border: Border.all(color: theme.colorScheme.outline),
-                        ),
-                        child: const NakshaCrest(size: 92),
-                      ),
+                      const NakshaCrest(size: 96),
                       const SizedBox(height: 24),
                       Text(
                         AppConstants.appName,
                         style: theme.textTheme.displaySmall?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          letterSpacing: -0.6,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: -1.2,
                         ),
                         textAlign: TextAlign.center,
                       ),
