@@ -234,21 +234,9 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
   }
 
   return (
-    <main className="container" style={{ paddingTop: 32, paddingBottom: 80 }}>
+    <main className="container admin-page" style={{ paddingTop: 32, paddingBottom: 80 }}>
       {/* Editorial Curatorial Masthead */}
-      <div
-        className="no-print reveal"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 16,
-          flexWrap: 'wrap',
-          paddingBottom: 20,
-          marginBottom: 20,
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
+      <header className="workspace-head no-print reveal">
         <div>
           <span
             className="eyebrow"
@@ -259,13 +247,10 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
               marginBottom: 10,
             }}
           >
-            <ShieldCheck size={13} /> CURATORIAL REVIEW DESK · ADMIN ONLY
+            <ShieldCheck size={13} /> Administration
           </span>
-          <h1
-            className="serif-heading"
-            style={{ margin: 0, fontSize: 'clamp(1.95rem, 3.8vw, 2.65rem)' }}
-          >
-            Moderate &amp; Publish <em>Heritage Records</em>
+          <h1 className="serif-heading">
+            Heritage review desk
           </h1>
         </div>
 
@@ -277,7 +262,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
         >
           <RefreshCw size={14} /> Refresh Queue
         </button>
-      </div>
+      </header>
 
       {/* Segmented Queue Tabs */}
       <div
@@ -338,7 +323,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
             }}
           >
             <span className="mono" style={{ fontSize: '0.73rem', fontWeight: 700 }}>
-              IMMUTABLE MODERATION AUDIT LEDGER
+              Moderation history
             </span>
             <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--muted)' }}>
               {logs.length} recorded actions
@@ -421,13 +406,14 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
               <input
                 className="input"
                 style={{ paddingLeft: 36 }}
-                placeholder="Filter queue by title, city, slug..."
+                aria-label="Search the review queue" placeholder="Search the queue"
                 value={queueSearch}
                 onChange={(e) => setQueueSearch(e.target.value)}
               />
             </div>
 
             <div className="admin-queue">
+              {filteredQueue.length === 0 && <p role="status">No places match this search.</p>}
               {filteredQueue.map((item) => {
                 const isSelected = selected?.id === item.id;
                 return (
@@ -445,6 +431,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                         ? '0 0 0 1px var(--primary), var(--shadow-xs)'
                         : undefined,
                     }}
+                    aria-pressed={isSelected}
                     onClick={() => selectItem(item)}
                   >
                     <div
@@ -579,42 +566,9 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                 </div>
 
                 {/* Optional Gemini AI Co-Curator Drawer */}
-                <div
-                  style={{
-                    padding: 15,
-                    borderRadius: 12,
-                    background: 'var(--primary-soft)',
-                    border: '1px solid rgba(22, 78, 70, 0.2)',
-                    marginBottom: 18,
-                  }}
-                >
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8,
-                      flexWrap: 'wrap',
-                      marginBottom: 10,
-                    }}
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 7,
-                        fontWeight: 700,
-                        fontSize: '0.88rem',
-                        color: 'var(--primary)',
-                      }}
-                    >
-                      <Sparkles size={15} /> Gemini AI Co-Curator · Translations, Audio
-                      Stops &amp; Q&amp;A
-                    </div>
-                    <span className="mono" style={{ fontSize: '0.68rem', color: 'var(--primary)' }}>
-                      KEY STORED IN BROWSER ONLY
-                    </span>
-                  </div>
+                <details className="review-tools">
+                  <summary>Draft translations, audio stops and questions with Gemini</summary>
+                  <p className="field-hint">Your API key is stored in this browser.</p>
                   <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                     <div style={{ position: 'relative', flex: '1 1 220px' }}>
                       <input
@@ -657,7 +611,7 @@ export function AdminDashboardPage({ user }: AdminDashboardPageProps) {
                         : 'Auto-Draft Stops, Q&A & Hi/Ta'}
                     </button>
                   </div>
-                </div>
+                </details>
 
                 {/* Core Metadata */}
                 <div className="grid-2" style={{ marginBottom: 12 }}>

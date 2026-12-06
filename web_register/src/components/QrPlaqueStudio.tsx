@@ -1,3 +1,4 @@
+import { logoUrl } from '../brand';
 import { useEffect, useState } from 'react';
 import QRCode from 'qrcode';
 import {
@@ -40,13 +41,13 @@ export function QrPlaqueStudio({
 
   useEffect(() => {
     let active = true;
-    const qrDarkColor = isBrass ? '#102A25' : '#164E46';
+    const qrDarkColor = isBrass ? '#342C27' : '#703830';
     const qrLightColor = '#FCFBF8';
 
     async function renderQr() {
       const png = await QRCode.toDataURL(qrPayload, {
         width: 560,
-        margin: 2,
+        margin: 4,
         errorCorrectionLevel: 'Q',
         color: {
           dark: qrDarkColor,
@@ -55,7 +56,7 @@ export function QrPlaqueStudio({
       });
       const svg = await QRCode.toString(qrPayload, {
         type: 'svg',
-        margin: 2,
+        margin: 4,
         errorCorrectionLevel: 'Q',
         color: {
           dark: qrDarkColor,
@@ -128,7 +129,7 @@ export function QrPlaqueStudio({
               marginBottom: 4,
             }}
           >
-            Signboard Proof Studio
+            QR plaque preview
           </span>
           <h3
             className="serif-heading"
@@ -175,7 +176,7 @@ export function QrPlaqueStudio({
             className={`pill-tab ${finish === 'brass' ? 'active' : ''}`}
             onClick={() => setFinish('brass')}
           >
-            Pine &amp; Brass
+            Dark bronze
           </button>
         </div>
       </div>
@@ -183,7 +184,7 @@ export function QrPlaqueStudio({
       {!isApproved && (
         <div className="alert alert-warn no-print" style={{ marginBottom: 16 }}>
           QR code <code className="mono">{resolvedSlug}</code> is reserved. Downloads and
-          live mobile app scanning unlock as soon as an Admin approves your dossier.
+          live mobile app scanning unlock after your place is approved.
         </div>
       )}
 
@@ -194,7 +195,7 @@ export function QrPlaqueStudio({
           position: 'relative',
           borderRadius: 16,
           padding: 18,
-          background: isBrass ? '#102A25' : '#FCFBF8',
+          background: isBrass ? '#342C27' : '#FCFBF8',
           border: isBrass ? '1.5px solid #9A6B2F' : '1.5px solid var(--primary)',
           boxShadow: isBrass
             ? '0 14px 32px rgba(16, 42, 37, 0.22)'
@@ -259,7 +260,10 @@ export function QrPlaqueStudio({
               marginBottom: 16,
             }}
           >
-            <span>NAKSHA AI · LIVING HERITAGE</span>
+            <span className="plaque-brand">
+              <img src={logoUrl} alt="" width="24" height="24" />
+              Naksha AI
+            </span>
             <span>REG // {resolvedSlug}</span>
           </div>
 

@@ -92,30 +92,15 @@ export function DashboardPage({ user }: DashboardPageProps) {
       : filteredItems[0] ?? selectedForQr;
 
   return (
-    <main className="container" style={{ paddingTop: 32, paddingBottom: 72 }}>
+    <main className="container dashboard-page" style={{ paddingTop: 32, paddingBottom: 72 }}>
       {/* Editorial Masthead */}
-      <div
-        className="no-print reveal"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 18,
-          flexWrap: 'wrap',
-          paddingBottom: 22,
-          marginBottom: 24,
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
+      <header className="workspace-head no-print reveal">
         <div>
           <span className="eyebrow" style={{ marginBottom: 10 }}>
-            <Compass size={13} /> CONTRIBUTOR FOLIO · REGISTERED AUTHORITY SITES
+            <Compass size={13} /> Contributor workspace
           </span>
-          <h1
-            className="serif-heading"
-            style={{ margin: 0, fontSize: 'clamp(2rem, 4vw, 2.75rem)' }}
-          >
-            My Registered <em>Places</em>
+          <h1 className="serif-heading">
+            My registered places
           </h1>
           <p
             style={{
@@ -125,7 +110,7 @@ export function DashboardPage({ user }: DashboardPageProps) {
               maxWidth: 620,
             }}
           >
-            Track Admin moderation decisions, refine coordinates or photos, and export
+            Follow review decisions, update site details, and export
             signboard-ready QR plaques for field installation.
           </p>
         </div>
@@ -133,17 +118,17 @@ export function DashboardPage({ user }: DashboardPageProps) {
         <Link to="/submit" className="btn btn-primary">
           <PlusCircle size={17} /> Register New Place
         </Link>
-      </div>
+      </header>
 
       {/* Archival Metric Strip */}
       <section
-        className="stat-strip no-print reveal-1"
+        className="stat-strip portfolio-stats no-print reveal-1"
         style={{ marginBottom: 22 }}
         aria-label="Submission portfolio summary"
       >
         <div className="card" style={{ padding: '16px 18px' }}>
           <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--muted)' }}>
-            01 // TOTAL DOSSIERS
+            Total places
           </div>
           <div
             className="serif-heading"
@@ -154,7 +139,7 @@ export function DashboardPage({ user }: DashboardPageProps) {
         </div>
         <div className="card" style={{ padding: '16px 18px' }}>
           <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--ok)' }}>
-            02 // LIVE ON APP
+            Published
           </div>
           <div
             className="serif-heading"
@@ -165,7 +150,7 @@ export function DashboardPage({ user }: DashboardPageProps) {
         </div>
         <div className="card" style={{ padding: '16px 18px' }}>
           <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--warn)' }}>
-            03 // REVIEW &amp; DRAFTS
+            In review or draft
           </div>
           <div
             className="serif-heading"
@@ -189,7 +174,7 @@ export function DashboardPage({ user }: DashboardPageProps) {
               color: stats.actionNeeded > 0 ? 'var(--accent)' : 'var(--muted)',
             }}
           >
-            04 // ACTION NEEDED
+            Needs attention
           </div>
           <div
             className="serif-heading"
@@ -239,7 +224,7 @@ export function DashboardPage({ user }: DashboardPageProps) {
             <Compass size={26} />
           </div>
           <h2 className="serif-heading" style={{ margin: '0 0 8px', fontSize: '1.8rem' }}>
-            Begin your first monument <em>dossier</em>
+            Register your first place
           </h2>
           <p
             style={{

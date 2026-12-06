@@ -238,7 +238,7 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
   function scrollToChapter(chapterId: string) {
     document
       .getElementById(chapterId)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      ?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
   }
 
   async function submitForm(targetStatus: 'draft' | 'pending') {
@@ -325,7 +325,7 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
 
   if (loading) {
     return (
-      <main className="container" style={{ paddingTop: 32 }}>
+      <main className="container submission-page" style={{ paddingTop: 32 }}>
         <div className="card card-pad" style={{ color: 'var(--muted)' }}>
           Loading submission folio...
         </div>
@@ -336,21 +336,9 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
   const liveSlug = slugifyTitle(slug || `${nameEn}-${city}`);
 
   return (
-    <main className="container" style={{ paddingTop: 28, paddingBottom: 80 }}>
+    <main className="container submission-page" style={{ paddingTop: 28, paddingBottom: 80 }}>
       {/* Editorial Header */}
-      <div
-        className="no-print reveal"
-        style={{
-          display: 'flex',
-          alignItems: 'flex-end',
-          justifyContent: 'space-between',
-          gap: 16,
-          flexWrap: 'wrap',
-          paddingBottom: 20,
-          marginBottom: 20,
-          borderBottom: '1px solid var(--border)',
-        }}
-      >
+      <header className="workspace-head no-print reveal">
         <div>
           <Link
             to="/dashboard"
@@ -367,60 +355,58 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
             <ArrowLeft size={14} /> Back to My Places
           </Link>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <span className="eyebrow">PLACE SUBMISSION FOLIO</span>
+            <span className="eyebrow">Contributor submission</span>
             <span className={`badge badge-${status}`}>{status.replace('_', ' ')}</span>
             <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>
               v{version}
             </span>
           </div>
-          <h1
-            className="serif-heading"
-            style={{ margin: '10px 0 0', fontSize: 'clamp(1.9rem, 3.6vw, 2.55rem)' }}
-          >
+          <h1 className="serif-heading">
             {id ? (
               <>
-                Editing: <em>{nameEn || 'Submission'}</em>
+                Edit <em>{nameEn || 'Submission'}</em>
               </>
             ) : (
               <>
-                Register a Heritage <em>Place &amp; QR</em>
+                Register a heritage place
               </>
             )}
           </h1>
         </div>
 
+      </header>
         {/* Chapter jump pills */}
-        <div className="pill-bar" role="navigation" aria-label="Form chapters">
+        <div className="pill-bar form-chapters" role="navigation" aria-label="Form chapters">
           <button
             type="button"
             className="pill-tab"
             onClick={() => scrollToChapter('chapter-identity')}
           >
-            01 // Identity
+            Place details
           </button>
           <button
             type="button"
             className="pill-tab"
             onClick={() => scrollToChapter('chapter-location')}
           >
-            02 // Map &amp; GPS
+            Location
           </button>
           <button
             type="button"
             className="pill-tab"
             onClick={() => scrollToChapter('chapter-photos')}
           >
-            03 // Photos ({photos.length}/5)
+            Photos ({photos.length}/5)
           </button>
           <button
             type="button"
             className="pill-tab"
             onClick={() => scrollToChapter('chapter-tour')}
           >
-            04 // Stops &amp; FAQ ({pois.length + qa.length})
+            Stops &amp; FAQ ({pois.length + qa.length})
           </button>
         </div>
-      </div>
+
 
       {reviewNote && (
         <div className="alert alert-warn no-print" style={{ marginBottom: 16 }}>
@@ -463,10 +449,10 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
                 className="mono"
                 style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 600 }}
               >
-                CHAPTER 01 // ARCHIVAL IDENTITY &amp; METADATA
+                Place details
               </span>
               <h2 className="serif-heading" style={{ margin: '4px 0 0', fontSize: '1.55rem' }}>
-                Monument Title &amp; Permanent Slug
+                Name and registry link
               </h2>
             </div>
 
@@ -686,10 +672,10 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
                 className="mono"
                 style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 600 }}
               >
-                CHAPTER 02 // GEOSPATIAL BOUNDARY
+                Location
               </span>
               <h2 className="serif-heading" style={{ margin: '4px 0 0', fontSize: '1.55rem' }}>
-                Exact GPS Coordinates &amp; Arrival Geofence
+                Map the entrance
               </h2>
             </div>
 
@@ -813,10 +799,10 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
                   className="mono"
                   style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 600 }}
                 >
-                  CHAPTER 03 // VISUAL DOCUMENTATION
+                  Photography
                 </span>
                 <h2 className="serif-heading" style={{ margin: '4px 0 0', fontSize: '1.55rem' }}>
-                  Archival Site Photography (Up to 5)
+                  Site photographs (up to 5)
                 </h2>
               </div>
               <span className="mono" style={{ fontSize: '0.74rem', color: 'var(--muted)' }}>
@@ -990,10 +976,10 @@ export function SubmitPlacePage({ user }: SubmitPlacePageProps) {
                 className="mono"
                 style={{ fontSize: '0.7rem', color: 'var(--primary)', fontWeight: 600 }}
               >
-                CHAPTER 04 // GUIDED WALKING EXPERIENCE
+                Walking route
               </span>
               <h2 className="serif-heading" style={{ margin: '4px 0 0', fontSize: '1.55rem' }}>
-                Audio Stops &amp; Visitor FAQ (Optional)
+                Audio stops and visitor questions
               </h2>
               <div className="field-hint">
                 Mark specific architectural features inside the complex so Naksha AI

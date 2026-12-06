@@ -13,7 +13,7 @@ interface LocationMapPickerProps {
 
 const DEFAULT_PIN_SVG = L.divIcon({
   className: 'naksha-map-pin',
-  html: `<div style="width:28px;height:28px;border-radius:999px;background:#164E46;border:3px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:999px;background:#ffffff;"></div></div>`,
+  html: `<div style="width:28px;height:28px;border-radius:999px;background:#703830;border:3px solid #ffffff;box-shadow:0 3px 10px rgba(0,0,0,0.35);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:999px;background:#ffffff;"></div></div>`,
   iconSize: [28, 28],
   iconAnchor: [14, 14],
 });
@@ -55,8 +55,8 @@ export function LocationMapPicker({
 
     const circle = L.circle([lat, lng], {
       radius: radiusM,
-      color: '#164E46',
-      fillColor: '#164E46',
+      color: '#703830',
+      fillColor: '#703830',
       fillOpacity: 0.1,
       weight: 1.5,
     }).addTo(map);
@@ -94,7 +94,7 @@ export function LocationMapPicker({
     marker.setLatLng([lat, lng]);
     circle.setLatLng([lat, lng]);
     circle.setRadius(radiusM);
-    map.panTo([lat, lng], { animate: true });
+    map.panTo([lat, lng], { animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches });
   }, [lat, lng, radiusM]);
 
   async function reverseDetectArea(targetLat: number, targetLng: number) {
@@ -179,7 +179,7 @@ export function LocationMapPicker({
             <input
               type="text"
               className="input"
-              placeholder="Search monument, city, or town to jump map..."
+              aria-label="Search for a place on the map" placeholder="Find a place or town"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               onKeyDown={(e) => {
@@ -218,7 +218,7 @@ export function LocationMapPicker({
       )}
       {!readOnly && (
         <div className="field-hint" style={{ marginTop: 6 }}>
-          Click anywhere on the map or drag the green pin to set the exact monument entrance. Shaded circle = geofence trigger radius ({radiusM} m).
+          Click anywhere on the map or drag the pin to set the exact monument entrance. Shaded circle = geofence trigger radius ({radiusM} m).
         </div>
       )}
     </div>

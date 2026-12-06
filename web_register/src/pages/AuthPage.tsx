@@ -7,7 +7,7 @@ import {
   signInWithPopup,
   updateProfile,
 } from 'firebase/auth';
-import { Eye, EyeOff, ShieldCheck } from 'lucide-react';
+import { Eye, EyeOff } from 'lucide-react';
 import { auth, googleProvider } from '../firebase';
 import { ensureUserProfile } from '../services/registryApi';
 
@@ -92,62 +92,12 @@ export function AuthPage() {
 
   return (
     <main className="container" style={{ paddingTop: 38, paddingBottom: 64 }}>
-      <div className="split-panel reveal" style={{ maxWidth: 980, margin: '0 auto', alignItems: 'stretch' }}>
-        {/* Left Dossier Context Panel */}
-        <div
-          className="card card-pad"
-          style={{
-            background: 'var(--primary-deep)',
-            color: '#FDFCF9',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'space-between',
-            border: '1px solid #0B1F1B',
-          }}
-        >
-          <div>
-            <span
-              className="mono"
-              style={{
-                fontSize: '0.72rem',
-                letterSpacing: '0.12em',
-                color: '#A7CBC3',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 6,
-              }}
-            >
-              <ShieldCheck size={14} /> CURATORIAL &amp; CONTRIBUTOR ACCESS
-            </span>
-            <h1 className="serif-heading" style={{ margin: '14px 0 14px', fontSize: '2.4rem', color: '#FDFCF9' }}>
-              Bring your local <em style={{ color: '#D9A789' }}>heritage</em> onto the live map.
-            </h1>
-            <p style={{ margin: 0, color: '#CAD8D4', fontSize: '0.94rem', lineHeight: 1.65 }}>
-              Sign in as a heritage authority, temple caretaker, museum guide, or local
-              contributor to register monuments and manage QR plaques.
-            </p>
-          </div>
-
-          <div
-            style={{
-              marginTop: 28,
-              paddingTop: 18,
-              borderTop: '1px solid rgba(255, 255, 255, 0.12)',
-              display: 'flex',
-              flexDirection: 'column',
-              gap: 10,
-              fontSize: '0.84rem',
-              color: '#C5D3CF',
-            }}
-          >
-            <div>• Any registered user can submit places for review.</div>
-            <div>• Admins verify facts, refine coordinates, and publish live.</div>
-            <div>• Printed QR boards update dynamically without reprinting.</div>
-          </div>
-        </div>
-
-        {/* Right Form Card */}
-        <div className="card card-pad">
+      <div className="auth-spread reveal">
+        <aside className="auth-photo">
+          <div><p className="kicker">Contributor access</p><h1 className="serif-heading">Put your local heritage <em>on the map.</em></h1></div>
+          <small>Shore Temple, Mamallapuram · Swarna1311 · CC BY-SA 4.0</small>
+        </aside>
+        <div className="auth-form">
           <div className="pill-bar" style={{ marginBottom: 20 }}>
             <button
               type="button"
@@ -176,7 +126,7 @@ export function AuthPage() {
           </h2>
           <p style={{ margin: '0 0 18px', color: 'var(--muted)', fontSize: '0.88rem' }}>
             {mode === 'login'
-              ? 'Sign in with Google or your registered email to access your places or the Admin Desk.'
+              ? 'Sign in to manage your places and QR plaques.'
               : 'Create your free account to submit places and generate QR plaques.'}
           </p>
 
@@ -217,8 +167,8 @@ export function AuthPage() {
             {mode === 'register' && (
               <div className="grid-2" style={{ marginBottom: 14 }}>
                 <div>
-                  <label className="field-label">Full Name *</label>
-                  <input
+                  <label htmlFor="full-name" className="field-label">Full Name *</label>
+                  <input id="full-name"
                     className="input"
                     required
                     placeholder="e.g. Karthik Sundaram"
@@ -227,8 +177,8 @@ export function AuthPage() {
                   />
                 </div>
                 <div>
-                  <label className="field-label">Organization (Optional)</label>
-                  <input
+                  <label htmlFor="organization" className="field-label">Organization (Optional)</label>
+                  <input id="organization"
                     className="input"
                     placeholder="Trust / Local Body"
                     value={organization}
@@ -239,8 +189,8 @@ export function AuthPage() {
             )}
 
             <div style={{ marginBottom: 14 }}>
-              <label className="field-label">Email Address</label>
-              <input
+              <label htmlFor="email" className="field-label">Email Address</label>
+              <input id="email"
                 type="email"
                 className="input"
                 required
@@ -251,9 +201,9 @@ export function AuthPage() {
             </div>
 
             <div style={{ marginBottom: 18 }}>
-              <label className="field-label">Password</label>
+              <label htmlFor="password" className="field-label">Password</label>
               <div style={{ position: 'relative' }}>
-                <input
+                <input id="password"
                   type={showPassword ? 'text' : 'password'}
                   className="input"
                   style={{ paddingRight: 42 }}

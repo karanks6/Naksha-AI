@@ -30,7 +30,7 @@ export function PublicSitePage() {
 
   if (loading) {
     return (
-      <main className="container" style={{ paddingTop: 42 }}>
+      <main className="container public-page" style={{ paddingTop: 42 }}>
         <div className="card card-pad">Loading heritage exhibition dossier...</div>
       </main>
     );
@@ -38,7 +38,7 @@ export function PublicSitePage() {
 
   if (!site) {
     return (
-      <main className="container" style={{ paddingTop: 42 }}>
+      <main className="container public-page" style={{ paddingTop: 42 }}>
         <div
           className="card card-pad reveal"
           style={{ maxWidth: 580, margin: '0 auto', textAlign: 'center', padding: '44px 28px' }}
@@ -64,39 +64,8 @@ export function PublicSitePage() {
   const deepLink = `naksha://site/${site.slug}`;
 
   return (
-    <main className="container" style={{ paddingTop: 28, paddingBottom: 42 }}>
-      {/* Mobile Companion Handoff Banner */}
-      <div
-        className="card card-pad reveal"
-        style={{
-          marginBottom: 22,
-          background: 'var(--primary-deep)',
-          color: '#FDFCF9',
-          border: '1px solid #0B1F1B',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 16,
-          flexWrap: 'wrap',
-        }}
-      >
-        <div>
-          <div className="mono" style={{ fontSize: '0.7rem', color: '#A7CBC3', letterSpacing: '0.1em' }}>
-            HANDS-FREE AUDIO COMPANION
-          </div>
-          <div style={{ fontSize: '1.06rem', fontWeight: 700, marginTop: 2 }}>
-            Launch guided walking audio &amp; voice Q&amp;A inside Naksha AI
-          </div>
-        </div>
-        <a
-          href={deepLink}
-          className="btn"
-          style={{ background: '#FDFCF9', color: '#102A25' }}
-        >
-          <Smartphone size={17} /> Open in Naksha AI App
-        </a>
-      </div>
-
+    <main className="container public-page" style={{ paddingTop: 28, paddingBottom: 42 }}>
+      <nav aria-label="Breadcrumb" className="public-breadcrumb"><Link to="/">Heritage directory</Link><span aria-hidden="true"> / </span>{site.city}</nav>
       <div className="split-panel reveal-1">
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <article className="card" style={{ overflow: 'hidden' }}>
@@ -188,10 +157,10 @@ export function PublicSitePage() {
             <section className="card card-pad">
               <div style={{ marginBottom: 16 }}>
                 <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--primary)', letterSpacing: '0.09em' }}>
-                  WALKING TRAIL ITINERARY
+                  Walking route
                 </span>
                 <h2 className="serif-heading" style={{ margin: '2px 0 0', fontSize: '1.75rem' }}>
-                  Guided Audio Tour Stops ({site.pois.length})
+                  Audio stops ({site.pois.length})
                 </h2>
               </div>
 
@@ -224,7 +193,7 @@ export function PublicSitePage() {
             <section className="card card-pad">
               <div style={{ marginBottom: 14 }}>
                 <span className="mono" style={{ fontSize: '0.7rem', color: 'var(--primary)', letterSpacing: '0.09em' }}>
-                  VISITOR REFERENCE
+                  Visitor guide
                 </span>
                 <h2 className="serif-heading" style={{ margin: '2px 0 0', fontSize: '1.75rem' }}>
                   Frequently Asked Questions
@@ -233,20 +202,7 @@ export function PublicSitePage() {
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
                 {site.qa.map((item) => (
-                  <div
-                    key={item.id}
-                    style={{
-                      paddingBottom: 12,
-                      borderBottom: '1px solid var(--border-subtle)',
-                    }}
-                  >
-                    <div style={{ fontWeight: 700, color: 'var(--ink)' }}>
-                      {item.question.en}
-                    </div>
-                    <div style={{ color: 'var(--ink-body)', fontSize: '0.92rem', marginTop: 4 }}>
-                      {item.answer.en}
-                    </div>
-                  </div>
+                  <details key={item.id}><summary>{item.question.en}</summary><p>{item.answer.en}</p></details>
                 ))}
               </div>
             </section>
@@ -254,9 +210,14 @@ export function PublicSitePage() {
         </div>
 
         <aside className="sticky-col" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div className="visitor-audio">
+            <Smartphone size={24} /><h2 className="serif-heading">Take the audio tour</h2>
+            <p>Follow the stops and ask questions as you walk.</p>
+            <a className="btn" href={deepLink}>Open in Naksha AI</a>
+          </div>
           <div className="card card-pad">
             <div className="mono" style={{ fontSize: '0.7rem', color: 'var(--muted)', letterSpacing: '0.08em', marginBottom: 10 }}>
-              GALLERY PLACARD SPECIFICATIONS
+              Plan your visit
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 12, fontSize: '0.9rem' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, borderBottom: '1px solid var(--border-subtle)', paddingBottom: 8 }}>

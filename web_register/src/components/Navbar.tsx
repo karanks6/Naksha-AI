@@ -1,3 +1,4 @@
+import { logoUrl } from '../brand';
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { User } from 'firebase/auth';
@@ -7,27 +8,6 @@ interface NavbarProps {
   user: User | null;
   isAdmin: boolean;
   onSignOut: () => Promise<void>;
-}
-
-function NakshaCrestSvg() {
-  return (
-    <svg
-      width="22"
-      height="22"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="9.5" opacity="0.5" />
-      <polygon points="12,3.5 14.4,10.5 12,12 9.6,10.5" fill="currentColor" />
-      <polygon points="12,20.5 14.4,13.5 12,12 9.6,13.5" opacity="0.45" />
-      <circle cx="12" cy="12" r="1.4" fill="#FDFCF9" stroke="none" />
-    </svg>
-  );
 }
 
 export function Navbar({ user, isAdmin, onSignOut }: NavbarProps) {
@@ -43,12 +23,10 @@ export function Navbar({ user, isAdmin, onSignOut }: NavbarProps) {
     <header className="navbar no-print">
       <div className="container navbar-inner">
         <Link to="/" className="brand" onClick={() => setMobileOpen(false)}>
-          <span className="brand-crest">
-            <NakshaCrestSvg />
-          </span>
+          <img className="brand-crest" src={logoUrl} width="40" height="40" alt="" />
           <span>
-            Naksha AI Register
-            <span className="brand-sub">Heritage Signboard &amp; QR Archive</span>
+            Naksha AI
+            <span className="brand-sub">Heritage Register</span>
           </span>
         </Link>
 
@@ -137,7 +115,7 @@ export function Navbar({ user, isAdmin, onSignOut }: NavbarProps) {
             </>
           ) : (
             <Link to="/auth" className="btn btn-primary btn-sm">
-              Sign In / Contribute
+              Contributor sign in
             </Link>
           )}
         </nav>
@@ -145,7 +123,8 @@ export function Navbar({ user, isAdmin, onSignOut }: NavbarProps) {
         <button
           type="button"
           className="btn btn-outline btn-sm mobile-menu-btn"
-          aria-label="Toggle menu"
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           onClick={() => setMobileOpen((prev) => !prev)}
         >
           {mobileOpen ? <X size={18} /> : <Menu size={18} />}
@@ -203,7 +182,7 @@ export function Navbar({ user, isAdmin, onSignOut }: NavbarProps) {
               className="btn btn-primary btn-sm"
               onClick={() => setMobileOpen(false)}
             >
-              Sign In / Contribute
+              Contributor sign in
             </Link>
           )}
         </div>
